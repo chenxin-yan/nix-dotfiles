@@ -1,5 +1,17 @@
 { config, inputs, ... }:
 {
+  flake-file.inputs = {
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Secure Boot; pinned to a release, as upstream advises.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
   hosts.framework = {
     system = "x86_64-linux";
     login = "cyan";

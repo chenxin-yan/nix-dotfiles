@@ -1,24 +1,23 @@
 # Reads config.dotfiles, hence the paths include.
-{ config, ... }:
+{ config, inputs, ... }:
 {
+  flake-file.inputs.vim-herdr-navigation = {
+    url = "github:paulbkim-dev/vim-herdr-navigation";
+    flake = false;
+  };
+
   features.herdr.includes = with config.features; [ paths ];
 
   features.herdr.homeManager =
     {
       config,
-      pkgs,
       lib,
       ...
     }:
     let
       # Run from the working copy so edits apply without a rebuild.
       scripts = "${config.dotfiles}/modules/features/cli/herdr/scripts";
-      vim-herdr-navigation = pkgs.fetchFromGitHub {
-        owner = "paulbkim-dev";
-        repo = "vim-herdr-navigation";
-        rev = "7873100eb47212269005c693effb2a844986b30f";
-        hash = "sha256-clp3xPU7FfcfDookBI2SDSFQLygWke3gaG0RH2T7Jy0=";
-      };
+      inherit (inputs) vim-herdr-navigation;
     in
     {
       # One herdr workspace per project under $DEV_PATH.

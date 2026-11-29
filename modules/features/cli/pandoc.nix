@@ -1,28 +1,27 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
+  flake-file.inputs = {
+    eisvogel = {
+      url = "github:Wandmalfarbe/pandoc-latex-template";
+      flake = false;
+    };
+    # Eisvogel >= 3.5 loads the `sourcesans` LaTeX package, which is missing
+    # from tectonic's frozen TeX Live 2022 bundle (and nixpkgs' TL 2025).
+    # Under XeTeX it only needs the .sty plus the OTFs, so the eisvogel
+    # defaults add them to tectonic's search path. Drop once tectonic's
+    # bundle ships it.
+    sourcesans = {
+      url = "git+https://gitlab.com/slxh/latex/sourcesans?shallow=1";
+      flake = false;
+    };
+  };
+
   features.pandoc.includes = with config.features; [ latex ];
 
   features.pandoc.homeManager =
     { pkgs, ... }:
     let
-      eisvogel = pkgs.fetchFromGitHub {
-        owner = "Wandmalfarbe";
-        repo = "pandoc-latex-template";
-        rev = "93cc5b8e08c658da012d7609491ae72b1aff72fc";
-        hash = "sha256-bFN+w26kBC+yE30dljzpBt+81iQb3NkKuAUcHVGoFTU=";
-      };
-
-      # Eisvogel >= 3.5 loads the `sourcesans` LaTeX package, which is missing
-      # from tectonic's frozen TeX Live 2022 bundle (and nixpkgs' TL 2025).
-      # Under XeTeX it only needs the .sty plus the OTFs, so the eisvogel
-      # defaults add them to tectonic's search path. Drop once tectonic's
-      # bundle ships it.
-      sourcesans = pkgs.fetchFromGitLab {
-        owner = "slxh/latex";
-        repo = "sourcesans";
-        rev = "8e0152b15c92d0851d3a4b568370ced59b5a19b1";
-        hash = "sha256-T7Px0T6zM/0qSFiRZbBUTH7Q3kJAUT/R1Ma/9lqCJbc=";
-      };
+      inherit (inputs) eisvogel sourcesans;
 
       academicDefaults = pkgs.writeText "academic.yaml" (
         builtins.toJSON {

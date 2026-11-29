@@ -8,6 +8,11 @@ let
     };
 in
 {
+  flake-file.inputs.pi-catppuccin = {
+    url = "github:otahontas/pi-coding-agent-catppuccin";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   features.pi.includes = with config.features; [
     secrets
     wakatime
@@ -32,8 +37,7 @@ in
         exec "$HOME/.pi/agent/npm/node_modules/.bin/hypa" "$@"
       '';
 
-      agentSources = import ../_sources.nix { inherit pkgs; };
-      inherit (agentSources) ponytail;
+      inherit (inputs) ponytail;
       piWebAccessExtension = "${config.home.homeDirectory}/.pi/agent/npm/node_modules/pi-web-access/dist/index.js";
       ponytailExtension = "${ponytail}/pi-extension/index.js";
 

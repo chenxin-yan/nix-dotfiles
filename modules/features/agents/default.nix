@@ -1,8 +1,40 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   claudeToken = import ./_claude-token.nix;
 in
 {
+  # Skill sources, tracking each default branch (pi reads ponytail too).
+  flake-file.inputs = {
+    anthropic-skills = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
+    vercel-skills = {
+      url = "github:vercel-labs/agent-skills";
+      flake = false;
+    };
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+    pstack = {
+      url = "github:backnotprop/pstack";
+      flake = false;
+    };
+    ponytail = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
+    humanlayer-skills = {
+      url = "github:humanlayer/skills";
+      flake = false;
+    };
+    caldo-skills = {
+      url = "github:caldoai/skills";
+      flake = false;
+    };
+  };
+
   features.agents.includes = with config.features; [ pi ];
   features.agents.darwin = claudeToken.declareSecret;
   features.agents.nixos = claudeToken.declareSecret;
@@ -16,7 +48,6 @@ in
       ...
     }:
     let
-      sources = import ./_sources.nix { inherit pkgs; };
       ponytailSkills = [
         "ponytail"
         "ponytail-review"
@@ -29,7 +60,7 @@ in
         map (
           s:
           lib.nameValuePair ".agents/skills/${s}" {
-            source = "${sources.ponytail}/skills/${s}";
+            source = "${inputs.ponytail}/skills/${s}";
             recursive = true;
           }
         ) ponytailSkills
@@ -39,7 +70,7 @@ in
       # the shared AGENTS.md.
       instructions = pkgs.concatText "AGENTS.md" [
         ./config/AGENTS.md
-        "${sources.ponytail}/AGENTS.md"
+        "${inputs.ponytail}/AGENTS.md"
       ];
     in
     {
@@ -53,7 +84,7 @@ in
         mutableSettings = true;
         # Claude Code installs enabled plugins from this marketplace on launch,
         # reading them in place from the pinned store path.
-        marketplaces.ponytail = sources.ponytail;
+        marketplaces.ponytail = inputs.ponytail;
         settings = {
           model = "opus[1m]";
           effortLevel = "high";
@@ -103,63 +134,63 @@ in
           config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/skills";
 
         ".agents/skills/doc-coauthoring" = {
-          source = "${sources.anthropicSkills}/skills/doc-coauthoring";
+          source = "${inputs.anthropic-skills}/skills/doc-coauthoring";
           recursive = true;
         };
         ".agents/skills/frontend-design" = {
-          source = "${sources.anthropicSkills}/skills/frontend-design";
+          source = "${inputs.anthropic-skills}/skills/frontend-design";
           recursive = true;
         };
         ".agents/skills/web-design-guidelines" = {
-          source = "${sources.vercelSkills}/skills/web-design-guidelines";
+          source = "${inputs.vercel-skills}/skills/web-design-guidelines";
           recursive = true;
         };
         ".agents/skills/writing-for-agents" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/writing-for-agents";
+          source = "${inputs.mattpocock-skills}/skills/productivity/writing-for-agents";
           recursive = true;
         };
         ".agents/skills/typescript-best-practices" = {
-          source = "${sources.pstack}/skills/typescript-best-practices";
+          source = "${inputs.pstack}/skills/typescript-best-practices";
           recursive = true;
         };
         ".agents/skills/principle-type-system-discipline" = {
-          source = "${sources.pstack}/skills/principle-type-system-discipline";
+          source = "${inputs.pstack}/skills/principle-type-system-discipline";
           recursive = true;
         };
         ".agents/skills/principle-boundary-discipline" = {
-          source = "${sources.pstack}/skills/principle-boundary-discipline";
+          source = "${inputs.pstack}/skills/principle-boundary-discipline";
           recursive = true;
         };
         ".agents/skills/technical-writing" = {
-          source = "${sources.pstack}/skills/technical-writing";
+          source = "${inputs.pstack}/skills/technical-writing";
           recursive = true;
         };
         ".agents/skills/unslop" = {
-          source = "${sources.pstack}/skills/unslop";
+          source = "${inputs.pstack}/skills/unslop";
           recursive = true;
         };
         ".agents/skills/benchmark-checklist" = {
-          source = "${sources.pstack}/skills/benchmark-checklist";
+          source = "${inputs.pstack}/skills/benchmark-checklist";
           recursive = true;
         };
         ".agents/skills/principle-explain-the-number" = {
-          source = "${sources.pstack}/skills/principle-explain-the-number";
+          source = "${inputs.pstack}/skills/principle-explain-the-number";
           recursive = true;
         };
         ".agents/skills/grill-me" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/grill-me";
+          source = "${inputs.mattpocock-skills}/skills/productivity/grill-me";
           recursive = true;
         };
         ".agents/skills/grilling" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/grilling";
+          source = "${inputs.mattpocock-skills}/skills/productivity/grilling";
           recursive = true;
         };
         ".agents/skills/handoff" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/handoff";
+          source = "${inputs.mattpocock-skills}/skills/productivity/handoff";
           recursive = true;
         };
         ".agents/skills/skill-creator" = {
-          source = "${sources.anthropicSkills}/skills/skill-creator";
+          source = "${inputs.anthropic-skills}/skills/skill-creator";
           recursive = true;
         };
         ".agents/skills/herdr" = {
@@ -168,113 +199,113 @@ in
         };
 
         ".agents/skills/ask-matt" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/ask-matt";
+          source = "${inputs.mattpocock-skills}/skills/engineering/ask-matt";
           recursive = true;
         };
         ".agents/skills/code-review" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/code-review";
+          source = "${inputs.mattpocock-skills}/skills/engineering/code-review";
           recursive = true;
         };
         ".agents/skills/codebase-design" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/codebase-design";
+          source = "${inputs.mattpocock-skills}/skills/engineering/codebase-design";
           recursive = true;
         };
         ".agents/skills/diagnosing-bugs" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/diagnosing-bugs";
+          source = "${inputs.mattpocock-skills}/skills/engineering/diagnosing-bugs";
           recursive = true;
         };
         ".agents/skills/domain-modeling" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/domain-modeling";
+          source = "${inputs.mattpocock-skills}/skills/engineering/domain-modeling";
           recursive = true;
         };
         ".agents/skills/grill-with-docs" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/grill-with-docs";
+          source = "${inputs.mattpocock-skills}/skills/engineering/grill-with-docs";
           recursive = true;
         };
         ".agents/skills/implement" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/implement";
+          source = "${inputs.mattpocock-skills}/skills/engineering/implement";
           recursive = true;
         };
         ".agents/skills/implement-spec" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/implement-spec";
+          source = "${inputs.mattpocock-skills}/skills/engineering/implement-spec";
           recursive = true;
         };
         ".agents/skills/improve-codebase-architecture" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/improve-codebase-architecture";
+          source = "${inputs.mattpocock-skills}/skills/engineering/improve-codebase-architecture";
           recursive = true;
         };
         ".agents/skills/pr" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/pr";
+          source = "${inputs.mattpocock-skills}/skills/engineering/pr";
           recursive = true;
         };
         ".agents/skills/prototype" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/prototype";
+          source = "${inputs.mattpocock-skills}/skills/engineering/prototype";
           recursive = true;
         };
         ".agents/skills/research" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/research";
+          source = "${inputs.mattpocock-skills}/skills/engineering/research";
           recursive = true;
         };
         ".agents/skills/retro" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/retro";
+          source = "${inputs.mattpocock-skills}/skills/engineering/retro";
           recursive = true;
         };
         ".agents/skills/setup-matt-pocock-skills" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/setup-matt-pocock-skills";
+          source = "${inputs.mattpocock-skills}/skills/engineering/setup-matt-pocock-skills";
           recursive = true;
         };
         ".agents/skills/tdd" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/tdd";
+          source = "${inputs.mattpocock-skills}/skills/engineering/tdd";
           recursive = true;
         };
         ".agents/skills/to-spec" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/to-spec";
+          source = "${inputs.mattpocock-skills}/skills/engineering/to-spec";
           recursive = true;
         };
         ".agents/skills/to-tickets" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/to-tickets";
+          source = "${inputs.mattpocock-skills}/skills/engineering/to-tickets";
           recursive = true;
         };
         ".agents/skills/triage" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/triage";
+          source = "${inputs.mattpocock-skills}/skills/engineering/triage";
           recursive = true;
         };
         ".agents/skills/wayfinder" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/wayfinder";
+          source = "${inputs.mattpocock-skills}/skills/engineering/wayfinder";
           recursive = true;
         };
         ".agents/skills/wizard" = {
-          source = "${sources.mattpocockSkills}/skills/engineering/wizard";
+          source = "${inputs.mattpocock-skills}/skills/engineering/wizard";
           recursive = true;
         };
         ".agents/skills/teach" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/teach";
+          source = "${inputs.mattpocock-skills}/skills/productivity/teach";
           recursive = true;
         };
         ".agents/skills/to-questionnaire" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/to-questionnaire";
+          source = "${inputs.mattpocock-skills}/skills/productivity/to-questionnaire";
           recursive = true;
         };
         ".agents/skills/wait-what" = {
-          source = "${sources.mattpocockSkills}/skills/productivity/wait-what";
+          source = "${inputs.mattpocock-skills}/skills/productivity/wait-what";
           recursive = true;
         };
 
         ".agents/skills/narrow-react-prop-types" = {
-          source = "${sources.humanlayerSkills}/plugins/narrow-react-prop-types/skills/narrow-react-prop-types";
+          source = "${inputs.humanlayer-skills}/plugins/narrow-react-prop-types/skills/narrow-react-prop-types";
           recursive = true;
         };
         ".agents/skills/show-me" = {
-          source = "${sources.humanlayerSkills}/plugins/show-me/skills/show-me";
+          source = "${inputs.humanlayer-skills}/plugins/show-me/skills/show-me";
           recursive = true;
         };
 
         ".agents/skills/untangle-codebase" = {
-          source = "${sources.caldoSkills}/skills/untangle-codebase";
+          source = "${inputs.caldo-skills}/skills/untangle-codebase";
           recursive = true;
         };
         ".agents/skills/prune-tests" = {
-          source = "${sources.caldoSkills}/skills/prune-tests";
+          source = "${inputs.caldo-skills}/skills/prune-tests";
           recursive = true;
         };
 

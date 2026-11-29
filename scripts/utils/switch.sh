@@ -51,6 +51,11 @@ login="$(id -un)"
 git -C "$root" pull --ff-only --quiet \
   || printf 'switch: git pull failed; switching the local checkout as-is\n' >&2
 
+# flake.nix is generated from the modules' flake-file.inputs; a stale one
+# would silently build with the old inputs.
+nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.check-flake-file" \
+  || die "flake.nix is out of date with the modules' flake-file.inputs (diff above); run 'just write-flake', then switch"
+
 if [ $# -eq 1 ]; then
   target="$1"
   selection="explicit target"

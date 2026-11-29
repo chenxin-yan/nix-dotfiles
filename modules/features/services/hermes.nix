@@ -2,6 +2,11 @@
 # units and .env.
 { inputs, config, ... }:
 {
+  flake-file.inputs.hermes-agent = {
+    url = "github:NousResearch/hermes-agent";
+    inputs.home-manager.follows = "home-manager";
+  };
+
   features.hermes = {
     includes = [ config.features.secrets ];
 

@@ -3,6 +3,11 @@
 # it owns the disk layout and grows / on first boot.
 { inputs, config, ... }:
 {
+  # Board support. Keeps its own nixpkgs: the board module takes the kernel
+  # and firmware from it, which nixos-raspberrypi.cachix.org has prebuilt.
+  # Its README recommends main as the stable branch.
+  flake-file.inputs.nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+
   hosts.pi = {
     system = "aarch64-linux";
     login = "cyan";

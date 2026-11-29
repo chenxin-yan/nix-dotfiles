@@ -8,6 +8,11 @@ let
   ];
 in
 {
+  flake-file.inputs.nix-dokploy = {
+    url = "github:el-kurto/nix-dokploy";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   features.dokploy = {
     includes = [ config.features.secrets ];
 

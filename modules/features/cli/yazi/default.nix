@@ -1,4 +1,23 @@
+{ inputs, ... }:
 {
+  flake-file.inputs = {
+    yazi-omp = {
+      url = "github:saumyajyoti/omp.yazi";
+      flake = false;
+    };
+    yazi-system-clipboard = {
+      url = "github:orhnk/system-clipboard.yazi";
+      flake = false;
+    };
+    # nixpkgs' yaziPlugins.compress (tag 0.6) calls fs.unique_name, which
+    # yazi 26.x removed. Switch to it once nixpkgs packages a newer rev:
+    # https://github.com/KKV9/compress.yazi/issues/39
+    yazi-compress = {
+      url = "github:KKV9/compress.yazi";
+      flake = false;
+    };
+  };
+
   features.yazi.homeManager =
     {
       config,
@@ -31,27 +50,9 @@
             chmod
             git
             ;
-          omp = pkgs.fetchFromGitHub {
-            owner = "saumyajyoti";
-            repo = "omp.yazi";
-            rev = "32ae96c8da930641ee81c32f76b2d7452ba6c8d9";
-            hash = "sha256-jawTDIMHIu6YYWcKy9TOuk37yiRcHZ+IhZcdNLE/2VU=";
-          };
-          system-clipboard = pkgs.fetchFromGitHub {
-            owner = "orhnk";
-            repo = "system-clipboard.yazi";
-            rev = "ed946c3932937cb58b1bcaaf0e45f8e26b14f151";
-            hash = "sha256-1qbi/oOcnWTliP+FT4Yk4rwPCRu4KQh3EHJzLY+noUw=";
-          };
-          # nixpkgs' yaziPlugins.compress (tag 0.6) calls fs.unique_name, which
-          # yazi 26.x removed. Switch to it once nixpkgs packages a newer rev:
-          # https://github.com/KKV9/compress.yazi/issues/39
-          compress = pkgs.fetchFromGitHub {
-            owner = "KKV9";
-            repo = "compress.yazi";
-            rev = "80e5268ec74c7ac17d4d739e13a9958cba4c70d3";
-            hash = "sha256-9cdA8D/TtwHcLqrtoyIixA0YJmTs+c8FSNrjxp8CYI0=";
-          };
+          omp = inputs.yazi-omp;
+          system-clipboard = inputs.yazi-system-clipboard;
+          compress = inputs.yazi-compress;
         };
 
         initLua = ''

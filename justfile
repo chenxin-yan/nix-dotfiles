@@ -13,13 +13,14 @@ switch TARGET='':
 doctor:
     {{ quote(justfile_directory() / "scripts/utils/doctor.sh") }}
 
-# Update flake inputs
-update:
-    nix flake update
+# Regenerate flake.nix from the inputs modules declare (flake-file.inputs), then lock added/removed ones
+write-flake:
+    nix run .#write-flake
+    nix flake lock
 
-# Update pinned fetchFromGitHub dependencies to latest
-update-pins *ARGS:
-    ./scripts/utils/update-pins.sh {{ARGS}}
+# Regenerate flake.nix, then update all inputs (or just the named ones)
+update *INPUTS: write-flake
+    nix flake update {{INPUTS}}
 
 # Clean up old generations and garbage collect
 clean:

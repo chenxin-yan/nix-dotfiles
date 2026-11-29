@@ -6,7 +6,7 @@ Nix flake for my Macs (nix-darwin) and NixOS machines, with Home Manager for eve
 
 ### Features
 
-A feature (`features.<name>`) keeps its `darwin`, `nixos` and `homeManager` parts in one file, plus the other features it `includes`. There are no enable flags: a feature is on when a host selects it, directly or through a profile.
+A feature (`features.<name>`) keeps its `darwin`, `nixos` and `homeManager` parts in one file, plus the other features it `includes` and the flake inputs it uses (`flake-file.inputs`). `flake.nix` is generated from those by [flake-file](https://github.com/denful/flake-file); don't edit it, run `just write-flake`. There are no enable flags: a feature is on when a host selects it, directly or through a profile.
 
 ### Profiles
 
@@ -93,10 +93,10 @@ Nix can't sign in to accounts, approve macOS permissions or join networks. Do th
 
 | Command                           | What it does                                                          |
 | --------------------------------- | --------------------------------------------------------------------- |
-| `just switch`                     | Pull, rebuild and activate this machine (checks its host entry)       |
+| `just switch`                     | Pull, rebuild and activate this machine (checks its host entry and that `flake.nix` is current) |
 | `just switch <target>`            | Same, once, for a machine whose hostname doesn't match its target yet |
-| `just update`                     | Update flake inputs                                                   |
-| `just update-pins`                | Update pinned `fetchFrom*` sources                                    |
+| `just update [input…]`            | Regenerate `flake.nix`, then update all inputs or the named ones      |
+| `just write-flake`                | Regenerate `flake.nix` after changing a module's `flake-file.inputs`  |
 | `just clean`                      | Garbage-collect with this host's retention, then optimise the store   |
 | `just fmt`                        | Format Nix files                                                      |
 | `just doctor`                     | Check this machine's secrets, SSH agent and GitHub access             |

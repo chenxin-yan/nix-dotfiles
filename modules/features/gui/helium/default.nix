@@ -112,6 +112,13 @@ let
   };
 in
 {
+  # Helium isn't in nixpkgs; this repackages its official Linux .deb and is
+  # bumped by a bot. The Mac gets the Homebrew cask instead.
+  flake-file.inputs.helium = {
+    url = "github:oxcl/nix-flake-helium-browser";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   features.helium = {
     includes = with config.features; [ paths ];
 

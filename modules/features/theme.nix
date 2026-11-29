@@ -9,6 +9,11 @@ let
   };
 in
 {
+  flake-file.inputs.catppuccin = {
+    url = "github:catppuccin/nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   features.theme = {
     nixos = {
       imports = [ inputs.catppuccin.nixosModules.catppuccin ];
