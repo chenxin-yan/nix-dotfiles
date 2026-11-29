@@ -18,15 +18,15 @@
   mattpocockSkills = pkgs.fetchFromGitHub {
     owner = "mattpocock";
     repo = "skills";
-    rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823";
-    hash = "sha256-fc5+qmchp1IQ/rQP1olWKC1eC4VdYhaB7YYzC3+JBe0=";
+    rev = "bbadaa631c37af594e5a05c9cefacd9956136b18";
+    hash = "sha256-Y+tDX8bKHQ5hGp0R+DSmF2qs8r2tdBg/f4SA9kSeAm4=";
   };
 
   pstack = pkgs.fetchFromGitHub {
     owner = "backnotprop";
     repo = "pstack";
-    rev = "d164eec2abdeffe63b2f4cd9fa1426723910a3be";
-    hash = "sha256-hGfJnlmgcyav15Q9t1vVgDAWXNbgsV0woizhsbxDaGs=";
+    rev = "942df8d2113ac7fb8197b0a648956b9e4165943a";
+    hash = "sha256-oA7NtIuXvBqjgJdN+kTvy4yOZubNbTLq949+gm0FzTo=";
   };
 
   ponytail = pkgs.fetchFromGitHub {
