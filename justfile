@@ -26,10 +26,9 @@ clean:
     #!/usr/bin/env bash
     set -euo pipefail
     case "$(uname -s)" in Darwin) kind=darwin ;; *) kind=nixos ;; esac
-    # Retention is this host's nix.gc.options, set by the nix-gc feature.
-    args=$(nix eval --raw {{ quote(justfile_directory()) }}"#${kind}Configurations.$(hostname).config.nix.gc.options")
-    sudo -- "$(command -v nix-collect-garbage)" $args
-    sudo -- "$(command -v nix-store)" --optimise
+    # Retention is this host's programs.nh.clean.extraArgs, set by the nix-gc feature.
+    args=$(nix eval --raw {{ quote(justfile_directory()) }}"#${kind}Configurations.$(hostname).config.programs.nh.clean.extraArgs")
+    nh clean all $args --optimise
 
 # sops reads the admin key from 1Password whenever it needs one; nothing
 # is written to disk. Any enrolled host key works for decryption too, but
