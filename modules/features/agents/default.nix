@@ -122,6 +122,9 @@ in
       # Codex reads skills from ~/.agents/skills natively. Auth: `codex login`.
       programs.codex.enable = true;
 
+      # Google's Antigravity agent TUI (`agy`). Auth: sign in on first launch.
+      home.packages = [ pkgs.antigravity-cli ];
+
       home.file = ponytailSkillFiles // {
         # programs.codex.context would need an eval-time read of the pinned source.
         ".codex/AGENTS.md".source = instructions;
