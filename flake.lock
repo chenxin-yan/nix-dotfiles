@@ -203,24 +203,6 @@
         "type": "github"
       }
     },
-    "flake-utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1794427683,
-        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "cd489559845d81f673a12885576016c65cbe9363",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "helium": {
       "inputs": {
         "nixpkgs": [
@@ -375,27 +357,6 @@
         "owner": "nix-darwin",
         "ref": "master",
         "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
-    "nix-dokploy": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795699950,
-        "narHash": "sha256-LkV1hJX676t8Ml6ix9fNgwtY+00kQ7ESnguvhxBJqtc=",
-        "owner": "el-kurto",
-        "repo": "nix-dokploy",
-        "rev": "ec0fa789514c2fd8210ecf3af2919d3d3f1c0279",
-        "type": "github"
-      },
-      "original": {
-        "owner": "el-kurto",
-        "repo": "nix-dokploy",
         "type": "github"
       }
     },
@@ -673,7 +634,6 @@
         "lanzaboote": "lanzaboote",
         "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
-        "nix-dokploy": "nix-dokploy",
         "nix-homebrew": "nix-homebrew",
         "nixos-hardware": "nixos-hardware",
         "nixos-raspberrypi": "nixos-raspberrypi",
@@ -746,21 +706,6 @@
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/slxh/latex/sourcesans"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1791244623,
-        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
       }
     },
     "uv2nix": {

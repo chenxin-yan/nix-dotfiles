@@ -109,7 +109,7 @@ Nix can't sign in to accounts, approve macOS permissions or join networks. Do th
 
 API keys are encrypted in `secrets/`. Each enrolled machine decrypts them at activation with its SSH host key; the `just secret*` recipes use the admin key, stored in 1Password as `sops-admin`.
 
-- **Change a key:** `just secret-set <name>`, commit, then `just switch` on each machine. A key only one machine uses lives in its own file: `just secret-set <name> secrets/hosts/<host>.yaml` (e.g. the Pi's `hermes-env`). Dokploy's keys can't be changed this way; see `modules/features/services/dokploy.nix`.
+- **Change a key:** `just secret-set <name>`, commit, then `just switch` on each machine. A key only one machine uses lives in its own file: `just secret-set <name> secrets/hosts/<host>.yaml` (e.g. the Pi's `hermes-env`).
 - **Use one in a feature:** include `secrets`, declare `sops.secrets.<name>.owner = host.login;` in the feature's `darwin` and `nixos` parts, and have the program read `osConfig.sops.secrets.<name>.path` when it runs. Never read the value during evaluation; it would end up in the Nix store.
 - **Enrol a machine:** the onboarding wizard prints the command. By hand: `just secrets-enrol <name> '<key>'` with that machine's `/etc/ssh/ssh_host_ed25519_key.pub`, then commit and push before its first switch. Re-enrolling replaces the old key.
 - **A machine is lost:** delete its line from `modules/hosts/_host-keys.json` and its `secrets/hosts/<host>.yaml` if it has one (rekeying stops on a file with no enrolled host), run `just secrets-rekey`, commit, and rotate the API keys with their providers.
@@ -140,7 +140,6 @@ Nix doesn't update these; check them every few months.
 | framework        | BIOS and device firmware, through fwupd                    | `fwupdmgr refresh && fwupdmgr update`                                                                                                                                                   |
 | minipc           | BIOS (GEEKOM A6; not on fwupd)                             | Download from GEEKOM's support site and flash by hand                                                                                                                                   |
 | pi               | Bootloader EEPROM, a flash chip outside any disk           | From the dotfiles checkout, `nix shell --inputs-from . nixpkgs#raspberrypi-eeprom -c sudo rpi-eeprom-update -a`, then reboot. Its images come from the locked nixpkgs, so they may lag. |
-| pi               | Apps deployed through Dokploy and their images             | Dokploy's UI. Dokploy, Traefik and PostgreSQL themselves are pinned by nix-dokploy.                                                                                                     |
 
 ### Things to know
 

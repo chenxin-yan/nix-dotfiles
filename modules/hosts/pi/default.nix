@@ -17,7 +17,6 @@
       server
       secrets
       hermes
-      dokploy
       agents
     ];
 
@@ -97,8 +96,7 @@
         # TODO: remove once https://github.com/NixOS/nixpkgs/issues/569970 is
         # fixed (fix PR: https://github.com/NixOS/nixpkgs/pull/569997): dhcpcd hands the router's DNS servers to resolved through a
         # polkit rule (nixpkgs#370971) but doesn't turn polkit on; without it
-        # resolved has no upstream servers, and Docker containers can't
-        # resolve names.
+        # resolved has no upstream servers.
         security.polkit.enable = true;
 
         system.stateVersion = "26.11";
