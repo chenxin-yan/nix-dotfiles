@@ -1,6 +1,45 @@
+{ inputs, ... }:
 {
+  # OpenLogi's own update feed: version, URL and sha256 of each signed build.
+  # `nix flake update` refreshes it alongside nixpkgs.
+  flake-file.inputs.openlogi-feed = {
+    url = "https://updates.openlogi.org/channels/stable/latest.json";
+    flake = false;
+  };
+
   features.logitech = {
-    darwin.homebrew.casks = [ "openlogi" ];
+    # Upstream's signed, notarized app instead of nixpkgs' darwin build: an
+    # ad-hoc signature changes every build and TCC would drop the agent's
+    # Accessibility grant on each update.
+    darwin =
+      { lib, pkgs, ... }:
+      let
+        feed = lib.importJSON inputs.openlogi-feed;
+        arch = if pkgs.stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64";
+        asset = lib.findFirst (
+          a: a.os == "macos" && a.arch == arch
+        ) (throw "OpenLogi feed has no macOS ${arch} build") feed.assets;
+        openlogi = pkgs.stdenvNoCC.mkDerivation {
+          pname = "openlogi";
+          inherit (feed) version;
+          src = pkgs.fetchurl { inherit (asset) url sha256; };
+          nativeBuildInputs = [ pkgs._7zz ];
+          unpackPhase = ''7zz x -snld "$src" OpenLogi/OpenLogi.app >/dev/null'';
+          installPhase = ''
+            mkdir -p $out/Applications $out/bin
+            mv OpenLogi/OpenLogi.app $out/Applications/
+            ln -s $out/Applications/OpenLogi.app/Contents/MacOS/openlogi $out/bin/openlogi
+          '';
+          # Fixup would rewrite files inside the signed bundle.
+          dontFixup = true;
+        };
+      in
+      {
+        environment.systemPackages = [ openlogi ];
+        warnings = lib.optional (feed.version != pkgs.openlogi.version) ''
+          OpenLogi on macOS is ${feed.version} (upstream feed) but nixpkgs, which NixOS uses, has ${pkgs.openlogi.version}.
+        '';
+      };
 
     nixos =
       { config, lib, ... }:
@@ -46,13 +85,13 @@
         };
 
         settings = {
-          schema_version = 8;
+          schema_version = 11;
           selected_device = "serial:2312ap01jmr8";
           keyboard = { };
 
           app_settings = {
             launch_at_login = !pkgs.stdenv.hostPlatform.isLinux;
-            # Nix updates OpenLogi; keep its updater off even if the default changes.
+            # Nix pins OpenLogi on both platforms; keep its updater off.
             check_for_updates = false;
             auto_install_updates = false;
             update_prompt_seen = true;
@@ -60,10 +99,18 @@
 
           devices = {
             "serial:2312ap01jmr8" = {
-              dpi = 1300;
+              dpi = 2150;
               invert_scroll = true;
+              smooth_wheel = true;
+              bindings.GestureButton = {
+                Up = "MissionControl";
+                Down = "AppExpose";
+                Left = "NextDesktop";
+                Right = "PreviousDesktop";
+                Click = "ShowDesktop";
+              };
               smartshift = {
-                auto_disengage = 10;
+                auto_disengage = 12;
                 mode = "ratchet";
                 tunable_torque = 0;
               };

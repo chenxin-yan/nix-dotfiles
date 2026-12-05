@@ -63,6 +63,10 @@
     };
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    openlogi-feed = {
+      url = "https://updates.openlogi.org/channels/stable/latest.json";
+      flake = false;
+    };
     pi-catppuccin = {
       url = "github:otahontas/pi-coding-agent-catppuccin";
       inputs.nixpkgs.follows = "nixpkgs";

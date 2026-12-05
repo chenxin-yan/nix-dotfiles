@@ -494,6 +494,18 @@
         "type": "github"
       }
     },
+    "openlogi-feed": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-Gf2zhU0l/sRL8x4LIeNQI+Yt4hlukDxPjwo7lFi4e+0=",
+        "type": "file",
+        "url": "https://updates.openlogi.org/channels/stable/latest.json"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://updates.openlogi.org/channels/stable/latest.json"
+      }
+    },
     "pi-catppuccin": {
       "inputs": {
         "nixpkgs": [
@@ -638,6 +650,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_3",
+        "openlogi-feed": "openlogi-feed",
         "pi-catppuccin": "pi-catppuccin",
         "ponytail": "ponytail",
         "pstack": "pstack",
