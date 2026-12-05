@@ -28,8 +28,8 @@
               left = 6;
               bottom = 6;
               top = [
-                { monitor."LG" = 44; }
-                { monitor."DELL S2725QC" = 44; }
+                { monitor."LG" = 38; }
+                { monitor."DELL S2725QC" = 38; }
                 12
               ];
               right = 6;
