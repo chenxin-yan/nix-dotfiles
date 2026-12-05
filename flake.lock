@@ -235,11 +235,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796457641,
-        "narHash": "sha256-j2bjoiP48lFGCdoMJ55xJMHPKmLPz9lnCcx44qiqS/M=",
+        "lastModified": 1796505643,
+        "narHash": "sha256-0KmhK0yG9mgT1QXhk2fSEPEq5eF45e0obZ6NTQU9gGs=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "74fc2c77a8aa74149f639374f93cbe8da41b337b",
+        "rev": "abf1b7d79db7d71710360184f0ce3a41678c7bcf",
         "type": "github"
       },
       "original": {
@@ -326,11 +326,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796456437,
-        "narHash": "sha256-bbxptsUSsWaB9nXeC9I7ugqth5rISvTen4kNzS6MCdo=",
+        "lastModified": 1796472294,
+        "narHash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "4536c43243015826ff5a107fa6379f3f2419ae6c",
+        "rev": "f72828b1963140a33111a18bb3c4c64ebac305bc",
         "type": "github"
       },
       "original": {
@@ -480,11 +480,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796090349,
-        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "github"
       },
       "original": {
