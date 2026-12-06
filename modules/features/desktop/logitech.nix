@@ -101,7 +101,9 @@
             "serial:2312ap01jmr8" = {
               dpi = 2150;
               invert_scroll = true;
-              smooth_wheel = true;
+              # The button behind the wheel defaults to cycling dpi_presets, which
+              # does nothing without presets; give it back its firmware job.
+              bindings.DpiToggle = "ToggleSmartShift";
               bindings.GestureButton = {
                 Up = "MissionControl";
                 Down = "AppExpose";
@@ -171,6 +173,12 @@
         xdg.configFile."openlogi/config.toml" = {
           source = (pkgs.formats.toml { }).generate "openlogi-config.toml" settings;
           force = true;
+          # The agent rereads config.toml only when it starts or the GUI opens.
+          onChange =
+            if pkgs.stdenv.hostPlatform.isDarwin then
+              "/bin/launchctl kickstart -k gui/$(id -u)/org.openlogi.agent.service || true"
+            else
+              "${pkgs.systemd}/bin/systemctl --user try-restart openlogi-agent.service || true";
         };
       };
   };
