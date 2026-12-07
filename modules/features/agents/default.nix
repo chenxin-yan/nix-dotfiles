@@ -123,7 +123,12 @@ in
       programs.codex.enable = true;
 
       # Google's Antigravity agent TUI (`agy`). Auth: sign in on first launch.
-      home.packages = [ pkgs.antigravity-cli ];
+      # antigravity-acp is the standalone ACP server T3 Code runs; point T3's
+      # Antigravity binary path at agy_acp_server (it needs the sibling harness).
+      home.packages = [
+        pkgs.antigravity-cli
+        pkgs.antigravity-acp
+      ];
 
       home.file = ponytailSkillFiles // {
         # programs.codex.context would need an eval-time read of the pinned source.
