@@ -5,6 +5,7 @@ let
     { host, ... }:
     {
       sops.secrets.firecrawl.owner = host.login;
+      sops.secrets.slack-mcp-user-token.owner = host.login;
     };
 in
 {
@@ -276,6 +277,16 @@ in
         # (/fast still toggles per session). Costs more than standard speed.
         ".pi/agent/extensions/fast.json".text = builtins.toJSON {
           enabled = true;
+        };
+
+        # Slack's MCP server acting as me, via the cyan-pi app's user token
+        # (xoxp). The token is read at use, so it never enters the store.
+        # Read-only like settings.json: /mcp exposure toggles don't persist.
+        ".pi/agent/mcp.json".text = builtins.toJSON {
+          mcpServers.slack = {
+            url = "https://mcp.slack.com/mcp";
+            headers.Authorization = "!echo Bearer $(${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.slack-mcp-user-token.path})";
+          };
         };
 
         ".pi/agent/AGENTS.md".source = ../config/AGENTS.md;
