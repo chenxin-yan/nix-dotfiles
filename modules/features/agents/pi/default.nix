@@ -84,6 +84,9 @@ in
         # /fast toggles provider Fast mode (Codex `service_tier: priority`,
         # Claude `speed: fast` + beta) for the selected model.
         "@diegopetrucci/pi-fast"
+        # Remote-control pi from Slack DMs over Socket Mode. /slk-bridge;
+        # tokens live in ~/.pi/slk-bridge.json (written by the extension).
+        "pi-slack-bridge"
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         # Desktop app observation and control. The NixOS host is headless.
