@@ -56,12 +56,12 @@ git -C "$root" -c url.https://github.com/.insteadOf=git@github.com: pull --ff-on
 # flake.nix is generated from the modules' flake-file.inputs; a stale one
 # would silently build with the old inputs.
 nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.check-flake-file" \
-  || die "flake.nix is out of date with the modules' flake-file.inputs (diff above); run 'just write-flake', then switch"
+  || die "the flake.nix check failed (see above). If it shows a diff, flake.nix is out of date with the modules' flake-file.inputs: run 'just write-flake', then switch"
 
 # Each secret is encrypted for exactly the hosts that declare it; a host
 # missing from one would fail partway through activation.
 nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.secrets" \
-  || die "secrets don't match the hosts' declarations (see above); run 'just secrets-rekey', then switch"
+  || die "the secrets check failed (see above). If it names a secret, its readers aren't the hosts that declare it: run 'just secrets-rekey', then switch"
 
 if [ $# -eq 1 ]; then
   target="$1"
