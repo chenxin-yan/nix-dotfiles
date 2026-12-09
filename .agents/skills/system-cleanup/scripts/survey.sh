@@ -5,23 +5,40 @@
 #
 # Line kinds:
 #   MACHINE    host, OS, uptime, free disk
-#   REPO       clone, with counts for branches, gone/no upstream, stashes
+#   PATHS      resolved dev and atlas roots from the machine's environment
+#   REPO       clone (or submodule with linked worktrees), with branch/stash counts
 #   WT         worktree of the REPO above; `primary` is the clone itself
 #   ORPHAN     checkout whose owning repo is gone
 #   TMP        own entries in a temp dir, and how many are older than 7 days
 #   PROC       own process running for over a day: pid, parent pid, age
-set -u
 # Keep `git status` from rewriting the index: the survey must leave no trace,
 # and index mtime is half of idle_days.
 export GIT_OPTIONAL_LOCKS=0
 
 user=$(id -un)
+# Load Home Manager session variables (DEV_PATH, ATLAS_PATH) in non-login shells
+# before enabling `set -u`, since profile scripts may reference unset variables.
+for f in \
+  "/etc/profiles/per-user/$user/etc/profile.d/hm-session-vars.sh" \
+  "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" \
+  "$HOME/.local/state/nix/profiles/home-manager/home-path/etc/profile.d/hm-session-vars.sh"; do
+  [ -r "$f" ] && . "$f" && break
+done
+
+set -u
+idle_days=7
+
+dev_root=${DEV_PATH:-}
+[ -z "$dev_root" ] && [ -d "$HOME/dev" ] && dev_root="$HOME/dev"
+atlas_root=${ATLAS_PATH:-}
+
 now=$(date +%s)
 mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null || echo 0; }
 
 printf 'MACHINE\t%s\t%s\t%s\t%s\n' "$(hostname)" "$(uname -s)" \
   "$(uptime | sed 's/^ *//; s/,.*//')" \
   "$(df -Ph "$HOME" | awk 'END { print $4 " free, " $5 " used" }')"
+printf 'PATHS\tdev=%s\tatlas=%s\n' "${dev_root:--}" "${atlas_root:--}"
 
 # Where every own process stands and what it runs: a worktree that one
 # stands in, or runs a file from, is live.
@@ -47,8 +64,8 @@ wt_line() {
     fi
     # Upper bound: a squash-merged branch still counts its commits here.
     unpushed=$(git -C "$w" rev-list --count HEAD --not --remotes 2>/dev/null)
-    # Last commit, checkout or staging, whichever is newest.
-    for t in "$gitdir/HEAD" "$gitdir/logs/HEAD" "$gitdir/index"; do
+    # HEAD and index only: git gc / reflog expiry rewrites logs/HEAD across all worktrees at once.
+    for t in "$gitdir/HEAD" "$gitdir/index"; do
       t=$(mtime "$t")
       [ "$t" -gt "$newest" ] && newest=$t
     done
@@ -59,21 +76,21 @@ wt_line() {
     "$w" "$b" "$dirty" "${unpushed:--}" "$idle" "${flags#,}"
 }
 
-repo() {
-  local r=$1 w='' b='' flags='' first=,primary refs line
-  # Test fixtures leave `.git` directories that are no repository at all.
-  git -C "$r" rev-parse --git-dir >/dev/null 2>&1 || return 0
-  refs=$(git -C "$r" for-each-ref --format='%(upstream)|%(upstream:track)' refs/heads)
-  printf 'REPO\t%s\tbranches=%s\tgone=%s\tno_upstream=%s\tstashes=%s\n' "$r" \
+emit_repo() {
+  local gd=$1 display=$2 w='' b='' flags='' first=,primary refs line
+  refs=$(git --git-dir="$gd" for-each-ref --format='%(upstream)|%(upstream:track)' refs/heads 2>/dev/null)
+  printf 'REPO\t%s\tbranches=%s\tgone=%s\tno_upstream=%s\tstashes=%s\n' "$display" \
     "$(printf '%s' "$refs" | grep -c .)" \
     "$(printf '%s' "$refs" | grep -c '|\[gone\]$')" \
     "$(printf '%s' "$refs" | grep -c '^|')" \
-    "$(git -C "$r" stash list 2>/dev/null | wc -l | tr -d ' ')"
+    "$(git --git-dir="$gd" stash list 2>/dev/null | wc -l | tr -d ' ')"
   # Porcelain records end on a blank line; the echo closes the last one.
-  { git -C "$r" worktree list --porcelain; echo; } | while IFS= read -r line; do
+  { git --git-dir="$gd" worktree list --porcelain 2>/dev/null; echo; } | while IFS= read -r line; do
     case $line in
       worktree\ *)
         w=${line#worktree } b=detached flags=$first
+        # Submodule gitdirs report the gitdir itself as the primary entry.
+        [ -n "$first" ] && [ "$w" = "$gd" ] && w=$display
         first=''
         ;;
       branch\ *) b=${line#branch refs/heads/} ;;
@@ -81,6 +98,23 @@ repo() {
       prunable*) flags="$flags,prunable" ;;
       '') [ -n "$w" ] && wt_line; w='' ;;
     esac
+  done
+}
+
+repo() {
+  local r=$1 gd sub_wd sub_gd cw sub_wt
+  # Test fixtures leave `.git` directories that are no repository at all.
+  gd=$(git -C "$r" rev-parse --absolute-git-dir 2>/dev/null) || return 0
+  emit_repo "$gd" "$r"
+  # Submodules keep their gitdirs under .git/modules, pruned by the outer find.
+  [ -d "$gd/modules" ] || return 0
+  find "$gd/modules" -type d -name worktrees 2>/dev/null | sort | while IFS= read -r sub_wd; do
+    [ -n "$(ls -A "$sub_wd" 2>/dev/null)" ] || continue
+    sub_gd=$(dirname "$sub_wd")
+    cw=$(git --git-dir="$sub_gd" config --get core.worktree 2>/dev/null)
+    sub_wt=''
+    [ -n "$cw" ] && sub_wt=$(cd "$sub_gd" && cd "$cw" 2>/dev/null && pwd)
+    emit_repo "$sub_gd" "${sub_wt:-$sub_gd}"
   done
 }
 
@@ -92,7 +126,7 @@ repo() {
 {
   find "$HOME" -maxdepth 5 \( -name Library -o -name .Trash \) -prune \
     -o -name .git -print -prune
-  find "${DEV_PATH:-$HOME/dev}" /tmp/ ${TMPDIR:+"$TMPDIR"} -maxdepth 8 \
+  find ${dev_root:+"$dev_root"} /tmp/ ${TMPDIR:+"$TMPDIR"} -maxdepth 8 \
     -name .git -print -prune
 } 2>/dev/null | sort -u | while IFS= read -r g; do
   d=$(dirname "$g")
@@ -103,12 +137,15 @@ repo() {
   fi
 done
 
-for d in /tmp/ ${TMPDIR:+"$TMPDIR"} "$HOME/tmp"; do
+tmp_dirs=(/tmp/)
+[ -n "${TMPDIR:-}" ] && [ "${TMPDIR%/}" != /tmp ] && tmp_dirs+=("$TMPDIR")
+tmp_dirs+=("$HOME/tmp")
+for d in "${tmp_dirs[@]}"; do
   [ -d "$d" ] || continue
-  [ "$d" = /tmp ] && continue # TMPDIR pointing at /tmp: already counted
-  printf 'TMP\t%s\tentries=%s\tolder_7d=%s\n' "$d" \
+  printf 'TMP\t%s\tentries=%s\tolder_%sd=%s\n' "$d" \
     "$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" 2>/dev/null | wc -l | tr -d ' ')" \
-    "$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" -mtime +6 2>/dev/null | wc -l | tr -d ' ')"
+    "$idle_days" \
+    "$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" -mtime +"$((idle_days - 1))" 2>/dev/null | wc -l | tr -d ' ')"
 done
 
 # etime carries a day field ("12-03:04:05") only past 24 hours. System and
