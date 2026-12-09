@@ -124,6 +124,8 @@
         # Docked with the lid shut, the fingerprint reader in the power button
         # is out of reach, yet pam_fprintd waits for it before sudo and polkit
         # fall back to the password. Skip it while the lid is closed.
+        # `rules` is experimental (hidden in nixpkgs' pam.nix, may change
+        # without notice): recheck this after nixpkgs bumps.
         # TODO: drop once this fprintd MR is merged and released in nixpkgs:
         # https://gitlab.freedesktop.org/libfprint/fprintd/-/merge_requests/256
         security.pam.services = lib.genAttrs [ "sudo" "polkit-1" ] (name: {
@@ -131,7 +133,7 @@
             order = config.security.pam.services.${name}.rules.auth.fprintd.order - 1;
             # On success, skip the one module after this: pam_fprintd.
             control = "[success=1 default=ignore]";
-            modulePath = "${pkgs.linux-pam}/lib/security/pam_exec.so";
+            modulePath = "${config.security.pam.package}/lib/security/pam_exec.so";
             args = [
               "quiet"
               "quiet_log"
