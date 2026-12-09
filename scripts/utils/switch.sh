@@ -58,6 +58,11 @@ git -C "$root" -c url.https://github.com/.insteadOf=git@github.com: pull --ff-on
 nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.check-flake-file" \
   || die "flake.nix is out of date with the modules' flake-file.inputs (diff above); run 'just write-flake', then switch"
 
+# Each secret is encrypted for exactly the hosts that declare it; a host
+# missing from one would fail partway through activation.
+nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.secrets" \
+  || die "secrets don't match the hosts' declarations (see above); run 'just secrets-rekey', then switch"
+
 if [ $# -eq 1 ]; then
   target="$1"
   selection="explicit target"

@@ -31,66 +31,91 @@ clean:
     args=$(nix eval --raw {{ quote(justfile_directory()) }}"#${kind}Configurations.$(hostname).config.programs.nh.clean.extraArgs")
     nh clean all $args --optimise
 
-# sops reads the admin key from 1Password whenever it needs one; nothing
-# is written to disk. Any enrolled host key works for decryption too, but
-# only root can read those.
+# Reading a secret needs the admin key, which sops fetches from 1Password
+# when it needs one; nothing is written to disk. Setting one doesn't:
+# encrypting only uses the readers' public keys.
 export SOPS_AGE_KEY_CMD := "op document get sops-admin"
 
 # The 1Password app unlocks op on desktops; elsewhere sign in for this recipe.
 op_signin := 'op whoami >/dev/null 2>&1 || eval "$(op signin)"'
 
-# Set one secret from a hidden prompt (FILE: secrets/shared.yaml or secrets/hosts/<host>.yaml)
-secret-set NAME FILE='secrets/shared.yaml':
+# .sops.yaml lists each secret's readers: the hosts that declare it.
+sops_config := 'install -m 0644 "$(nix build --no-link --print-out-paths .#sops-config)" .sops.yaml'
+
+# Fails, naming the secret, when a file's readers aren't the hosts that declare it.
+check_secrets := 'nix build --no-link ".#checks.$(nix eval --raw --impure --expr builtins.currentSystem).secrets"'
+
+# Set or rotate one secret, from a hidden prompt or stdin (declare sops.secrets.<name> in a feature first)
+secret-set NAME:
     #!/usr/bin/env bash
     set -euo pipefail
-    name={{ quote(NAME) }} file={{ quote(FILE) }}
+    name={{ quote(NAME) }}
+    file="secrets/$name.yaml"
     [[ $name =~ ^[a-z0-9_-]+$ ]] || { echo "secret names use a-z, 0-9, _ and -" >&2; exit 1; }
-    {{ op_signin }}
-    if [ ! -e "$file" ]; then
-      mkdir -p "$(dirname "$file")"
-      printf '{}\n' > "$file"
-      sops encrypt --in-place "$file"
+    # sops would store a key with this suffix in plaintext.
+    [[ $name != *_unencrypted ]] || { echo "secret names can't end in _unencrypted" >&2; exit 1; }
+    {{ sops_config }}
+    grep -qxF "  - path_regex: ^secrets/$name\\.yaml\$" .sops.yaml \
+      || { echo "no host declares sops.secrets.$name; declare it in a feature (and git add it) first" >&2; exit 1; }
+    if [ -t 0 ]; then
+      read -rsp "Value for $name: " value; echo
+      # read without readline keeps a terminal's bracketed-paste markers.
+      value=${value#$'\e[200~'}; value=${value%$'\e[201~'}
+    else
+      value=$(cat)
+      # A file's worth of lines (a dotenv) ends in a newline; a token doesn't.
+      [[ $value != *$'\n'* ]] || value+=$'\n'
     fi
-    read -rsp "Value for $name: " value; echo
-    # read without readline keeps a terminal's bracketed-paste markers.
-    value=${value#$'\e[200~'}; value=${value%$'\e[201~'}
-    # JSON on stdin keeps the value out of argv and shell history.
-    printf '%s' "$value" | jq -Rs . | sops set --value-stdin "$file" "[\"$name\"]"
-    echo "Set $name in $file. Commit it, then switch the hosts that use it."
+    [ -n "$value" ] || { echo "empty value; $file left as it was" >&2; exit 1; }
+    # The value goes through stdin, so it's in no argv or shell history.
+    encrypted=$(printf '%s' "$value" | jq -Rs --arg name "$name" --arg date "$(date +%F)" '{($name): ., rotated_unencrypted: $date}' \
+      | sops encrypt --filename-override "$file" --input-type json --output-type yaml /dev/stdin)
+    mkdir -p secrets
+    printf '%s\n' "$encrypted" > "$file"
+    # Git-backed flakes don't see untracked files.
+    git add -- "$file" .sops.yaml
+    echo "Set $name. Commit and push, then switch the hosts that use it (just secrets-status)."
 
-# Edit an encrypted file in $EDITOR (sops keeps a plaintext temp copy while it is open)
-secrets-edit FILE='secrets/shared.yaml':
+# Edit one secret in $EDITOR (sops keeps a plaintext temp copy while it is open)
+secrets-edit NAME:
     #!/usr/bin/env bash
     set -euo pipefail
+    file=secrets/{{ quote(NAME) }}.yaml
     {{ op_signin }}
-    sops edit {{ quote(FILE) }}
+    before=$(cksum < "$file")
+    sops edit "$file"
+    [ "$before" = "$(cksum < "$file")" ] || sops set "$file" '["rotated_unencrypted"]' "\"$(date +%F)\""
 
-# Let a machine decrypt: record its host key (from `cat /etc/ssh/ssh_host_ed25519_key.pub` on it), then rekey
-secrets-enrol NAME KEY:
+# List each secret, when it was last set and the hosts that read it (all, or only HOST's)
+secrets-status HOST='':
     #!/usr/bin/env bash
     set -euo pipefail
-    name={{ quote(NAME) }} key="$(printf '%s' {{ quote(KEY) }} | cut -d' ' -f1,2)"
-    [[ $name =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "'$name' is not a host name" >&2; exit 1; }
-    [[ $key =~ ^ssh-ed25519\ [A-Za-z0-9+/=]+$ ]] || { echo "expected an ssh-ed25519 host public key" >&2; exit 1; }
-    f=modules/hosts/_host-keys.json
-    jq --sort-keys --arg n "$name" --arg k "$key" '.[$n] = $k' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-    {{ quote(just_executable()) }} secrets-rekey
-    echo "Enrolled $name. Commit and push $f, .sops.yaml and secrets/."
+    nix eval --json .#secrets \
+      | jq -r --arg host {{ quote(HOST) }} 'to_entries[] | select($host == "" or (.value | index($host))) | "\(.key)\t\(.value | join(" "))"' \
+      | while IFS=$'\t' read -r name hosts; do
+          date=$(sed -n 's/^rotated_unencrypted: "\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "secrets/$name.yaml" 2>/dev/null || true)
+          printf '%s\t%s\t%s\n' "${date:-missing}" "$name" "$hosts"
+        done | sort | column -t -s $'\t'
 
-# Regenerate .sops.yaml from modules/hosts/_host-keys.json and re-encrypt every secrets file for it
+# Re-encrypt each secret for the hosts that declare it now (after adding or removing a host, a host key or a feature)
 secrets-rekey:
     #!/usr/bin/env bash
     set -euo pipefail
     {{ op_signin }}
-    install -m 0644 "$(nix build --no-link --print-out-paths .#sops-config)" .sops.yaml
+    {{ sops_config }}
     shopt -s nullglob
-    # updatekeys doesn't search folders, so every file is named here. rotate
-    # gives each file a new data key, so a removed machine can't read later
-    # versions; rotate the API keys themselves if it may have seen them.
-    for file in secrets/*.yaml secrets/hosts/*.yaml; do
+    for file in secrets/*.yaml; do
+      name=$(basename "$file" .yaml)
+      grep -qxF "  - path_regex: ^secrets/$name\\.yaml\$" .sops.yaml \
+        || { echo "$file is declared by no host; git rm it, then rerun" >&2; exit 1; }
+      before=$(cksum < "$file")
       sops updatekeys --yes "$file"
-      sops rotate --in-place "$file"
+      # A new data key where the readers changed, so a removed machine can't
+      # read later versions; set the secret again if it may have seen it.
+      [ "$before" = "$(cksum < "$file")" ] || sops rotate --in-place "$file"
     done
+    {{ check_secrets }}
+    echo "Rekeyed. Commit and push .sops.yaml and secrets/."
 
 # Format all nix files
 fmt:

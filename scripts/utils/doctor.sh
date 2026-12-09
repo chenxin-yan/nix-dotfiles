@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only check that what Nix declares for this machine is in effect:
-# enrolment, published secrets, the SSH agent and GitHub access. Run after
+# its host key, published secrets, the SSH agent and GitHub access. Run after
 # onboarding or a switch:
 #   just doctor
 # Keep this runnable by macOS /bin/bash 3.2: no mapfile, arrays or ${var,,}.
@@ -30,13 +30,20 @@ case " $registered " in
 esac
 
 hostkey=/etc/ssh/ssh_host_ed25519_key.pub
-enrolled="$(jq -r --arg n "$target" '.[$n] // empty' "$root/modules/hosts/_host-keys.json")"
+declared="$(nix eval --raw --no-update-lock-file "$root#hosts.$target.hostKey" 2>/dev/null)"
 if [ ! -r "$hostkey" ]; then
   bad "no $hostkey; rerun bash scripts/onboard.sh"
-elif [ "$(cut -d' ' -f1,2 "$hostkey")" = "$enrolled" ]; then
-  ok "host key is enrolled"
+elif [ "$(cut -d' ' -f1,2 "$hostkey")" = "$declared" ]; then
+  ok "host key is the declared one"
 else
-  bad "host key is not the enrolled one; from a machine with 1Password: just secrets-enrol $target '$(cut -d' ' -f1,2 "$hostkey")'"
+  bad "host key is not hosts.$target.hostKey; set it to '$(cut -d' ' -f1,2 "$hostkey")' in modules/hosts/, then just secrets-rekey"
+fi
+
+if nix build --no-link --no-update-lock-file \
+  "$root#checks.$(nix eval --raw --impure --expr builtins.currentSystem).secrets" 2>/dev/null; then
+  ok "every secret is encrypted for exactly the hosts that declare it"
+else
+  bad "secrets don't match the hosts' declarations; just secrets-rekey"
 fi
 
 # A secret owned by the login must be readable here. Others (system services'

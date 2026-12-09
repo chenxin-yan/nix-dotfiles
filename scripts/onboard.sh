@@ -41,8 +41,10 @@ ask() {
 # your normal user:  bash scripts/onboard.sh
 # Needs only Bash, Nix and Git (never Just or NH); sudo is used for the final,
 # separately confirmed activation and, when the target reads secrets, to
-# create and read this machine's SSH host key. If asked to, it gives the
-# login its own SSH key and, after activation, adds it to GitHub with gh.
+# create and read this machine's SSH host key, which it declares as the
+# host's hostKey. If asked to, it signs in to 1Password to re-encrypt the
+# target's secrets for that key, gives the login its own SSH key and, after
+# activation, adds it to GitHub with gh.
 #
 # Stages: inspect; select/register; preserve the installation; compose the
 # Nix-owned baseline; review and evaluate; build, then activate; verify.
@@ -50,7 +52,7 @@ ask() {
 # anything but a complete "y..." line, including EOF, answers no. It never
 # resets or cleans the checkout, commits, pushes, updates flake.lock,
 # garbage-collects, reboots, or edits /etc/nixos; it pulls (fast-forward only)
-# only when you confirm an enrolment is pushed.
+# only when you confirm a rekey done on another machine is pushed.
 # Reruns reuse a registered target and stop on partial or conflicting state.
 #
 # Keep runnable by macOS /bin/bash 3.2: no mapfile, ${v,,}, GNU-only tool
@@ -702,27 +704,62 @@ if [ -n "$sops_files" ]; then
   ssh_to_age="$(locked_pkg ssh-to-age)/bin/ssh-to-age" || die "could not build ssh-to-age"
   gate "Test-decrypt them now with sudo, using only the host key? (nothing is printed)" \
     || declined "nothing was built or activated." "Rerun when you're ready to check secrets access."
-  # From the private half, which is what decrypts; a stale .pub would enrol
-  # the wrong key.
+  # From the private half, which is what decrypts; a stale .pub would
+  # declare the wrong key.
   pubkey="$(sudo ssh-keygen -y -f "$hostkey" </dev/null | cut -d' ' -f1,2)"
   [[ "$pubkey" =~ ^ssh-ed25519\ [A-Za-z0-9+/=]+$ ]] || die "$hostkey is not a readable ed25519 key"
   say "Its public host key: $pubkey"
-  if ! decrypts; then
-    warn "This machine can't decrypt $(printf '%s\n' "$sops_files" | sed 's|^/nix/store/[^/]*/||' | tr '\n' ' ')yet."
-    say "Enrol it from a machine with 1Password and this repo, then commit and push:"
-    step "just secrets-enrol $target '$pubkey'"
-    note "Copy the key from this screen or a trusted SSH session, not from ssh-keyscan."
-    while :; do
-      ask reply "Press Enter once it's pushed to pull (git pull --ff-only) and retest, or type q to stop:"
-      [ "$reply" != q ] || declined "nothing was built or activated." "Enrol $target, then rerun."
-      # --no-rebase: a rebasing pull refuses the staged host files.
-      git -C "$root" pull --ff-only --no-rebase -q || warn "git pull failed; pull by hand, then press Enter."
-      read_sops_files
-      ! decrypts || break
-      warn "Still can't decrypt. Check that the enrolment was pushed."
-    done
+
+  # The host file declares the key: the other machines pin it, and
+  # `just secrets-rekey` encrypts the target's secrets for it.
+  keyfile="$hostdir/default.nix"
+  [ -f "$keyfile" ] || keyfile="$hostdir.nix"
+  keyline="    hostKey = \"$pubkey\";"
+  if ! grep -qxF "$keyline" "$keyfile"; then
+    say "Declares it as the hostKey in ${keyfile#"$root/"}:"
+    note "$keyline"
+    gate "Write it?" \
+      || declined "nothing was built or activated." "Set hostKey in $hostrel yourself, then rerun."
+    awk -v add="$keyline" -v after="    login = \"$login\";" '
+      /^[[:space:]]*hostKey[[:space:]]*=/ { if (!done) print add; done = 1; next }
+      { print }
+      $0 == after && !done { print add; done = 1 }' "$keyfile" >"$work/keyfile"
+    grep -qxF "$keyline" "$work/keyfile" \
+      || die "no '    login = \"$login\";' line in ${keyfile#"$root/"}; add the line above by hand, then rerun"
+    cat "$work/keyfile" >"$keyfile"
   fi
-  say "This machine can decrypt every secrets file $target reads."
+
+  while ! decrypts; do
+    warn "$target's secrets aren't encrypted for this machine yet."
+    say "Re-encrypting them needs the admin key in 1Password, either:"
+    step "here: type y to sign in to 1Password (its sign-in address, email, Secret Key and password) and rekey"
+    step "elsewhere: copy $hostrel to a workstation, run just secrets-rekey there, commit and push, then press Enter to pull"
+    ask reply "y, Enter, or q to stop:"
+    case "$reply" in
+      q) declined "nothing was built or activated." "Rekey for $target, then rerun." ;;
+      y*)
+        # The recipe needs just, sops and op, which this machine only gets
+        # at activation; op is unfree.
+        tools="$(locked_pkg just)/bin:$(dirname "$sops_bin"):$(NIXPKGS_ALLOW_UNFREE=1 locked_pkg _1password-cli)/bin" \
+          || die "could not build just and the 1Password CLI"
+        # An account added before (a reinstall that kept the home) is signed
+        # in to by the recipe; a new one here, so its session reaches it.
+        [ -n "$(PATH="$tools:$PATH" op account list 2>/dev/null)" ] \
+          || eval "$(PATH="$tools:$PATH" op account add --signin)" \
+          || warn "1Password sign-in failed."
+        PATH="$tools:$PATH" NIX_CONFIG="extra-experimental-features = nix-command flakes" \
+          just --justfile "$root/justfile" --working-directory "$root" secrets-rekey \
+          || warn "Rekeying failed (see above)."
+        rekeyed_here=yes
+        ;;
+      *)
+        # --no-rebase: a rebasing pull refuses the staged host files.
+        git -C "$root" pull --ff-only --no-rebase -q || warn "git pull failed; pull by hand, then press Enter."
+        ;;
+    esac
+    read_sops_files
+  done
+  say "This machine can decrypt every secret $target reads."
 fi
 
 # ── Stage 6 ───────────────────────────────────────────────────────────────
@@ -829,7 +866,11 @@ if [ "$github" = yes ]; then
 elif [ "$github" = no ]; then
   warn "GitHub doesn't accept $sshkey yet: gh auth login -p ssh, or gh ssh-key add $sshkey.pub --title $target"
 fi
-step "Commit $hostrel when you are satisfied (not done for you)."
+if [ "${rekeyed_here:-no}" = yes ]; then
+  step "Commit $hostrel, .sops.yaml and secrets/ together when you are satisfied (not done for you), and push."
+else
+  step "Commit $hostrel when you are satisfied (not done for you)."
+fi
 if [ "$ssh_setup" = yes ]; then
   step "Once it's pushed, just switch the other machines so they accept this machine's key."
 fi

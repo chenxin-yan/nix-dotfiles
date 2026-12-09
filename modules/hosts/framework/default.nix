@@ -15,6 +15,7 @@
   hosts.framework = {
     system = "x86_64-linux";
     login = "cyan";
+    hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB9QRSkoFawCBrPaG9FE9R3ZXGi0FIRotcVM7GXIbWkH";
 
     features = with config.features; [
       workstation

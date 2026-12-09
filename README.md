@@ -45,7 +45,7 @@ The machinery is in `modules/flake/features.nix` and `modules/flake/hosts.nix`. 
 - **All machines**: [Nix](https://nixos.org/download/) with flakes enabled, and Git.
 - **macOS**: an Apple Silicon Mac and the Xcode Command Line Tools (`xcode-select --install`). Don't install Homebrew yourself: nix-homebrew manages it.
 - **NixOS**: already installed and booted, logged in as your normal user. Its `/etc/nixos` config is kept, not replaced.
-- **Secrets**: an onboarded machine with 1Password, to enrol the new one.
+- **Secrets**: your 1Password sign-in details (address, email, Secret Key, password), to re-encrypt the secrets for the new machine.
 
 ### Onboard a machine
 
@@ -55,13 +55,13 @@ cd ~/dotfiles
 bash scripts/onboard.sh
 ```
 
-The wizard evaluates, builds and activates the machine, asking before every change; its stages are described at the top of `scripts/onboard.sh`. For a new machine it writes `modules/hosts/<name>/`, keeping NixOS's own `/etc/nixos` config under `_installed/`; a reinstalled machine reuses its host file. Before building, it prints a `just secrets-enrol` command to run on a machine with 1Password, and waits until that's pushed. A new Mac gets `workstation desktop` and a new NixOS machine `workstation`: add other roles to the host file afterwards, and commit new host files.
+The wizard evaluates, builds and activates the machine, asking before every change; its stages are described at the top of `scripts/onboard.sh`. For a new machine it writes `modules/hosts/<name>/`, keeping NixOS's own `/etc/nixos` config under `_installed/`; a reinstalled machine reuses its host file. Before building, it declares the machine's SSH host key as the host's `hostKey` and offers to sign in to 1Password and run `just secrets-rekey`, so the machine can decrypt its secrets. A new Mac gets `workstation desktop` and a new NixOS machine `workstation`: add other roles to the host file afterwards, and commit the host file together with `.sops.yaml` and `secrets/`.
 
 **Raspberry Pi (`pi`):** NixOS's installers can't boot a Pi 5 from NVMe, so it is installed by flashing its own image:
 
 1. On an `aarch64-linux` builder (an Apple Silicon Mac alone is `aarch64-darwin`), trust the `nixos-raspberrypi.cachix.org` cache, or it compiles the vendor kernel itself. The Pi only gets that cache after its first switch.
 2. Build `.#nixosConfigurations.pi.config.system.build.sdImage` and write it to the drive.
-3. Before the first boot, with the drive still attached, copy the Pi's enrolled host key pair to `/etc/ssh/ssh_host_ed25519_key{,.pub}` on the `NIXOS_SD` partition. Otherwise it generates a new key on boot and can't decrypt its secrets.
+3. Before the first boot, with the drive still attached, copy the Pi's host key pair (the one declared as its `hostKey`) to `/etc/ssh/ssh_host_ed25519_key{,.pub}` on the `NIXOS_SD` partition. Otherwise it generates a new key on boot and can't decrypt its secrets.
 4. Boot it and onboard it like any other machine.
 
 ### After install
@@ -100,31 +100,32 @@ Nix can't sign in to accounts, approve macOS permissions or join networks. Do th
 | `just clean`                      | Garbage-collect with this host's retention, then optimise the store   |
 | `just fmt`                        | Format Nix files                                                      |
 | `just doctor`                     | Check this machine's secrets, SSH agent and GitHub access             |
-| `just secret-set <name>`          | Set one secret from a hidden prompt                                   |
-| `just secrets-edit`               | Edit `secrets/shared.yaml` in `$EDITOR`                               |
-| `just secrets-enrol <name> <key>` | Let a machine decrypt secrets                                         |
-| `just secrets-rekey`              | Re-encrypt every secrets file for the enrolled machines               |
+| `just secret-set <name>`          | Set or rotate one secret, from a hidden prompt or stdin               |
+| `just secrets-edit <name>`        | Edit one secret in `$EDITOR`                                          |
+| `just secrets-status [host]`      | List each secret, when it was last set and the hosts that read it     |
+| `just secrets-rekey`              | Re-encrypt each secret for the hosts that declare it now              |
 
 ### Secrets
 
-API keys are encrypted in `secrets/`. Each enrolled machine decrypts them at activation with its SSH host key; the `just secret*` recipes use the admin key, stored in 1Password as `sops-admin`.
+Each secret is one encrypted file, `secrets/<name>.yaml`. Who can read it is never listed by hand: it is encrypted for the admin key (the 1Password document `sops-admin`) and for every host whose configuration declares `sops.secrets.<name>`. A host decrypts its secrets at activation with its SSH host key, declared as `hosts.<name>.hostKey`. `just switch` and `just doctor` fail, naming the secret, when a file's readers aren't the hosts that declare it.
 
-- **Change a key:** `just secret-set <name>`, commit, then `just switch` on each machine. A key only one machine uses lives in its own file: `just secret-set <name> secrets/hosts/<host>.yaml` (e.g. the Pi's `hermes-env`).
-- **Use one in a feature:** include `secrets`, declare `sops.secrets.<name>.owner = host.login;` in the feature's `darwin` and `nixos` parts, and have the program read `osConfig.sops.secrets.<name>.path` when it runs. Never read the value during evaluation; it would end up in the Nix store.
-- **Enrol a machine:** the onboarding wizard prints the command. By hand: `just secrets-enrol <name> '<key>'` with that machine's `/etc/ssh/ssh_host_ed25519_key.pub`, then commit and push before its first switch. Re-enrolling replaces the old key.
-- **A machine is lost:** delete its line from `modules/hosts/_host-keys.json` and its `secrets/hosts/<host>.yaml` if it has one (rekeying stops on a file with no enrolled host), run `just secrets-rekey`, commit, and rotate the API keys with their providers.
+- **Add one:** include `secrets` in the feature, declare `sops.secrets.<name>.owner = host.login;` in its `darwin` and `nixos` parts, and have the program read `osConfig.sops.secrets.<name>.path` when it runs. Never read the value during evaluation; it would end up in the Nix store. Then `just secret-set <name>` and commit.
+- **Rotate one:** `just secret-set <name>` (or `… | just secret-set <name>` for a file's worth of lines), commit and push, then `just switch` the hosts `just secrets-status` lists for it. Setting needs no 1Password: encrypting only uses the readers' public keys.
+- **Give a host a secret, or take one away:** change which features the host selects, `just secrets-rekey`, commit. Rekeying needs 1Password.
+- **A new machine, or a new host key:** the onboarding wizard writes `hostKey` and rekeys. By hand: set `hostKey` in the host file to the machine's `/etc/ssh/ssh_host_ed25519_key.pub`, `just secrets-rekey`, then commit and push before its first switch.
+- **A machine is lost:** note what `just secrets-status <host>` lists, delete its host file, `just secrets-rekey`, commit, and rotate those secrets with their providers. Old versions stay readable to it in this public history.
 - **The admin key is lost:** create a new one. This prints only its public half; put it in `admin` in `modules/flake/sops.nix`.
 
   ```sh
   nix shell nixpkgs#age -c sh -c 'age-keygen 2>/dev/null | op document create - --title sops-admin --file-name keys.txt >/dev/null && op document get sops-admin | age-keygen -y'
   ```
 
-  Then re-encrypt from an enrolled machine, using its host key. Any machine covers `secrets/shared.yaml`, but a `secrets/hosts/<host>.yaml` can only be done on that host (the Pi for `pi.yaml`); if its key is gone too, set those secrets again.
+  Then re-encrypt with host keys: each machine can do the secrets it reads, so repeat this on machines until `just doctor` passes, and set again any secret whose readers are all gone. If the old key was stolen rather than lost, also `sops rotate --in-place` each file.
 
   ```sh
   install -m 0644 "$(nix build --no-link --print-out-paths .#sops-config)" .sops.yaml
   key="$(sudo "$(command -v ssh-to-age)" -private-key -i /etc/ssh/ssh_host_ed25519_key)"
-  for f in secrets/shared.yaml "secrets/hosts/$(hostname).yaml"; do [ -e "$f" ] && SOPS_AGE_KEY="$key" sops updatekeys --yes "$f"; done
+  for name in $(just secrets-status "$(hostname)" | awk '{ print $2 }'); do SOPS_AGE_KEY="$key" sops updatekeys --yes "secrets/$name.yaml"; done
   unset key
   ```
 
@@ -145,7 +146,7 @@ Nix doesn't update these; check them every few months.
 
 - **`git add` new files before switching.** Git-backed flakes don't see untracked files.
 - **Servers switch themselves.** NixOS hosts with `auto-upgrade` (the `server` role) pull their `~/dotfiles` and rebuild from `main` on GitHub nightly at 04:40, so a switch of unpushed changes lasts until then. `sudo systemctl start nixos-upgrade` runs it now.
-- **SSH accepts only keys declared in Nix.** No passwords, no root, and `~/.ssh/authorized_keys` is ignored. Every machine accepts `desktopKey` in `modules/features/system/sshd.nix` and each host's `sshKey`, so any fleet machine reaches any other as `ssh <name>`, with its host key pinned once enrolled.
+- **SSH accepts only keys declared in Nix.** No passwords, no root, and `~/.ssh/authorized_keys` is ignored. Every machine accepts `desktopKey` in `modules/features/system/sshd.nix` and each host's `sshKey`, so any machine with an `sshKey` reaches any other as `ssh <name>`, with its host key pinned from its `hostKey`.
 - **Homebrew removes what isn't declared.** Activation runs with `cleanup = "zap"`, so declare casks in the feature they belong to (`darwin.homebrew.casks`).
 - **Some config is linked, not copied.** Edits to the Neovim, niri and Noctalia configs, OmniWM's `settings.toml`, and the zsh and herdr scripts apply without a rebuild.
 - **`nix flake check` fails on a Mac.** Evaluating `framework` and `minipc` needs an `x86_64-linux` builder, and it doesn't cover the Macs anyway. To check a Mac's config without switching: `nix eval .#darwinConfigurations.<name>.config.system.build.toplevel.drvPath`.

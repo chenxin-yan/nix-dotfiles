@@ -4,14 +4,14 @@
 { config, lib, ... }:
 let
   inherit (config) hosts;
-  # Every enrolled machine is pinned by its host key, so connecting to one
-  # never asks to trust it. Reached by its inventory name, which is also its
-  # hostname and so its Tailscale MagicDNS name.
+  # Every machine is pinned by its host key, so connecting to one never asks
+  # to trust it. Reached by its inventory name, which is also its hostname
+  # and so its Tailscale MagicDNS name.
   knownHosts.programs.ssh.knownHosts =
-    lib.mapAttrs (name: publicKey: {
+    lib.mapAttrs (name: host: {
       hostNames = [ name ];
-      inherit publicKey;
-    }) config.hostKeys
+      publicKey = host.hostKey;
+    }) (lib.filterAttrs (_: host: host.hostKey != null) hosts)
     // {
       # GitHub's published key (api.github.com/meta, SHA256:+DiY3wvv…), so a
       # new machine can push over SSH without a trust prompt.

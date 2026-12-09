@@ -1,5 +1,5 @@
 # The `claude setup-token` subscription token, shared by every machine's
-# agents through secrets/shared.yaml. It lasts a year; to rotate, rerun
+# agents. It lasts a year; to rotate, rerun
 # `claude setup-token` and `just secret-set claude-oauth-token`.
 {
   declareSecret =

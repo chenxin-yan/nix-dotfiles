@@ -11,6 +11,7 @@
   hosts.pi = {
     system = "aarch64-linux";
     login = "cyan";
+    hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHm8SvG4OTv4OSe8pwQszgVjleRzX/IatItU/IPpDK+X";
 
     features = with config.features; [
       server
@@ -67,10 +68,7 @@
 
         time.timeZone = "America/Los_Angeles";
 
-        sops.secrets.cyan-password = {
-          sopsFile = ../../../secrets/hosts/pi.yaml;
-          neededForUsers = true;
-        };
+        sops.secrets.cyan-password.neededForUsers = true;
         users.users.${host.login} = {
           isNormalUser = true;
           description = "Chenxin Yan";

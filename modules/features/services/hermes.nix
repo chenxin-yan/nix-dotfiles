@@ -11,15 +11,11 @@
     includes = [ config.features.secrets ];
 
     # Every .env line that isn't a host path, as one dotenv secret: API keys,
-    # tokens and the Discord allow-list. They belong to this machine's
-    # Hermes, so they live in its own secrets file.
+    # tokens and the Discord allow-list.
     nixos =
       { config, host, ... }:
       {
-        sops.secrets.hermes-env = {
-          sopsFile = ../../../secrets/hosts/${config.networking.hostName}.yaml;
-          owner = host.login;
-        };
+        sops.secrets.hermes-env.owner = host.login;
 
         # The Claude token the agents share (see ../agents/_claude-token.nix),
         # as the dotenv line Hermes reads.

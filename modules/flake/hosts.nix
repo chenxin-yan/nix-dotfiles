@@ -17,7 +17,7 @@ let
 
   # Plain facts without the modules: the `hosts` flake output that
   # scripts/utils/switch.sh reads, and the `host` module argument.
-  hosts = lib.mapAttrs (_: host: { inherit (host) system login; }) config.hosts;
+  hosts = lib.mapAttrs (_: host: { inherit (host) system login hostKey; }) config.hosts;
 
   # The host's own module of one class, then its selected features' (see
   # features.nix). A host sets the same class keys a feature does.
@@ -97,6 +97,16 @@ in
               Public half of the login's own ~/.ssh/id_ed25519, without the comment;
               every fleet machine accepts it (sshd feature). Unset on desktops,
               which use the 1Password key instead.
+            '';
+          };
+          hostKey = lib.mkOption {
+            type = lib.types.nullOr (lib.types.strMatching "ssh-ed25519 [A-Za-z0-9+/=]+");
+            default = null;
+            description = ''
+              The machine's /etc/ssh/ssh_host_ed25519_key.pub, without the comment.
+              The other machines pin it in known_hosts (ssh feature), and the
+              secrets this host declares are encrypted for it (sops.nix); run
+              `just secrets-rekey` after changing it.
             '';
           };
           darwin = lib.mkOption {
