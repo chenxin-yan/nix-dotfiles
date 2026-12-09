@@ -104,6 +104,7 @@ Nix can't sign in to accounts, approve macOS permissions or join networks. Do th
 | `just secrets-edit <name>`        | Edit one secret in `$EDITOR`                                          |
 | `just secrets-status [host]`      | List each secret, when it was last set and the hosts that read it     |
 | `just secrets-rekey`              | Re-encrypt each secret for the hosts that declare it now              |
+| `just ssh-rotate`                 | Replace this workstation's login key, in its host file and on GitHub  |
 
 ### Secrets
 

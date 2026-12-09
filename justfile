@@ -117,6 +117,37 @@ secrets-rekey:
     {{ check_secrets }}
     echo "Rekeyed. Commit and push .sops.yaml and secrets/."
 
+# Replace this workstation's login key: new ~/.ssh/id_ed25519, declared as its sshKey and swapped on GitHub
+ssh-rotate:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    host=$(hostname); host=${host%%.*}
+    nix eval --json ".#hosts.$host.features" | jq -e 'index("workstation")' >/dev/null \
+      || { echo "$host isn't a workstation, so it has no login key" >&2; exit 1; }
+    file=modules/hosts/$host/default.nix
+    [ -f "$file" ] || file=modules/hosts/$host.nix
+    key=$HOME/.ssh/id_ed25519
+    old=$(cut -d' ' -f1,2 "$key.pub" 2>/dev/null || true)
+    mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+    rm -f "$key.new" "$key.new.pub"
+    ssh-keygen -q -t ed25519 -N "" -C "$(id -un)@$host" -f "$key.new"
+    new=$(cut -d' ' -f1,2 "$key.new.pub")
+    # GitHub and the host file first: a failure up to here leaves the old key in use.
+    gh ssh-key add "$key.new.pub" --title "$host" \
+      || { echo "GitHub refused the key; if gh lacks the scope: gh auth refresh -h github.com -s admin:public_key" >&2; exit 1; }
+    line="    sshKey = \"$new\";"
+    awk -v add="$line" -v after="    login = \"$(id -un)\";" '
+      /^[[:space:]]*sshKey[[:space:]]*=/ { if (!done) print add; done = 1; next }
+      { print }
+      $0 == after && !done { print add; done = 1 }' "$file" > "$file.tmp"
+    grep -qxF "$line" "$file.tmp" || { rm "$file.tmp"; echo "no login line in $file to put sshKey after; add this by hand: $line" >&2; exit 1; }
+    mv "$file.tmp" "$file"
+    mv -f "$key.new" "$key" && mv -f "$key.new.pub" "$key.pub"
+    if [ -n "$old" ]; then
+      for id in $(gh api user/keys --jq ".[] | select(.key == \"$old\") | .id"); do gh ssh-key delete "$id" --yes; done
+    fi
+    echo "Rotated. Commit and push $file; the other machines accept the new key after their next switch."
+
 # Format all nix files
 fmt:
     nix fmt
