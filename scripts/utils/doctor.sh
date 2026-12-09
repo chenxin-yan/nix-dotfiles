@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only check that what Nix declares for this machine is in effect:
-# its host key, published secrets, the SSH agent and GitHub access. Run after
+# its host key, published secrets, its login key and GitHub access. Run after
 # onboarding or a switch:
 #   just doctor
 # Keep this runnable by macOS /bin/bash 3.2: no mapfile, arrays or ${var,,}.
@@ -69,34 +69,24 @@ done <<EOF
 $secrets
 EOF
 
-agent="$(ssh -G github.com 2>/dev/null | awk '$1 == "identityagent" { $1 = ""; sub(/^ /, ""); print }')"
-case "$agent" in
-  "" | none | SSH_AUTH_SOCK) ;;
-  *)
-    if [ ! -S "$agent" ]; then
-      bad "no SSH agent socket at $agent; turn it on in 1Password → Settings → Developer"
-    elif SSH_AUTH_SOCK="$agent" ssh-add -l >/dev/null 2>&1; then
-      ok "1Password's SSH agent offers a key"
-    else
-      bad "1Password's SSH agent offers no keys; unlock 1Password and check ~/.config/1Password/ssh/agent.toml"
-    fi
-    ;;
-esac
-
-# Only machines I work from push to GitHub; the others pull over HTTPS and
-# have no key there.
+# Only machines I work from have a login key, for the other machines and
+# GitHub; the rest pull over HTTPS. From the private half, which is what
+# logs in.
 if nix eval --json --no-update-lock-file "$root#hosts.$target.features" 2>/dev/null \
   | jq -e 'index("workstation")' >/dev/null; then
-  github="$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 git@github.com 2>&1)"
+  sshkey="$HOME/.ssh/id_ed25519"
+  declared_login="$(nix eval --raw --no-update-lock-file "$root#hosts.$target.sshKey" 2>/dev/null)"
+  if [ "$(ssh-keygen -y -P "" -f "$sshkey" 2>/dev/null | cut -d' ' -f1,2)" = "$declared_login" ]; then
+    ok "login key is the declared one"
+  else
+    bad "$sshkey is not hosts.$target.sshKey (or has a passphrase); just ssh-rotate"
+  fi
+  # IdentitiesOnly and no agent: this key alone, not one an SSH session forwarded.
+  github="$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes -o IdentityAgent=none \
+    -i "$sshkey" git@github.com 2>&1)"
   case "$github" in
-    *"successfully authenticated"*) ok "GitHub accepts this machine's SSH key" ;;
-    *)
-      if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
-        bad "GitHub rejects SSH: ${github%%$'\n'*}; add this machine's key: gh auth login -p ssh, or gh ssh-key add ~/.ssh/id_ed25519.pub --title $target"
-      else
-        bad "GitHub rejects SSH: ${github%%$'\n'*}"
-      fi
-      ;;
+    *"successfully authenticated"*) ok "GitHub accepts this machine's login key" ;;
+    *) bad "GitHub rejects this machine's login key: ${github%%$'\n'*}; just ssh-rotate" ;;
   esac
 fi
 

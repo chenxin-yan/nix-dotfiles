@@ -448,15 +448,22 @@ else
   say "Wrote $hostrel, which registers $target."
 fi
 
-# This login's own SSH key, for machines without 1Password's agent. Asked,
-# not inferred: a new host has only its bootstrap roles so far. sshKey is
-# written now so the host file is complete when committed; GitHub gets the
-# key after activation (stage 7), because a gh login before it would leave a
-# gh config file that Home Manager then refuses to replace.
+# This login's own SSH key. A workstation has one and no other host does
+# (sshd feature); a new host starts as a workstation. sshKey is written now
+# so the host file is complete when committed; GitHub gets the key after
+# activation (stage 7), because a gh login before it would leave a gh config
+# file that Home Manager then refuses to replace.
 sshkey="$home/.ssh/id_ed25519"
 ssh_setup=no
-say "SSH key: Macs and desktops with 1Password use its agent's key; other machines need their own."
-if gate "Give this machine its own key ($sshkey, created if missing) for the fleet and GitHub?"; then
+workstation=yes
+if [ "$mode" = existing ]; then
+  nixx eval --json --no-update-lock-file --no-write-lock-file "$root#hosts.$target.features" \
+    | grep -q '"workstation"' || workstation=no
+fi
+if [ "$workstation" = yes ]; then
+  say "A workstation logs in to the other machines and GitHub with its own key, declared as its sshKey."
+  gate "Use $sshkey (created if missing) as this machine's key?" \
+    || declined "nothing was built or activated." "A workstation needs its login key; rerun when ready."
   ssh_setup=yes
   if [ ! -e "$sshkey" ]; then
     command -v ssh-keygen >/dev/null 2>&1 || die "ssh-keygen not found"

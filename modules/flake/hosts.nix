@@ -17,7 +17,14 @@ let
 
   # Plain facts without the modules: the `hosts` flake output that
   # scripts/utils/switch.sh reads, and the `host` module argument.
-  hosts = lib.mapAttrs (_: host: { inherit (host) system login hostKey; }) config.hosts;
+  hosts = lib.mapAttrs (_: host: {
+    inherit (host)
+      system
+      login
+      hostKey
+      sshKey
+      ;
+  }) config.hosts;
 
   # The host's own module of one class, then its selected features' (see
   # features.nix). A host sets the same class keys a feature does.
@@ -95,8 +102,8 @@ in
             default = null;
             description = ''
               Public half of the login's own ~/.ssh/id_ed25519, without the comment;
-              every fleet machine accepts it (sshd feature). Unset on desktops,
-              which use the 1Password key instead.
+              every machine accepts it (sshd feature). Set exactly on hosts with
+              the workstation role, by `just ssh-rotate` or the onboarding wizard.
             '';
           };
           hostKey = lib.mkOption {

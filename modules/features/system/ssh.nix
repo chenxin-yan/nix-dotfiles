@@ -1,6 +1,7 @@
-# Client config; accepting connections is sshd. ssh offers ~/.ssh/id_ed25519
-# by default, which servers use; desktops use 1Password's agent instead (see
-# _1password).
+# Client config; accepting connections is sshd. ssh offers ~/.ssh/id_ed25519,
+# the machine's own login key (a workstation's sshKey), so nothing waits on a
+# prompt and it works the same locally, over SSH or mosh, and in a
+# multiplexer.
 { config, lib, ... }:
 let
   inherit (config) hosts;
@@ -32,37 +33,18 @@ in
       }:
       let
         inherit (pkgs.stdenv.hostPlatform) isDarwin;
-        hasOnePassword = host: lib.any (f: f.name == "_1password") host.selected;
-        desktops = lib.attrNames (lib.filterAttrs (_: hasOnePassword) hosts);
       in
       {
         programs.ssh = {
           enable = true;
           enableDefaultConfig = false;
           settings =
-            lib.mapAttrs (
-              _: host:
-              {
-                User = host.login;
-                ControlMaster = "auto";
-                ControlPersist = "10m";
-                ControlPath = "${config.home.homeDirectory}/.ssh/cm-%C";
-              }
-              # Over SSH a desktop's own 1Password can't be unlocked, so it
-              # uses this machine's agent instead (see _1password). Set here,
-              # not with -A: a reused ControlMaster connection ignores -A.
-              // lib.optionalAttrs (hasOnePassword host) {
-                ForwardAgent = "yes";
-              }
-            ) hosts
-            # A shared connection forwards the agent of the session that opened
-            # it, so one opened over SSH must not serve local sessions or the
-            # reverse. Before the host blocks: ssh keeps the first ControlPath.
-            // lib.optionalAttrs (desktops != [ ]) {
-              ${''Match host ${lib.concatStringsSep "," desktops} exec "printenv SSH_CONNECTION >/dev/null"''} =
-                lib.hm.dag.entryBefore desktops
-                  { ControlPath = "none"; };
-            }
+            lib.mapAttrs (_: host: {
+              User = host.login;
+              ControlMaster = "auto";
+              ControlPersist = "10m";
+              ControlPath = "${config.home.homeDirectory}/.ssh/cm-%C";
+            }) hosts
             // {
               "github.com" = {
                 AddKeysToAgent = "yes";

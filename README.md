@@ -70,8 +70,8 @@ Nix can't sign in to accounts, approve macOS permissions or join networks. Do th
 
 **Logins**
 
-- Desktops: sign in to 1Password, then in _Settings → Developer_ (on a Mac, `open onepassword://settings/developers`) turn on **Use the SSH agent** and **Integrate with 1Password CLI**.
-- Machines without 1Password's SSH agent: the wizard offers to give the login its own `~/.ssh/id_ed25519`, declare it as the host's `sshKey` so the fleet accepts it, and, after activation, sign in with `gh` and add it to GitHub. Commit and push the host file, then `just switch` the other machines. To use `just secret*` there, run `op account add` once.
+- Desktops: sign in to 1Password, then in _Settings → Developer_ (on a Mac, `open onepassword://settings/developers`) turn on **Integrate with 1Password CLI**. Machines without the app: `op account add` once. Only `just secrets-rekey` and `just secrets-edit` need it.
+- The wizard gives a workstation its own `~/.ssh/id_ed25519`, declares it as the host's `sshKey` and, after activation, signs in with `gh` and adds it to GitHub. Commit and push the host file, then `just switch` the other machines so they accept it.
 - `gh auth login` (unless the wizard did it) and the coding agents' own logins (pi, Claude Code, Codex).
 
 **Network**
@@ -99,7 +99,7 @@ Nix can't sign in to accounts, approve macOS permissions or join networks. Do th
 | `just write-flake`                | Regenerate `flake.nix` after changing a module's `flake-file.inputs`  |
 | `just clean`                      | Garbage-collect with this host's retention, then optimise the store   |
 | `just fmt`                        | Format Nix files                                                      |
-| `just doctor`                     | Check this machine's secrets, SSH agent and GitHub access             |
+| `just doctor`                     | Check this machine's secrets, login key and GitHub access             |
 | `just secret-set <name>`          | Set or rotate one secret, from a hidden prompt or stdin               |
 | `just secrets-edit <name>`        | Edit one secret in `$EDITOR`                                          |
 | `just secrets-status [host]`      | List each secret, when it was last set and the hosts that read it     |
@@ -130,6 +130,27 @@ Each secret is one encrypted file, `secrets/<name>.yaml`. Who can read it is nev
   unset key
   ```
 
+### Keys
+
+| Key | Where it lives | What it does |
+| --- | --- | --- |
+| Personal key | 1Password only; public half is `personalKey` in `modules/features/system/sshd.nix` | Logs in to every machine: from the phone, and when a machine's own key is gone |
+| Login key, one per workstation | `~/.ssh/id_ed25519`, no passphrase; public half is the host's `sshKey` | Logs in to every machine and pushes to GitHub without a prompt, so it works the same over SSH, mosh and in a multiplexer |
+| Host key, one per machine | `/etc/ssh/ssh_host_ed25519_key`, root only; public half is the host's `hostKey` | Identifies the machine (pinned in `known_hosts`) and decrypts the secrets it declares |
+| Admin key | 1Password document `sops-admin`; public half is `admin` in `modules/flake/sops.nix` | Reads every secret, which is what rekeying and editing need |
+
+A host has a login key exactly when it selects the `workstation` role; evaluation fails otherwise. So what each party can do follows from roles, not from a list of machines:
+
+| | You, with 1Password | Anything running as you on a workstation | Anything on a host that isn't one |
+| --- | --- | --- | --- |
+| Read secrets | All | Those the host declares | Those the host declares |
+| Change who reads a secret | Yes | No | No |
+| Log in to other machines, push to GitHub | Yes | Yes | No |
+| Change what servers run (they rebuild from `main` nightly), including a secret's value | Yes | Yes, by pushing | No |
+
+- **Rotate a login key:** `just ssh-rotate` on that workstation, commit and push; the other machines accept the new key after their next switch. Anything outside these machines and GitHub that trusted the old key needs the new one.
+- **Rotate the personal key:** create the new key in 1Password, replace `personalKey`, add it to GitHub, and switch every machine before deleting the old one.
+
 ### Outside Nix
 
 Nix doesn't update these; check them every few months.
@@ -147,7 +168,7 @@ Nix doesn't update these; check them every few months.
 
 - **`git add` new files before switching.** Git-backed flakes don't see untracked files.
 - **Servers switch themselves.** NixOS hosts with `auto-upgrade` (the `server` role) pull their `~/dotfiles` and rebuild from `main` on GitHub nightly at 04:40, so a switch of unpushed changes lasts until then. `sudo systemctl start nixos-upgrade` runs it now.
-- **SSH accepts only keys declared in Nix.** No passwords, no root, and `~/.ssh/authorized_keys` is ignored. Every machine accepts `desktopKey` in `modules/features/system/sshd.nix` and each host's `sshKey`, so any machine with an `sshKey` reaches any other as `ssh <name>`, with its host key pinned from its `hostKey`.
+- **SSH accepts only keys declared in Nix.** No passwords, no root, and `~/.ssh/authorized_keys` is ignored. Every machine accepts the personal key and each workstation's `sshKey` (see [Keys](#keys)), so a workstation reaches any machine as `ssh <name>`, with its host key pinned from its `hostKey`.
 - **Homebrew removes what isn't declared.** Activation runs with `cleanup = "zap"`, so declare casks in the feature they belong to (`darwin.homebrew.casks`).
 - **Some config is linked, not copied.** Edits to the Neovim, niri and Noctalia configs, OmniWM's `settings.toml`, and the zsh and herdr scripts apply without a rebuild.
 - **`nix flake check` fails on a Mac.** Evaluating `framework` and `minipc` needs an `x86_64-linux` builder, and it doesn't cover the Macs anyway. To check a Mac's config without switching: `nix eval .#darwinConfigurations.<name>.config.system.build.toplevel.drvPath`.
