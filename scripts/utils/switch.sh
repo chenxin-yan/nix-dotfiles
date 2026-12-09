@@ -48,7 +48,9 @@ login="$(id -un)"
 
 # Pull first so a switch activates what's pushed, not a stale checkout.
 # --ff-only never merges; offline or diverged warns and switches what's local.
-git -C "$root" pull --ff-only --quiet \
+# Over HTTPS (the repo is public), so pulling needs no GitHub key: machines
+# that aren't workstations have none.
+git -C "$root" -c url.https://github.com/.insteadOf=git@github.com: pull --ff-only --quiet \
   || printf 'switch: git pull failed; switching the local checkout as-is\n' >&2
 
 # flake.nix is generated from the modules' flake-file.inputs; a stale one

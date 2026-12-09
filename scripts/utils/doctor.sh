@@ -76,16 +76,21 @@ case "$agent" in
     ;;
 esac
 
-github="$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 git@github.com 2>&1)"
-case "$github" in
-  *"successfully authenticated"*) ok "GitHub accepts this machine's SSH key" ;;
-  *)
-    if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
-      bad "GitHub rejects SSH: ${github%%$'\n'*}; add this machine's key: gh auth login -p ssh, or gh ssh-key add ~/.ssh/id_ed25519.pub --title $target"
-    else
-      bad "GitHub rejects SSH: ${github%%$'\n'*}"
-    fi
-    ;;
-esac
+# Only machines I work from push to GitHub; the others pull over HTTPS and
+# have no key there.
+if nix eval --json --no-update-lock-file "$root#hosts.$target.features" 2>/dev/null \
+  | jq -e 'index("workstation")' >/dev/null; then
+  github="$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 git@github.com 2>&1)"
+  case "$github" in
+    *"successfully authenticated"*) ok "GitHub accepts this machine's SSH key" ;;
+    *)
+      if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
+        bad "GitHub rejects SSH: ${github%%$'\n'*}; add this machine's key: gh auth login -p ssh, or gh ssh-key add ~/.ssh/id_ed25519.pub --title $target"
+      else
+        bad "GitHub rejects SSH: ${github%%$'\n'*}"
+      fi
+      ;;
+  esac
+fi
 
 exit "$failed"
