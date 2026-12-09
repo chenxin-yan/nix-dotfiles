@@ -2,14 +2,13 @@
 # (nixpkgs' omniwm; Settings Reference: website/src/content/docs/config/ in
 # OmniNull/OmniWM at the same tag).
 #
-# settings.toml belongs to the app as much as to Nix: the Settings window
+# settings.luau belongs to the app as much as to Nix: the Settings window
 # writes back to it, and an edit saved in the checkout applies live. So it is
 # linked from the checkout rather than the store, and GUI changes show up as
-# git diffs; OmniWM writes through the link to its target. The schema is
-# strict: a missing key or an unknown or duplicate hotkey id rejects the whole
-# file, and OmniWM then runs on its defaults (the reason is in its
-# Diagnostics); a hotkey left out is unassigned. Edit values in place. A GUI save rewrites the file without
-# comments, hence these notes. What it changes from OmniWM's defaults:
+# git diffs; OmniWM writes through the link to its target. Omitted keys take
+# their defaults, but a hotkey left out is unassigned, and a typo or retired
+# id rejects the whole file (OmniWM then runs on its defaults; the reason is
+# in its Diagnostics). What it changes from OmniWM's defaults:
 #   - hotkeys: niri's binds (niri/config/binds.kdl) on the same keys, Mod =
 #     Option: Shift moves windows, Ctrl acts on displays. Option+1…9 go by
 #     position on the focused display (workspace slots), as in niri. Defaults
@@ -28,8 +27,6 @@
 #   - off: the Hidden Bar, the Quake terminal and clipboard history (Ghostty
 #     and Raycast cover them), update checks (Nix pins the version).
 #   - borders: off, no highlight around the focused window.
-#   - appearance: automatic, so OmniWM's own windows follow macOS's light or
-#     dark mode.
 #   - focus: the pointer follows focus, and focus follows moved windows.
 #   - gaps: 6 everywhere, 38 on top: 6pt below sketchybar (4–32pt).
 #     OmniWM measures the top from the display's physical edge
@@ -99,7 +96,7 @@
       # path.
       programs.omniwm.enable = true;
 
-      xdg.configFile."omniwm/settings.toml".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.dotfiles}/modules/features/desktop/omniwm/settings.toml";
+      xdg.configFile."omniwm/settings.luau".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.dotfiles}/modules/features/desktop/omniwm/settings.luau";
     };
 }

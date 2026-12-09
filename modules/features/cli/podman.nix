@@ -18,18 +18,6 @@
     { pkgs, lib, ... }:
     let
       isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
-
-      # TODO: drop once https://github.com/NixOS/nixpkgs/issues/594855 is fixed;
-      # language-docker and spdx have upper bounds that exclude GHC 9.12 boot packages.
-      hadolint =
-        with pkgs.haskell.lib.compose;
-        justStaticExecutables
-          (pkgs.haskellPackages.extend (
-            _: super: {
-              language-docker = doJailbreak super.language-docker;
-              spdx = doJailbreak super.spdx;
-            }
-          )).hadolint;
     in
     {
       home.packages = with pkgs; [

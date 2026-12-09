@@ -34,9 +34,6 @@ in
         export PATH="${pkgs.nodejs}/bin:$PATH"
         exec ${pkgs.nodejs}/bin/npm "$@"
       '';
-      hypa = pkgs.writeShellScriptBin "hypa" ''
-        exec "$HOME/.pi/agent/npm/node_modules/.bin/hypa" "$@"
-      '';
 
       inherit (inputs) ponytail;
       piWebAccessExtension = "${config.home.homeDirectory}/.pi/agent/npm/node_modules/pi-web-access/dist/index.js";
@@ -70,18 +67,12 @@ in
         # test watchers, builds, log tails and keeps the conversation going.
         # /ps panel, /ps:logs, logWatches for runtime stdout/stderr alerts.
         "@aliou/pi-processes"
-        # Aggregated token/cost usage stats across all sessions.
-        # /usage for table view, /usage --insights for dashboard.
-        "@tmustier/pi-usage-extension"
         # Run interactive CLIs (vim, psql, ssh, dev servers, sub-agent CLIs)
         # in a TUI overlay with 4 modes: interactive, hands-free, dispatch,
         # monitor. Commands: /spawn, /attach, /dismiss. Ships an
         # `interactive-shell` skill auto-registered via pi.skills. Runtime
         # dep zigpty ships prebuilt PTY binaries (no node-gyp on install).
         "pi-interactive-shell"
-        # Local deterministic compression for noisy Pi tool output. Adds
-        # /hypa diagnostics plus hypa_shell/read/grep/find/ls tools.
-        "@hypabolic/pi-hypa"
         # /fast toggles provider Fast mode (Codex `service_tier: priority`,
         # Claude `speed: fast` + beta) for the selected model.
         "@diegopetrucci/pi-fast"
@@ -101,7 +92,6 @@ in
         ((import ../_claude-token.nix).wrap {
           inherit pkgs osConfig;
         } "ANTHROPIC_OAUTH_TOKEN" pi-coding-agent)
-        hypa
       ];
 
       home.sessionVariables = {
