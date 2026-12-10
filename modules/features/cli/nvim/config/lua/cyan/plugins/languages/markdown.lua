@@ -83,7 +83,9 @@ return {
       },
       linters_by_ft = {
         markdown = { 'markdownlint-cli2' },
-        ['markdown.mdx'] = { 'markdownlint-cli2' },
+        -- markdownlint is CommonMark-only and its fixes corrupt JSX. Explicit
+        -- because nvim-lint otherwise falls back to the `markdown` part.
+        ['markdown.mdx'] = {},
       },
     },
   },
@@ -112,12 +114,17 @@ return {
     opts = {
       formatters = {
         ['markdownlint-cli2'] = {
-          args = { '--fix', '$FILENAME', '--config', vim.fn.expand '~/.markdownlint.json' },
+          args = { '--format', '--config', vim.fn.expand '~/.markdownlint.json' },
+          stdin = true,
+          -- Skip the slow Node startup unless nvim-lint has reported something to fix.
+          condition = function(_, ctx)
+            return #vim.diagnostic.get(ctx.buf, { namespace = require('lint').get_namespace 'markdownlint-cli2' }) > 0
+          end,
         },
       },
       formatters_by_ft = {
         markdown = { 'oxfmt', 'markdownlint-cli2' },
-        ['markdown.mdx'] = { 'oxfmt', 'markdownlint-cli2' },
+        ['markdown.mdx'] = { 'oxfmt' },
       },
     },
   },
