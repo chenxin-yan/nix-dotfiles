@@ -36,6 +36,9 @@
       in
       {
         environment.systemPackages = [ openlogi ];
+        # Pairs with invert_scroll = false below: Natural off is how the wheel
+        # scrolls traditionally on macOS (the trackpad follows it too).
+        system.defaults.NSGlobalDomain."com.apple.swipescrolldirection" = false;
         warnings = lib.optional (feed.version != pkgs.openlogi.version) ''
           OpenLogi on macOS is ${feed.version} (upstream feed) but nixpkgs, which NixOS uses, has ${pkgs.openlogi.version}.
         '';
@@ -100,7 +103,19 @@
           devices = {
             "serial:2312ap01jmr8" = {
               dpi = 2150;
-              invert_scroll = true;
+              # macOS: firmware inversion with Natural scrolling on reverses
+              # Ableton's knobs and zoom, which undo Natural scrolling
+              # themselves; Natural is turned off above instead.
+              invert_scroll = pkgs.stdenv.hostPlatform.isLinux;
+              # Options+ "Smooth scrolling", which the Mac had before OpenLogi.
+              smooth_wheel = pkgs.stdenv.hostPlatform.isDarwin;
+              # Without momentum the smoothed wheel posts plain line ticks,
+              # which skip macOS scroll acceleration and feel slow. Momentum
+              # scrolls in pixels, with a tunable distance per notch (10-60).
+              momentum_scrolling = {
+                enabled = true;
+                pixels_per_notch = 40;
+              };
               # The button behind the wheel defaults to cycling dpi_presets, which
               # does nothing without presets; give it back its firmware job.
               bindings.DpiToggle = "ToggleSmartShift";
