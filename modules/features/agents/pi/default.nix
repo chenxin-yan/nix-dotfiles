@@ -123,12 +123,12 @@ in
       # changelog bookkeeping) don't persist. Change defaults here instead.
       home.file = {
         ".pi/agent/settings.json".text = builtins.toJSON {
-          defaultProvider = "anthropic";
-          defaultModel = "claude-opus-5-5";
+          defaultProvider = "openai-codex";
+          defaultModel = "gpt-6.3-astra";
           defaultThinkingLevel = "high";
           enabledModels = [
+            "openai-codex/gpt-6.3-astra"
             "anthropic/claude-opus-5-5"
-            "anthropic/claude-fable-5-2"
           ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.
@@ -153,9 +153,11 @@ in
           # Children skip ~/.pi/agent/AGENTS.md unless asked; this gives every
           # role the same behavior rules as the parent session.
           subagents.defaultInheritGlobalContext = true;
-          # Pin routing independently of the parent: Haiku recon, Sonnet
-          # research, Opus implementation, Astra cross-family review and oracle.
-          # Only delegate follows the parent model.
+          # Writers (worker, delegate) follow the parent model; critics
+          # (reviewer, oracle) use the other family so a model never judges
+          # its own family's work. Base overrides assume a Claude parent;
+          # agentOverridesByProvider flips the critics to Opus when the parent
+          # is Astra (Opus reviewer, Fable oracle). Haiku recon, Sonnet research audited by Astra.
           # Upstream returns provider failures; another model needs an explicit launch.
           #
           # Thinking stays high everywhere on purpose. Anthropic's effort guide
@@ -164,18 +166,25 @@ in
           #
           # Foreground children skip ambient extensions, so the two roles that
           # write code load ponytail explicitly; read-only roles go without.
+          # Layers over agentOverrides below, keyed by the parent's provider.
+          subagents.agentOverridesByProvider.openai-codex = {
+            reviewer.model = "anthropic/claude-opus-5-5";
+            # Fable 5.2: Anthropic's "Advisor" model, top on HLE/AA index;
+            # oracle is rare and judgment-only, so its higher cost is worth it.
+            oracle.model = "anthropic/claude-fable-5-2";
+          };
           subagents.agentOverrides = {
             scout = {
               model = "anthropic/claude-haiku-5-5";
               thinking = "medium";
             };
             worker = {
-              model = "anthropic/claude-opus-5-5";
+              model = "inherit";
               thinking = "high";
               subagentOnlyExtensions = [ ponytailExtension ];
             };
             reviewer = {
-              model = "openai-codex/gpt-6.2-astra";
+              model = "openai-codex/gpt-6.3-astra";
               thinking = "high";
             };
             researcher = {
@@ -184,12 +193,12 @@ in
               subagentOnlyExtensions = [ piWebAccessExtension ];
             };
             "evidence-auditor" = {
-              model = "anthropic/claude-sonnet-5-5";
+              model = "openai-codex/gpt-6.3-astra";
               thinking = "high";
               subagentOnlyExtensions = [ piWebAccessExtension ];
             };
             oracle = {
-              model = "openai-codex/gpt-6.2-astra";
+              model = "openai-codex/gpt-6.3-astra";
               thinking = "high";
             };
             delegate = {
@@ -277,6 +286,42 @@ in
             url = "https://mcp.slack.com/mcp";
             headers.Authorization = "!echo Bearer $(${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.slack-mcp-user-token.path})";
           };
+        };
+
+        # shortcut: GPT-6.3 Astra metadata copied from pi's bundled 6.2 Astra
+        # entry (OpenAI kept pricing; context unpublished). Delete once
+        # `pi --list-models` shows openai-codex/gpt-6.3-astra natively.
+        ".pi/agent/models.json".text = builtins.toJSON {
+          providers.openai-codex.models = [
+            {
+              id = "gpt-6.3-astra";
+              name = "GPT-6.3 Astra";
+              api = "openai-codex-responses";
+              baseUrl = "https://chatgpt.com/backend-api";
+              reasoning = true;
+              input = [
+                "text"
+                "image"
+              ];
+              cost = {
+                input = 8;
+                output = 40;
+                cacheRead = 0.4;
+                cacheWrite = 10;
+              };
+              contextWindow = 272000;
+              maxTokens = 128000;
+              thinkingLevelMap = {
+                off = null;
+                minimal = "low";
+                low = "low";
+                medium = "medium";
+                high = "high";
+                xhigh = "xhigh";
+                max = "max";
+              };
+            }
+          ];
         };
 
         ".pi/agent/AGENTS.md".source = ../config/AGENTS.md;
