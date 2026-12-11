@@ -126,6 +126,11 @@
                 Right = "PreviousDesktop";
                 Click = "ShowDesktop";
               };
+              # The native thumb wheel follows macOS Natural scrolling, which is
+              # off (above), so it scrolled reversed. Any non-default (14)
+              # sensitivity makes OpenLogi capture and post it in the natural
+              # direction instead. Linux stays native: niri scrolls it naturally.
+              thumbwheel_sensitivity = if pkgs.stdenv.hostPlatform.isDarwin then 15 else 14;
               smartshift = {
                 auto_disengage = 12;
                 mode = "ratchet";
