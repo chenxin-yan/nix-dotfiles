@@ -73,9 +73,6 @@ in
         # `interactive-shell` skill auto-registered via pi.skills. Runtime
         # dep zigpty ships prebuilt PTY binaries (no node-gyp on install).
         "pi-interactive-shell"
-        # /fast toggles provider Fast mode (Codex `service_tier: priority`,
-        # Claude `speed: fast` + beta) for the selected model.
-        "@diegopetrucci/pi-fast"
         # Remote-control pi from Slack DMs over Socket Mode. /slk-bridge;
         # tokens live in ~/.pi/slk-bridge.json (written by the extension).
         "pi-slack-bridge"
@@ -272,11 +269,7 @@ in
         # Live footer metric: wall-clock time spent in the current agent run.
         ".pi/agent/extensions/agent-time.ts".source = ./config/extensions/agent-time.ts;
 
-        # pi-fast global config: Fast mode on by default for eligible models
-        # (/fast still toggles per session). Costs more than standard speed.
-        ".pi/agent/extensions/fast.json".text = builtins.toJSON {
-          enabled = true;
-        };
+        ".pi/agent/extensions/fast.ts".source = ./config/extensions/fast.ts;
 
         # Slack's MCP server acting as me, via the cyan-pi app's user token
         # (xoxp). The token is read at use, so it never enters the store.
