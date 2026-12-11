@@ -288,9 +288,8 @@ in
           };
         };
 
-        # shortcut: GPT-6.3 Astra metadata copied from pi's bundled 6.2 Astra
-        # entry (OpenAI kept pricing; context unpublished). Delete once
-        # `pi --list-models` shows openai-codex/gpt-6.3-astra natively.
+        # shortcut: Once Pi ships GPT-6.3 Astra, keep only the contextWindow
+        # modelOverride for the Codex maximum (https://developers.openai.com/codex/models).
         ".pi/agent/models.json".text = builtins.toJSON {
           providers.openai-codex.models = [
             {
@@ -308,8 +307,17 @@ in
                 output = 40;
                 cacheRead = 0.4;
                 cacheWrite = 10;
+                tiers = [
+                  {
+                    inputTokensAbove = 272000;
+                    input = 16;
+                    output = 60;
+                    cacheRead = 0.8;
+                    cacheWrite = 20;
+                  }
+                ];
               };
-              contextWindow = 272000;
+              contextWindow = 872000;
               maxTokens = 128000;
               thinkingLevelMap = {
                 off = null;
