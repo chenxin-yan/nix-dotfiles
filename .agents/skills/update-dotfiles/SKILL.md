@@ -1,158 +1,109 @@
 ---
 name: update-dotfiles
-description: Run just update, trace upstream bumps against repo anchors and workarounds, apply approved changes, and verify across hosts.
+description: Update flake inputs, check upstream changes against local config, and verify approved edits across hosts.
 disable-model-invocation: true
 ---
 
 # Update dotfiles
 
-An update produces **bumps** (moved inputs, bumped packages, newer pinned
-releases). Trace every bump against the **anchors** in `modules/` (configs,
-wrappers, units, overrides, tracked comments), back each verdict with
-**proof**, apply approved edits, and verify across hosts.
+## 1. Capture the change
 
-Text after the skill name narrows the run (`just update <inputs>`).
-
-## Steps
-
-### 1. Snapshot and update
-
-Note any dirty paths from `git status --short` so pre-existing work stays
-untouched. Capture before and after, then diff:
+Report the requested inputs (default: all) and `git status --short`. Protect
+existing work. From the repo root, set `snapshot` to the absolute path of
+[snapshot.sh](scripts/snapshot.sh). Its header defines the TSV rows. Replace
+`[INPUTS]` with the names after the skill command or omit it for all inputs.
 
 ```bash
-dir="${TMPDIR:-/tmp}/update-dotfiles-$$"
-bash <skill-dir>/scripts/snapshot.sh capture "$dir/before.json"
+dir=$(mktemp -d) || exit 1
+bash "$snapshot" capture "$dir/before.json" || exit 1
 just update [INPUTS]
-bash <skill-dir>/scripts/snapshot.sh capture "$dir/after.json"
-bash <skill-dir>/scripts/snapshot.sh diff "$dir/before.json" "$dir/after.json" > "$dir/diff.tsv"
+bash "$snapshot" capture "$dir/after.json"
+bash "$snapshot" diff "$dir/before.json" "$dir/after.json" > "$dir/diff.tsv"
 ```
 
-The script's header defines every line kind. If `just update` or post-update
-capture fails, keep the failure on the ledger for Step 3.
+Record any update or capture failure;
+if the comparison is incomplete, report the gap rather than assuming no changes.
 
-Done when `diff.tsv` exists and the scope plus any pre-existing dirty files are
-stated to the user.
+## 2. Check each change
 
-### 2. Build the ledger
+Account for each TSV row. Exclude only out-of-scope `INPUT_PINNED` rows
+and `PKG_*` packages merely listed in `modules/` without local config,
+wrapper, unit, override or comment. Include recheck notes and workarounds
+whose upstream moved:
 
-Assemble one investigation ledger from two sources:
+```bash
+git grep -niE 'TODO|FIXME|recheck|workaround|drop once|remove once|switch to it once|issues/|pull/|merge_requests' -- modules/
+```
 
-1. Every row in `diff.tsv`, excluding `INPUT_PINNED` outside a narrowed scope
-   and `PKG_*` rows whose package has no **anchor** in `modules/` (only listed
-   in `packages` with no local config, wrapper, unit, override, or comment).
-2. Tracked workarounds and recheck notes in `modules/` whose upstream moved:
-   ```bash
-   git grep -niE 'TODO|FIXME|recheck|workaround|drop once|remove once|switch to it once|issues/|pull/|merge_requests' -- modules/
-   ```
+Investigate independent items in parallel. Start with our usage, especially
+for large inputs. Cite command output, a locked store path, a diff or an
+upstream URL for each verdict.
 
-Done when every row from both sources is on the ledger or explicitly filtered
-as an unanchored leaf package.
+- **Errors and warnings:** trace the declaring module to changed options,
+  types or versions.
+- **Packages and pins:** check release notes for migrations, flags and native
+  replacements. For pins, compare the latest stable release or tag.
+- **Inputs:** compare imported options, asset paths and capabilities with
+  `diff -rq <old_path> <new_path>` or
+  `gh api repos/<owner>/<repo>/compare/<old_rev>...<new_rev>`.
+- **Workarounds:** check the issue or PR, then verify the fix or changed
+  hook in the newly locked source or package. A merge at HEAD isn't proof.
 
-### 3. Investigate with proof
+## 3. Get approval and apply
 
-Work through the ledger using [Lenses](#lenses); parallelize independent items.
-**Proof** comes from `diff -rq <old_path> <new_path>` when both store paths
-exist locally, `gh api repos/<owner>/<repo>/compare/<old_rev>...<new_rev>`,
-upstream release notes for bumped package versions, or the file inside the new
-locked store path (`nix flake prefetch-inputs` realizes unfetched inputs).
+Lead with counts of moved inputs, pins checked, changed local packages,
+warnings and errors. Show a table per action with target, upstream cause,
+proposed edit and risk:
 
-Two rules:
+- **fix:** breakage, warnings or required migrations.
+- **retire:** workarounds or overrides proven unnecessary at the locked version.
+- **adopt:** useful new options, skills or stable releases.
 
-- **Locked rev, not upstream HEAD.** A closed issue or merged PR is half the
-  proof for **retire**; confirm the fix is present in the new locked store path
-  or bumped package version.
-- **Anchor-first on high-churn inputs.** For package sets and large module
-  frameworks, investigate through our anchors rather than reading the raw
-  commit log.
+Note upcoming changes (**watch**) and summarize unaffected items (**no-op**).
+Ask once: all actions, selected rows or just the lockfile bump. Wait for
+approval and apply only selected edits.
 
-Assign every ledger item a [verdict](#verdicts).
+After changing `flake-file.inputs`, run `just update <input>` for a new URL
+or tag, or `just write-flake` for a removal. Keep `flake.nix` and `flake.lock`
+in sync. Use `git add -N` or `git rm` for added or deleted files so the flake
+sees them. Run `just fmt` if any `.nix` file changed.
 
-Done when every ledger item has a verdict backed by a store path, diff,
-commit/PR/release URL, or command output.
+## 4. Verify every host
 
-### 4. Report and get approval
+Build local checks, then confirm the final snapshot has no host errors and
+only expected warnings:
 
-Lead with counts (inputs moved, pins checked, anchored packages bumped,
-warnings/errors). Show one table per actionable verdict (`fix`, `retire`,
-`adopt`):
+```bash
+sys=$(nix eval --raw --impure --expr builtins.currentSystem)
+nix eval --no-update-lock-file --json ".#checks.$sys" --apply builtins.attrNames \
+  | jq -r --arg s "$sys" '.[] | ".#checks.\($s).\(.)"' \
+  | xargs nix build --no-link --no-update-lock-file --no-write-lock-file
+bash "$snapshot" capture "$dir/verified.json"
+```
 
-| Target | Upstream cause | Proposed change | Caveat / risk |
+For each `.#hosts` entry, use `darwinConfigurations` for Darwin and
+`nixosConfigurations` for Linux. Substitute `<kind>` and `<host>` below.
 
-Add a short `watch` note if any exist, and collapse `no-op` items into one
-summary line. Ask once: accept all, pick specific rows, or keep only the
-lockfile bump.
+- **Same system as `$sys`:** build this host fully. Add `--dry-run` for siblings.
 
-Done when the user has answered for every actionable verdict group.
+  ```bash
+  nix build --no-link --no-update-lock-file --no-write-lock-file \
+    ".#<kind>.<host>.config.system.build.toplevel"
+  ```
+- **Other systems:** cross-platform evaluation can fail locally. Probe with
+  `ssh -o BatchMode=yes -o ConnectTimeout=5 <host> true`. For each reachable
+  host, dry-build the tracked worktree remotely:
 
-### 5. Apply approved changes
+  ```bash
+  git ls-files | COPYFILE_DISABLE=1 tar -czf - -T - | ssh <host> '
+    set -euo pipefail
+    d=$(mktemp -d); trap "rm -rf \"$d\"" EXIT
+    tar -xzf - -C "$d"
+    nix build --dry-run --no-update-lock-file --no-write-lock-file \
+      "path:$d#<kind>.<host>.config.system.build.toplevel"
+  '
+  ```
 
-Apply approved rows only:
-
-- After editing `flake-file.inputs`, run `just update <input>` for a changed
-  URL/tag or `just write-flake` for a removed input so `flake.nix` and
-  `flake.lock` stay in sync.
-- Track added or deleted files (`git add -N` / `git rm`) so the git-backed
-  flake sees the exact working tree.
-- Run `just fmt` if any `.nix` file changed.
-
-Done when every approved row is applied, `flake.nix` matches
-`flake-file.inputs`, and `just fmt` is clean.
-
-### 6. Verify across hosts
-
-Run in order (`<sys>` from `nix eval --raw --impure --expr builtins.currentSystem`;
-`<kind>` is `darwinConfigurations` for `*-darwin`, `nixosConfigurations` for
-`*-linux`):
-
-1. **Flake checks** for `<sys>`:
-   ```bash
-   nix eval --no-update-lock-file --json ".#checks.<sys>" --apply builtins.attrNames \
-     | jq -r --arg s "<sys>" '.[] | ".#checks.\($s).\(.)"' \
-     | xargs nix build --no-link --no-update-lock-file --no-write-lock-file
-   ```
-2. **Post-edit snapshot** (`snapshot.sh capture "$dir/verified.json"`): confirm
-   zero `error` entries and only expected warnings.
-3. **Native-arch hosts** (hosts in `.#hosts` matching `<sys>`): build
-   `.#<kind>.<host>.config.system.build.toplevel` with
-   `--no-link --no-update-lock-file --no-write-lock-file` (evaluates assertions
-   too; full build for this host, `--dry-run` for siblings).
-4. **Foreign-arch hosts** (cross-arch IFD blocks local `toplevel`/`assertions`):
-   probe `ssh -o BatchMode=yes -o ConnectTimeout=5 <host> true`. For each
-   reachable host, dry-build the tracked working tree in a remote temp dir:
-   ```bash
-   COPYFILE_DISABLE=1 git ls-files | tar -czf - -T - | ssh <host> '
-     set -euo pipefail
-     d=$(mktemp -d); trap "rm -rf \"$d\"" EXIT
-     tar -xzf - -C "$d"
-     nix build --dry-run --no-update-lock-file --no-write-lock-file \
-       "path:$d#<kind>.<host>.config.system.build.toplevel"
-   '
-   ```
-   Report unreachable hosts as skipped alongside step 2's eval status.
-
-Stop before `git commit` and `just switch`, closing with the verification
-summary so the user can review `git diff`, commit, and switch.
-
-Done when local checks and native builds pass (or failures are surfaced), every
-host in `.#hosts` has a stated verification status, and neither `git commit`
-nor `just switch` has been run.
-
-## Lenses
-
-| Ledger item | Where to look | What to check |
-| --- | --- | --- |
-| `EVAL_ERROR`, `WARN_*` | Error trace, declaring module, new locked input source | Renamed/removed options, type changes, version drift |
-| Tracked workaround (`TODO` / issue / PR / `recheck`) | Upstream issue/PR via `gh`, then the **new locked store path** | Fix present in locked rev (`retire`); changed experimental/undocumented hook (`fix`) |
-| Anchored `PKG_*` | Upstream releases/changelog (`old_ver..new_ver`) and our config/wrapper files | Config/schema migrations, renamed keys/flags, new native options replacing wrappers |
-| Flake module input | Store diff or `gh api` compare scoped to imported modules/options | Deprecations, breaking changes, simpler upstream options |
-| Non-flake / asset / skill / package input | Store diff or `gh api` compare and referencing module | Broken/renamed paths (`fix`), new skills or capabilities (`adopt`), version drift |
-| `INPUT_PINNED` | `gh api repos/<owner>/<repo>/releases/latest` (or tags) and release notes | Newer stable release and its migration notes (`adopt`) |
-
-## Verdicts
-
-- **fix**: breakage, warning, or upstream config/schema migration required for compatibility.
-- **retire**: tracked workaround, override, or helper input proven resolved in the new locked store path.
-- **adopt**: new upstream option, skill, capability, or newer tag on a pinned input worth taking.
-- **watch**: upstream drift or upcoming deprecation with no edit warranted yet.
-- **no-op**: checked and proven unaffected.
+Report check results and each host's evaluation and build status, including
+failures and unreachable hosts. Leave `git diff` for review. Do not commit
+or run `just switch`.

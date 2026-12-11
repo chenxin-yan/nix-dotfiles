@@ -1,123 +1,64 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models, and architectural concerns."
+description: Explain how a subsystem works, trace a runtime flow, identify which layer owns a change, or critique its architecture.
 ---
 
-# How
+# Explain a subsystem
 
-Explore the codebase to answer "how does X work?" questions. Produce clear architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
+State your interpretation if scope is ambiguous. Explain first. Add a
+critique only when the user asks for issues or improvements.
 
-Two modes:
+## Choose the path
 
-1. **Explain** (default). Explore the codebase and produce a clear explanation
-2. **Critique.** Explain first, then ask independent reviewers to identify architectural issues
+Use fresh, read-only agents with configured models when delegation is
+allowed. Pass the original question and the relevant sections below.
+Otherwise follow the same steps directly.
 
-## Explain Mode
+- **Narrow question** (default): one `scout` traces and explains in one pass.
+- **Cross-cutting question**: split the work into 2–4 distinct traces
+  (e.g. state, request handling, configuration). Run one `scout` per trace
+  in parallel. Give all findings to one `delegate` to explain.
 
-### Step 1. Understand the Question and Assess Complexity
+## Trace
 
-Parse what the user is asking about. They might say:
+Start at the trigger and follow real calls and type definitions to the
+observable effect. For each step, identify what runs, what data changes
+and which boundary it crosses. Return the key components and their roles,
+ordered flow, files read, surprises and gaps. Cite symbols and `path:line`.
+Mark any link you couldn't trace.
 
-- "How does the rate limiter work?", a subsystem
-- "How do we handle billing for on-demand usage?", a feature flow
-- "How is the auth service structured?", an architectural overview
-- "Walk me through what happens when a user submits a form", a runtime trace
+## Explain
 
-Identify the scope. If it's ambiguous, make your best guess and state your interpretation before exploring. Don't ask. Explore and let the user redirect if you're off.
+Merge overlaps and check conflicting claims against source. Write for an
+engineer new to this area. Keep only sections that answer the question:
 
-**Assess complexity to decide the approach:**
+- **Overview:** answer directly and explain the purpose. For placement
+  questions, name the owning layer and the contract that puts it there.
+- **Flow:** define key concepts as they appear. Name the functions, data
+  and decisions in order. Use prose; add ASCII or Mermaid if it clarifies
+  interactions across components.
+- **Where to look:** point to the few files needed to start working here.
+- **Gotchas:** explain surprising constraints and flag remaining unknowns.
 
-- **Simple** (a single module, a small utility, a narrow question like "how does function X work"): Skip explorer agents entirely. The explainer agent explores and explains in a single pass. Go directly to Step 2b.
-- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): Spawn parallel explorer agents first, then hand off to the explainer. Go to Step 2a.
+Verify the explanation and present it with light edits for clarity.
 
-When in doubt, lean toward the simple path. You can always spawn explorers if the explainer hits a wall.
+## Critique on request
 
-### Step 2a. Explore (complex questions only)
+Check the code through three lenses. When delegating, give three parallel
+`reviewer` agents the explanation, relevant paths and one lens each:
 
-Decompose the question into 2-4 parallel exploration angles. Each angle should cover a distinct slice of the subsystem so the explorers aren't duplicating work. For example, if the question is "how does the rate limiter work?", you might split into:
+1. **Boundaries and data:** do types match runtime values and access patterns?
+   Where do validation and errors belong? Can the parts be tested in isolation?
+2. **Abstraction and complexity:** what changes together? Which layers hide
+   real complexity, and which add coupling or mix policy with wiring?
+3. **Evolution and consistency:** what would a likely next change touch?
+   Are legacy paths or departures from local patterns still justified?
 
-- Explorer 1: the data model and state management
-- Explorer 2: the request path and enforcement
-- Explorer 3: the configuration and metrics infrastructure
+For each architectural finding, name the components, cite the dependency
+or code and show a concrete cost. Rate it structural (blocks change),
+concern (adds friction) or observation (a trade-off to watch). An empty
+review is fine.
 
-The right decomposition depends on the question. Use your judgment. For narrow questions, 2 explorers is fine. For broad subsystems, use up to 4.
-
-Launch all explorers as fresh-context, read-only `scout` subagents in one parallel workflow. Let the configured agent routing choose their models.
-
-Each explorer gets the same base prompt from `references/explorer-prompt.md`, plus a specific exploration angle telling it which slice to focus on. Each explorer should:
-- Start broad: find relevant directories and files, then search for key types, interfaces, and class names
-- Follow the thread: once you find an entry point, trace the call chain: callers, callees, data flow, type definitions
-- Read the actual code, don't guess from file names
-- Stop when you can describe the full path from input to output (or from trigger to effect) without hand-waving any step
-- Note things that are surprising, non-obvious, or that a newcomer would get wrong
-
-Each explorer returns structured findings: the components it found, the flow it traced, the files it read, and anything non-obvious. Overlap between explorers is fine. The explainer will reconcile.
-
-Then proceed to Step 3.
-
-### Step 2b. Direct Explain (simple questions)
-
-Launch a single fresh-context, read-only `scout` subagent that explores and explains in one pass. Let the configured agent routing choose its model.
-
-This agent does its own file discovery, code search, and reading, then writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. The agent follows the same structure, it just doesn't have explorer findings as input.
-
-Proceed to Step 4.
-
-### Step 3. Synthesize (complex questions only)
-
-Once all explorers have returned, launch a single fresh-context, read-only `delegate` subagent to synthesize their findings into one coherent explanation. Let the configured agent routing choose its model.
-
-The explainer gets all explorers' findings and writes the human-facing explanation (see output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the separate slices into a unified picture.
-
-### Step 4. Present
-
-Take the explainer's output and present it to the user. You may lightly edit for clarity or add context from the conversation, but don't substantially rewrite. The explainer agent's communication is the product.
-
-### Output Format
-
-The explanation should follow this structure, but adapt it to what makes sense for the question. Not every section is needed for every question.
-
-**Overview.** 1-2 paragraphs. What is this thing, what does it do, why does it exist. Someone should be able to read this and decide whether they need to keep reading.
-
-**Key Concepts.** The important types, services, or abstractions. Brief definition of each, not exhaustive, just the ones needed to understand the rest.
-
-**How It Works.** The core of the explanation. Walk through the flow: what triggers it, what happens step by step, where does data go, what are the decision points. Use prose, not pseudocode. Reference specific files and functions so the reader can go look, but don't dump code blocks unless a specific snippet is genuinely necessary to understand the point.
-
-**Where Things Live.** A brief map of the relevant files/directories. Not every file, just the ones someone would need to find to start working in this area.
-
-**Gotchas.** Things that are non-obvious, surprising, or that would trip someone up. Historical context that explains why something looks weird. Known sharp edges.
-
-## Critique Mode
-
-Triggered when the user asks for architectural issues, problems, or improvements, not just understanding.
-
-### Step 1. Explain First
-
-Run the full explain flow above (Steps 1-4). You need to understand the architecture before you can critique it.
-
-### Step 2. Spawn Critics
-
-After the explanation is complete, launch three fresh-context, read-only `reviewer` subagents in one parallel workflow. Give them distinct lenses so they do not duplicate work:
-
-- Boundaries and data model
-- Abstraction fit and complexity
-- Evolution readiness and consistency
-
-Let the configured agent routing choose their models.
-
-Read `references/critic-prompt.md` for the prompt template. Each critic gets:
-1. The explanation from Step 1 (so they don't waste time re-exploring)
-2. The relevant file paths (so they can read the actual code)
-3. The architectural critique rubric from `references/critique-rubric.md`
-
-### Step 3. Lead Judgment
-
-You're a pragmatic lead, not an aggregator.
-
-Categorize findings:
-- **Act on.** Architectural problems worth fixing now
-- **Consider.** Real concerns, but the cost/benefit is unclear
-- **Noted.** Valid observations, low priority
-- **Dismissed.** Wrong, missing context, or style preference
-
-Present the explanation first (from Step 1), then the critique verdict below it. The explanation should stand on its own. Someone who just wants to understand the system shouldn't have to wade through critique.
+Weigh the evidence yourself. After the explanation, group findings by
+**Act on** (worth fixing now), **Consider** (uncertain payoff), **Noted**
+(low priority) or **Dismissed** (unsupported or stylistic). Explain why.

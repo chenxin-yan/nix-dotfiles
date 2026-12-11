@@ -1,124 +1,96 @@
 ---
 name: system-cleanup
-description: Find residue left behind on a machine (worktrees, branches, scratch clones, temp files, caches, orphaned processes) and remove what is provably disposable.
+description: Find leftover files, Git work and processes on selected machines and remove only approved items.
 disable-model-invocation: true
 ---
 
 # System cleanup
 
-Find **residue** left behind by agents and tools, prove what is **disposable**,
-and remove it through its **owner**.
+## 1. Survey each machine
 
-Pass host name(s) or `all` after the skill name; omit for this machine.
+State the targets: this machine by default, named hosts, or `all` for hosts
+in `modules/hosts/` that answer `ssh <host> true`. Report per machine.
 
-## Steps
+Read the [survey script](scripts/survey.sh) header for row types. Set
+`survey` to its absolute path. Save a separate baseline per host using
+`bash "$survey"` locally or `ssh "$host" bash -s < "$survey"` remotely.
+Use `PATHS` for `dev` and `atlas`. Check the categories below manually
+where the survey lacks coverage. Record empty checks and inaccessible paths.
 
-### 1. Pick machines
+## 2. Classify every candidate
 
-This machine unless host names or `all` are given (`all` = every host in
-`modules/hosts/` answering `ssh <host> true`). Run steps 2–6 and report per
-machine. Send remote commands to `ssh <host> bash -s` on stdin.
+- **Keep** live, recently used or dotfiles-managed items. This includes
+  Nix store links, declared resources and anything collected by
+  `modules/features/system/nix-gc.nix`.
+- **Ask** about idle items with unique data, missing proof or active sync.
+  Check cloud drives, `atlas`, configured sync tools and their ignore files.
+  A stale marker alone doesn't prove sync.
+- **Remove** only when proven idle and recoverable (regenerable or backed
+  up off-machine), subject to the exceptions below and user approval.
 
-Done when target machines are stated.
+Idle means not in use (`live` flag, `ps`, `lsof`) and untouched for seven
+days. Use `idle_days` for worktrees, last commit for branches and newest
+contained mtime for other paths. Package caches skip only the age test.
 
-### 2. Survey
+### Git checks
 
-```bash
-bash <skill-dir>/scripts/survey.sh > "${TMPDIR:-/tmp}/system-cleanup-<host>.tsv"
-ssh <host> bash -s < <skill-dir>/scripts/survey.sh > "${TMPDIR:-/tmp}/system-cleanup-<host>.tsv"
-```
+After `git fetch --prune`, confirm an off-machine remote ref contains the
+tip. A **merged** PR with that exact head commit also counts, even for a
+squash merge. Fetch enough PRs to cover all
+tips. Ask about open, unmerged or mismatched PRs.
 
-Read the script's header for line kinds; `PATHS` gives `dev` and `atlas`.
-Hand-walk kinds the survey omits, sizing candidate roots in the background
-(`du -sh <dir>/*`; estimate or size by parent root when a clone has dozens of
-worktrees). Record OS-blocked paths (e.g. Trash without Full Disk Access) as
-unsurveyed.
+- **Worktrees (`WT`):** require `dirty=0`, tip proof and regenerable ignored
+  files (`git status --porcelain --ignored`). Check each initialized
+  submodule for edits and unpushed commits; force bypasses these checks.
+  Ask about locked trees and those under `$HOME/.*` after inspecting session
+  state read-only. Offer to pin stranded detached tips to a branch.
+  Use `git worktree remove`; for prunable entries review the entire
+  `git worktree prune --dry-run` result before pruning.
+- **Branches:** list `git for-each-ref refs/heads` per clone. Keep default
+  and checked-out branches. Require tip proof before `git branch -d`.
+- **Stashes:** inspect `git stash show --stat` for each and ask. Drop
+  approved entries with `git stash drop stash@{N}`, highest index first.
+- **Clones (`REPO`):** check linked trees first. For temporary clones,
+  apply worktree checks and verify every local ref and stash, including
+  tags and checkpoints (`git rev-list --all --not --remotes`). Keep deliberate
+  checkouts (`dev`, dotfiles, tools) until 90 days idle, then ask.
+- **Orphans:** ask before removal. If the clone moved, offer `git worktree repair`.
 
-Done when every survey line and residue kind is accounted for as rows, an
-unsurveyed note, or an empty check.
+### Other checks
 
-### 3. Verdict every row
+- **Build output:** target only regenerable ignored build or install
+  directories in idle checkouts.
+- **Scratch:** inspect owned temp entries, home caches, data, state, Trash,
+  stray files and non-clone directories in `dev`. Check for nested `.git`.
+  Treat notes, plans, reports and results as unique.
+- **Caches:** use the package manager's prune or clean command.
+- **Tool state:** ask about sessions, logs, checkpoints, downloads and
+  uninstalled tools' files. History may be unique.
+- **Processes (`PROC`):** parent PID 1 alone doesn't prove abandonment.
+  Keep system services, dotfiles infrastructure, containers and active tool
+  servers. Ask about other candidates with purpose and age.
+- **Containers:** ask before using the runtime to remove containers, images,
+  volumes or VM disks. Stopped VMs can hide data; deleting disks loses it.
 
-Residue is **disposable** when both hold:
+## 3. Get approval
 
-- **idle**: not **live** (`live` flag for worktrees; `ps`/`lsof` for the rest)
-  and untouched for 7 days (`idle_days` for worktrees, last commit for branches,
-  newest mtime inside any other path).
-- **recoverable**: regenerable or held off-machine; anything else is **unique**.
+Size **remove** and **ask** candidates with `du -sh`. On copy-on-write
+filesystems show it as an upper bound alongside `df` free space. Lead with
+reclaimable space. Tabulate path, kind, size, proof and command per verdict.
+Collapse identical cases with counts. State what's unique or uncertain.
 
-Verdicts:
+Request approval once: batch **remove** items and group **ask** items by
+what would be lost. Wait for explicit decisions.
 
-- **remove**: disposable, both halves proven.
-- **ask**: idle, but unique, unproven, or in an **actively synced** folder
-  (cloud drive, `atlas` from `PATHS`, or a sync marker whose tool is
-  installed/configured, respecting its ignore file). Flag abandoned sync
-  markers as candidates instead of sync guards.
-- **keep**: not idle, or dotfiles-managed (`/nix/store` symlinks, dotfiles
-  declarations, and anything `modules/features/system/nix-gc.nix` collects:
-  store, generations, `result` links, `.direnv`).
+## 4. Remove and verify
 
-Done when every row has a verdict, proof, and (for `ask`) what is unique or
-unproven.
+Handle approved items innermost first, in the active turn. Recheck liveness,
+tip, dirty state and process identity immediately before acting. Stop on
+changed evidence or unexpected refusals and return those items to the user.
 
-### 4. Report and get approval
+Use the owner's normal command. Only use `--force`, `-D` or `rm -rf` when
+the approved report named what would be discarded, or Git requires force
+solely for verified clean submodules. Use `rmdir` for emptied parents.
 
-Size `remove` and `ask` rows (on CoW filesystems `du` double-counts clones;
-report `du` as an upper bound beside `df` free space). Show one table per
-verdict (`path`, `kind`, `size`, `proof`, `command`), collapsing identical
-kind/verdict/proof into counted lines, leading with total reclaimable.
-
-Ask once: `remove` as one batch, `ask` grouped by what would be lost.
-
-Done when the user answers for the remove batch and every ask group.
-
-### 5. Remove
-
-Approved rows only, innermost first, through the owner's plain command.
-Re-prove right before each removal (not live, same tip/dirty count/pid);
-return changed rows or unexpected owner refusals to the user. Use force flags
-(`--force`, `-D`, `rm -rf`) only when the report named what they discard or
-git requires `--force` solely for clean, proven submodules. `rmdir` emptied
-parents. Run long loops in the active turn (chunked if needed), not a detached
-background job.
-
-Done when every approved row is removed or returned with its reason.
-
-### 6. Prove it
-
-Rerun the survey against the baseline. Report `df` free before/after, what was
-removed, what remains and why, and the top **producers** with one source fix
-each.
-
-Done when all four and one fix per producer are reported.
-
-## Residue
-
-| Kind         | Where                                                                                      | Recoverable when                                                                                                                                                                                                                                | Removal                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Worktree     | `WT` lines (incl. submodules)                                                              | `dirty=0`, regenerable ignored files, passes [git proof](#git-proof). Ask if `locked` or under `$HOME/.*` (check tool state read-only to separate active vs finished sessions). Offer pinning unproven detached tips to a branch before removal | `git worktree remove <path>`; `prunable`: `git worktree prune` after verifying `--dry-run` |
-| Branch       | `git for-each-ref refs/heads` per clone                                                    | Passes git proof, not checked out; default branch is keep                                                                                                                                                                                       | `git branch -d` (`-D` once merged PR or remote ref proved tip)                             |
-| Stash        | Clones with `stashes>0`                                                                    | Ask with `git stash show --stat`                                                                                                                                                                                                                | `git stash drop stash@{N}` (highest N first)                                               |
-| Clone        | `REPO` lines                                                                               | Temp dir: passes worktree test and every local ref/stash passes git proof. Deliberate (`dev` from `PATHS`, dotfiles, tool checkouts): keep, ask at 90d idle                                                                                     | `rm -rf` after linked worktrees                                                            |
-| Orphan       | `ORPHAN` lines                                                                             | Ask (`git worktree repair` if clone moved)                                                                                                                                                                                                      | `rm -rf`                                                                                   |
-| Build output | Ignored build/install dirs in idle clones/worktrees (`git status --ignored`)               | Always                                                                                                                                                                                                                                          | `rm -rf` on that dir only                                                                  |
-| Scratch      | `TMP` lines, `$HOME` cache/data/state, Trash, stray `$HOME` files, non-clone dirs in `dev` | Regenerable only (notes/plans/reports/results are unique). Check for nested `.git` first                                                                                                                                                        | `rm -rf`, own files only                                                                   |
-| Cache        | Package manager stores/caches                                                              | Always; exempt from 7d window                                                                                                                                                                                                                   | Manager's prune/clean command                                                              |
-| Tool state   | `$HOME/.*` sessions, logs, checkpoints, downloads, or uninstalled tools                    | Ask (session history is unique)                                                                                                                                                                                                                 | Tool's own command if available                                                            |
-| Process      | `PROC` lines (`ppid=1`: service or orphan)                                                 | Plumbing (OS, dotfiles, containers, active tool servers) is keep; ask for the rest with purpose and age                                                                                                                                         | `kill <pid>` or service manager                                                            |
-| Container    | Installed container runtime (containers, images, volumes, VM disks)                        | Ask (volumes hold data; stopped VMs hide contents and only return host disk when deleted with data)                                                                                                                                             | Runtime's remove/prune/delete commands                                                     |
-
-## Git proof
-
-A tip is recoverable when either holds:
-
-- An off-machine remote contains it after `git fetch --prune` (ignore local path remotes in `git remote -v`).
-- A **merged** pull request on the forge has it as head commit (handles squash merges; list all PRs in one CLI call with a raised page limit).
-
-Ask if a PR is open, closed unmerged, or its head differs from the tip.
-
-Git will not volunteer:
-
-- **Detached worktrees**: tip is stranded unless proven or pinned to a local branch.
-- **Non-branch refs** (tags, tool checkpoints): check `git rev-list --all --not --remotes` before deleting a clone.
-- **Ignored files**: deleted by `git worktree remove` without flagging `dirty`; check `git status --porcelain --ignored` for unique files.
-- **Submodules**: `git worktree remove --force` deletes them unchecked; verify each initialized submodule's dirty status and unpushed commits against its remote first.
+Rerun the survey. Compare `df` before and after, list removals and remaining
+items with reasons, and suggest one prevention measure per major source.
