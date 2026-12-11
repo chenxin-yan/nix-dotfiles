@@ -14,8 +14,11 @@ in `modules/hosts/` that answer `ssh <host> true`. Report per machine.
 Read the [survey script](scripts/survey.sh) header for row types. Set
 `survey` to its absolute path. Save a separate baseline per host using
 `bash "$survey"` locally or `ssh "$host" bash -s < "$survey"` remotely.
-Use `PATHS` for `dev` and `atlas`. Check the categories below manually
-where the survey lacks coverage. Record empty checks and inaccessible paths.
+Use `PATHS` for `dev` and `atlas`. Check `XDG` coverage for data, state
+and cache on every host. Rank `USAGE` rows by KiB within each root. Save
+stderr separately so `partial` scans identify inaccessible paths. Manually
+check what the survey misses, including other `~/.local` entries and old
+default roots left after XDG overrides. Record empty checks and gaps.
 
 ## 2. Classify every candidate
 
@@ -54,16 +57,36 @@ tips. Ask about open, unmerged or mismatched PRs.
   apply worktree checks and verify every local ref and stash, including
   tags and checkpoints (`git rev-list --all --not --remotes`). Keep deliberate
   checkouts (`dev`, dotfiles, tools) until 90 days idle, then ask.
+- **Checkpoint stores:** the survey's depth limit can miss repositories
+  inside tool state. Search each candidate tree at full depth for `.git`
+  files and directories, and for `HEAD` beside `objects/` and `refs/`.
+  Check `git --git-dir="$dir" rev-parse --is-bare-repository` even when
+  the directory is named `.git`. For bare stores, inspect refs, detached
+  tips and linked worktrees instead of running `git status`. Ask about
+  local history or unreadable stores before touching any enclosing path.
 - **Orphans:** ask before removal. If the clone moved, offer `git worktree repair`.
 
 ### Other checks
 
-- **Build output:** target only regenerable ignored build or install
-  directories in idle checkouts.
-- **Scratch:** inspect owned temp entries, home caches, data, state, Trash,
-  stray files and non-clone directories in `dev`. Check for nested `.git`.
-  Treat notes, plans, reports and results as unique.
-- **Caches:** use the package manager's prune or clean command.
+- **Build output:** in idle checkouts, compare `git status --porcelain --ignored`
+  with build scripts, output declarations and generated manifests. Size
+  unfamiliar paths too. Target only ignored outputs reproducible from
+  retained sources and lockfiles. Run `git clean -ndX -- <paths>` and stop
+  if it selects anything beyond those outputs, especially a parent directory.
+  In non-Git scratch copies, verify installed dependencies
+  against the lockfile and preserve local packages and patches.
+- **Scratch:** inspect owned temp entries, XDG roots, Trash, stray files
+  and non-clone directories in `dev`. For large or mixed-use directories,
+  repeat `du -k -d 1` on the largest children until you can separate active
+  tool data, old experiments and regenerable output. A recent write to one
+  child says nothing about its siblings. Check each candidate independently
+  for age, liveness and nested Git stores using the checks above. Treat
+  notes, plans, patches, reports and results as unique even under a cache
+  or scratch path.
+- **Caches:** use the package manager's prune or clean command. Look for
+  isolated homes and cache overrides inside experiments and tool state.
+  Verify the manager resolves each override to the exact target. Ask if
+  patched, local or unavailable dependencies might exist only in that cache.
 - **Tool state:** ask about sessions, logs, checkpoints, downloads and
   uninstalled tools' files. History may be unique.
 - **Processes (`PROC`):** parent PID 1 alone doesn't prove abandonment.
@@ -78,6 +101,9 @@ Size **remove** and **ask** candidates with `du -sh`. On copy-on-write
 filesystems show it as an upper bound alongside `df` free space. Lead with
 reclaimable space. Tabulate path, kind, size, proof and command per verdict.
 Collapse identical cases with counts. State what's unique or uncertain.
+Include a coverage row per host and XDG root: path, scan status, largest
+findings, proposed removals and what stays and why. Distinguish no candidates
+from an incomplete scan. Count either a parent or its children, never both.
 
 Request approval once: batch **remove** items and group **ask** items by
 what would be lost. Wait for explicit decisions.
@@ -94,3 +120,4 @@ solely for verified clean submodules. Use `rmdir` for emptied parents.
 
 Rerun the survey. Compare `df` before and after, list removals and remaining
 items with reasons, and suggest one prevention measure per major source.
+Update each coverage row with verified removals, including none.

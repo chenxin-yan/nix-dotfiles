@@ -9,6 +9,8 @@
 #   REPO       clone (or submodule with linked worktrees), with branch/stash counts
 #   WT         worktree of the REPO above; `primary` is the clone itself
 #   ORPHAN     checkout whose owning repo is gone
+#   XDG        kind, resolved root, coverage (ok, empty, missing or partial)
+#   USAGE      kind, KiB, top-level path within that root (not a removal verdict)
 #   TMP        own entries in a temp dir, and how many are older than 7 days
 #   PROC       own process running for over a day: pid, parent pid, age
 # Keep `git status` from rewriting the index: the survey must leave no trace,
@@ -136,6 +138,29 @@ repo() {
     printf 'ORPHAN\t%s\t%s\n' "$d" "$(head -1 "$g")"
   fi
 done
+
+xdg_inventory() {
+  local kind=$1 root=$2 status=ok entries=''
+  # XDG overrides must be absolute, including in non-login SSH sessions.
+  case $root in /*) ;; *) root=$HOME/$3 ;; esac
+  if [ ! -e "$root" ]; then
+    status=missing
+  elif [ ! -d "$root" ]; then
+    status=partial
+  elif ! entries=$(find -H "$root" -mindepth 1 -maxdepth 1 -exec du -sk {} +); then
+    status=partial
+  elif [ -z "$entries" ]; then
+    status=empty
+  fi
+  printf 'XDG\t%s\t%s\t%s\n' "$kind" "$root" "$status"
+  if [ -n "$entries" ]; then
+    printf '%s\n' "$entries" | awk -v kind="$kind" '{print "USAGE\t" kind "\t" $0}'
+  fi
+}
+
+xdg_inventory data "${XDG_DATA_HOME:-}" .local/share
+xdg_inventory state "${XDG_STATE_HOME:-}" .local/state
+xdg_inventory cache "${XDG_CACHE_HOME:-}" .cache
 
 tmp_dirs=(/tmp/)
 [ -n "${TMPDIR:-}" ] && [ "${TMPDIR%/}" != /tmp ] && tmp_dirs+=("$TMPDIR")
