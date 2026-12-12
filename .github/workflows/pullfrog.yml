@@ -26,9 +26,8 @@ jobs:
         with:
           fetch-depth: 1
       - name: Run agent
-        # Intentionally unpinned: `v0` is the ref Pullfrog recommends. A SHA would pin only the bootstrap,
-        # and `pullfrog/pullfrog/pinned` freezes the runtime together with the version each model alias
-        # resolves to. https://pullfrog.com/docs/versioning
+        # Unpinned on purpose: a frozen runtime keeps model aliases on old versions.
+        # https://pullfrog.com/docs/versioning
         uses: pullfrog/pullfrog@v0
         with:
           prompt: ${{ inputs.prompt }}
