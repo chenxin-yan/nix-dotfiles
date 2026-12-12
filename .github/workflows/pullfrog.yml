@@ -26,6 +26,8 @@ jobs:
         with:
           fetch-depth: 1
       - name: Run agent
+        # Unpinned on purpose: a frozen runtime can keep model aliases on old versions.
+        # https://pullfrog.com/docs/versioning
         uses: pullfrog/pullfrog@v0
         with:
           prompt: ${{ inputs.prompt }}
