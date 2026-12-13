@@ -36,9 +36,6 @@
       in
       {
         environment.systemPackages = [ openlogi ];
-        # Pairs with invert_scroll = false below: Natural off is how the wheel
-        # scrolls traditionally on macOS (the trackpad follows it too).
-        system.defaults.NSGlobalDomain."com.apple.swipescrolldirection" = false;
         warnings = lib.optional (feed.version != pkgs.openlogi.version) ''
           OpenLogi on macOS is ${feed.version} (upstream feed) but nixpkgs, which NixOS uses, has ${pkgs.openlogi.version}.
         '';
@@ -103,11 +100,12 @@
           devices = {
             "serial:2312ap01jmr8" = {
               dpi = 2150;
-              # macOS: firmware inversion with Natural scrolling on reverses
-              # Ableton's knobs and zoom, which undo Natural scrolling
-              # themselves; Natural is turned off above instead.
-              invert_scroll = pkgs.stdenv.hostPlatform.isLinux;
+              # The wheel scrolls traditionally while the trackpad keeps
+              # Natural scrolling.
+              invert_scroll = true;
               # Options+ "Smooth scrolling", which the Mac had before OpenLogi.
+              # It also keeps Ableton's knobs and zoom the right way: with the
+              # native wheel inverted, Ableton undid Natural scrolling on top.
               smooth_wheel = pkgs.stdenv.hostPlatform.isDarwin;
               # Without momentum the smoothed wheel posts plain line ticks,
               # which skip macOS scroll acceleration and feel slow. Momentum
@@ -126,10 +124,10 @@
                 Right = "PreviousDesktop";
                 Click = "ShowDesktop";
               };
-              # The native thumb wheel follows macOS Natural scrolling, which is
-              # off (above), so it scrolled reversed. Any non-default (14)
-              # sensitivity makes OpenLogi capture and post it in the natural
-              # direction instead. Linux stays native: niri scrolls it naturally.
+              # Any non-default (14) sensitivity makes OpenLogi capture the thumb
+              # wheel and post it itself, the setup verified on macOS alongside
+              # the smoothed main wheel. Linux stays native: niri scrolls it
+              # naturally.
               thumbwheel_sensitivity = if pkgs.stdenv.hostPlatform.isDarwin then 15 else 14;
               smartshift = {
                 auto_disengage = 12;
