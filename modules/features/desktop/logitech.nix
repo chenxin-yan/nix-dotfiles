@@ -36,6 +36,10 @@
       in
       {
         environment.systemPackages = [ openlogi ];
+        # Natural scrolling for the trackpad; invert_scroll below assumes it
+        # and reverses the mouse back to traditional. macOS applies a change
+        # after logout or a toggle in System Settings.
+        system.defaults.NSGlobalDomain."com.apple.swipescrolldirection" = true;
         warnings = lib.optional (feed.version != pkgs.openlogi.version) ''
           OpenLogi on macOS is ${feed.version} (upstream feed) but nixpkgs, which NixOS uses, has ${pkgs.openlogi.version}.
         '';
