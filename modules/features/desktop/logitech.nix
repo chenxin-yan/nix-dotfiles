@@ -95,6 +95,8 @@
 
           app_settings = {
             launch_at_login = !pkgs.stdenv.hostPlatform.isLinux;
+            # TODO: Related: https://github.com/AprilNEA/OpenLogi/issues/2651
+            capture_mouse_events = !pkgs.stdenv.hostPlatform.isDarwin;
             # Nix pins OpenLogi on both platforms; keep its updater off.
             check_for_updates = false;
             auto_install_updates = false;
