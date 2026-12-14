@@ -60,7 +60,7 @@ Finish with `just doctor`.
     - Headless: `op account add` once
     - Only needed for `just secrets-rekey` and `just secrets-edit`
 - **Logins & licenses:**
-    - `gh auth login` (if skipped by wizard), `codex login`
+    - Workstations: `gh auth login` (if skipped by wizard), `codex login`
     - Claude Code & Pi: read `claude-oauth-token` from sops (Pi: `/logout anthropic` once if `auth.json` overrides it; log in to OpenAI/Codex for `openai-codex` subagents)
     - Desktops: Obsidian Sync (servers sync headlessly via sops), Raycast sync, Homerow license
 - **macOS permissions:**

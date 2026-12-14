@@ -61,7 +61,6 @@
           };
           extraPackages = with pkgs; [
             agent-browser
-            gh
             gogcli
             git
             chromium

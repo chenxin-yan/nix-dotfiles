@@ -4,6 +4,7 @@
   features.workstation.includes = with config.features; [
     fleet
     development
+    github
     mosh-server
   ];
 }

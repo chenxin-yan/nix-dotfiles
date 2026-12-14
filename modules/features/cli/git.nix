@@ -1,6 +1,11 @@
 {
   features.git.homeManager =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       identity = {
         name = "Chenxin Yan";
@@ -19,6 +24,10 @@
 
         settings = {
           user = identity;
+          url."https://github.com/".insteadOf = lib.mkIf (!config.programs.gh.enable) [
+            "git@github.com:"
+            "ssh://git@github.com/"
+          ];
 
           alias = {
             co = "checkout";
@@ -53,20 +62,6 @@
         source = "${pkgs.hunk}/share/skills/hunk/hunk-review";
         recursive = true;
       };
-
-      programs.gh = {
-        enable = true;
-        extensions = [ pkgs.gh-stack ];
-
-        settings = {
-          git_protocol = "ssh";
-          aliases = {
-            co = "pr checkout";
-          };
-        };
-      };
-
-      programs.gh-dash.enable = true;
 
       programs.lazygit = {
         enable = true;
