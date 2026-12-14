@@ -49,6 +49,16 @@
             osConfig.sops.templates.hermes-claude-env.path
           ];
           settings.browser.executable_path = "${pkgs.chromium}/bin/chromium";
+          # The default model. Managed mode refuses `hermes config set`, so
+          # declare it here. Activation deep-merges these keys over
+          # config.yaml: a runtime change to them lasts only until the next
+          # activation, and the other aliases there stay.
+          settings.model = {
+            default = "gpt-6.3-astra";
+            provider = "openai-codex";
+            base_url = "https://chatgpt.com/backend-api/codex";
+            aliases.gpt6 = "openai-codex/gpt-6.3-astra";
+          };
           extraPackages = with pkgs; [
             agent-browser
             gh
