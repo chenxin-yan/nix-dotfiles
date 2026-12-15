@@ -1,0 +1,17 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "8497ce434abe59d36dc159ef47d46b4f84912c4f"
+paths = ["skills/productivity/wait-what/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Restore missing context when the reader loses the thread. Omitted the separate command and glossary lookup."
+
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "94ebba6275c36a116d99b2057deb94ae8123bcd4"
+paths = ["skills/ketchup/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Distinguish what can proceed from decisions waiting on the reader. Omitted the fixed time window, visuals and word counts."

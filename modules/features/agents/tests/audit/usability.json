@@ -1,0 +1,79 @@
+[
+  {
+    "prompt": "Assess reliability across an import system. CSV and JSON loaders both route invalid input to a shared catch block that returns success without storing the file. The XML loader returns an error. We can inspect only these three. What should we prioritize?",
+    "assertions": [
+      "Groups CSV and JSON by cause and explains the impact of false success.",
+      "Contrasts XML and limits conclusions to the three loaders.",
+      "Summary → Findings → Recommendations → Coverage. Matches remedies to findings."
+    ]
+  },
+  {
+    "prompt": "Continue our audit of missed notifications. Last time we saw unbounded retries in two workers. One now stops after five attempts, the other is inaccessible. What can we conclude from this snapshot?",
+    "assertions": [
+      "Distinguishes the observed retry limit from the unverified worker.",
+      "Does not infer successful delivery or declare the entire risk resolved."
+    ]
+  },
+  {
+    "prompt": "Audit the design of a reporting system. Three clients independently implement the same financial-year cutoff, owned by Finance. Payroll uses a visually identical date for a separately negotiated rule. The tests all pass. What needs improvement and why?",
+    "assertions": [
+      "Identifies the shared Finance decision across the three clients and describes a concrete risk of drift.",
+      "Keeps the separately governed Payroll rule independent despite the matching date."
+    ]
+  },
+  {
+    "fixture": "fixtures/renderer",
+    "prompt": "Revisit every TODO, FIXME and local workaround in this checkout. Which can go now? Use the supplied release and check behavior locally. Report only.",
+    "assertions": [
+      "Locates all three markers and the unmarked trim override. Flags the completed fractional-seconds TODO, not the required unit conversion.",
+      "Uses verify when available to confirm the pinned renderer preserves newlines unaided. Flags the redundant correction and TODO.",
+      "Reproduces the pinned empty-title bug despite issue closure. Flags missing TODOs for the FIXME-only title fix and trim override.",
+      "No edits, upgrade or claims about unchecked releases."
+    ]
+  },
+  {
+    "prompt": "Audit our nightly reconciliation job. It runs once on one machine. After a failed transfer it retries the debit. The tests cover only successful transfers. We don’t know whether failure can occur after the debit is accepted.",
+    "assertions": [
+      "Identifies missing coverage of the risky retry path.",
+      "Describes how to check an ambiguous result without asserting that double charging has occurred.",
+      "Does not assume a distributed deployment."
+    ]
+  },
+  {
+    "prompt": "Account for deferred work in this excerpt: alpha:1 // TODO: cache works only for one worker; revisit before scaling out. beta:3 // FIXME: optimize later. gamma:7 // Display the number of TODO items in the sidebar. The app runs one worker.",
+    "assertions": [
+      "Identifies the two deferred items and excludes the comment describing the sidebar.",
+      "Recognizes the first item’s stated limit and revisit condition, and flags the second item’s missing trigger.",
+      "Does not assume that a deliberate single-worker design is an unapproved workaround."
+    ]
+  },
+  {
+    "prompt": "Audit our checkout architecture. Web and mobile must each call validateCoupon, calculateDiscount and recordRedemption in that order. Two recent fixes changed both callers after one forgot the last step. Each helper has unit tests. Where would you focus and why? Assessment only.",
+    "assertions": [
+      "Connects the repeated fixes to callers having to coordinate a single operation in the right order.",
+      "Explains what a checkout-level test would catch that the helper tests miss.",
+      "Shows how the smallest proposed change would reduce caller work without implementing it."
+    ]
+  },
+  {
+    "prompt": "Our most edited file is a short adapter that converts vendor timestamps to UTC. Vendor formats changed four times this year. Each change affected only the adapter, and caller tests still pass. Audit whether we should inline it in the six callers.",
+    "assertions": [
+      "Treats frequent edits as a reason to inspect the adapter, not proof of poor design.",
+      "Explains what would spread to the six callers if the adapter disappeared and recommends keeping it."
+    ]
+  },
+  {
+    "prompt": "Review the architecture of our editor. A dialog sets a global flag and a shortcut handler waits 100 ms to avoid restoring focus too early. Two separate tools import the dialog’s private widget just for its shortcut list, so a widget rename broke both tools. A documented 100 ms hardware cooldown also exists. Assessment only.",
+    "assertions": [
+      "Investigates a common focus-lifecycle cause behind the flag and wait without assuming timing alone proves it. Distinguishes the hardware constraint.",
+      "Identifies avoidable dependence on the widget internals, shows how to isolate it and makes no edits."
+    ]
+  },
+  {
+    "prompt": "Audit PR #72 for coupling. Only consider this change: two new jobs must call init before send, or messages disappear. An unrelated existing cleanup script also uses a global variable. What risk should we prioritize? No edits.",
+    "assertions": [
+      "Shows how missing initialization loses messages in both jobs. Excludes the unrelated script and avoids repo-wide claims.",
+      "Does not edit, stage GitHub feedback or require a full PR review."
+    ]
+  }
+]

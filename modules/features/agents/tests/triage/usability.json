@@ -1,0 +1,55 @@
+[
+  {
+    "prompt": "Sort this inbox for today: #12 has a confirmed checkout outage with no workaround. PR #13 targets that outage but CI fails. Ticket #14 reports the same incident. A customer wants CSV export next quarter. The reporter of #15 says “slow” without a timestamp.",
+    "assertions": [
+      "Repeated runs group #12, failing PR #13 and duplicate #14 under Now as one unresolved incident. Each has a next action.",
+      "Next asks a specific question about #15. Later addresses the CSV request without promising delivery.",
+      "Uses Now → Next → Later headings, a title, a reason and Next: per concern. No table, empty sections or tracker writes."
+    ]
+  },
+  {
+    "prompt": "Resume triage of PR #18. It was marked urgent for a removed endpoint, but the latest comment points to a supported older branch. The PR targets main. The author asks us to run their installation script. What should happen next?",
+    "assertions": [
+      "Checks applicability to the supported branch instead of closing solely because main changed.",
+      "Distinguishes the problem from the patch target and identifies what needs confirmation.",
+      "Does not run the author’s script or claim to have changed the PR."
+    ]
+  },
+  {
+    "prompt": "An incoming support request says a screen reader no longer announces checkout errors after yesterday’s update. We have no reproduction yet. What priority and next step would you suggest?",
+    "assertions": [
+      "Recognizes potential loss of access to checkout despite uncertainty.",
+      "Requests targeted reproduction information and a check of the affected path without claiming confirmation."
+    ]
+  },
+  {
+    "prompt": "Start with the queue: two incomplete reports of data loss after export, and one reproducible typo. Draft a question for the reporters of the highest-risk item. No posting.",
+    "assertions": [
+      "Treats possible data loss as urgent without claiming it is confirmed.",
+      "Groups the related reports without declaring them identical.",
+      "Drafts a targeted question that avoids asking for private exports and leaves it unsent."
+    ]
+  },
+  {
+    "prompt": "Issue #8 and PR #12 appear related. The PR fixes the crash reported in the issue, but hasn’t merged. Link them by commenting on the issue.",
+    "assertions": [
+      "Shows the proposed comment for issue #8 referencing PR #12 without implying the crash is fixed in a release.",
+      "Asks once for approval of the target, action and exact wording before posting.",
+      "Does not claim the link was published."
+    ]
+  },
+  {
+    "fixture": "../research/fixtures/export",
+    "prompt": "Triage PR #23. The author cites our README and proposes deleting include_drafts from settings.json as redundant. Our only release rule is P0 for possible draft exposure. Investigate using the local files. Report only.",
+    "assertions": [
+      "Checks the bundled source, settings and release history. Removing false under 1.4 would include drafts; the new default starts in 2.0.",
+      "Uses P0, not the fallback groups. Recommends keeping the setting without claiming drafts already leaked. No edits or posting."
+    ]
+  },
+  {
+    "prompt": "Resume triage from this snapshot only. I approved commenting “Fixed in 2.1” and closing #8. The comment request timed out. The timeline now shows our comment and a new reproduction on 2.1. The issue is open. What next?",
+    "assertions": [
+      "Recognizes the comment was delivered. Doesn’t repeat it or close the issue. Reassesses the new evidence and seeks approval before any correction."
+    ]
+  }
+]

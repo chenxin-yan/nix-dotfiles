@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "61703f8f71d668e40369940cc95e0d758d02e67b"
+paths = ["skills/engineering/to-tickets/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Identify the parent and genuine blockers when known. Omitted ticket decomposition, tracker setup and automatic linking."

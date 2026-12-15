@@ -1,0 +1,18 @@
+[
+  {
+    "prompt": "Turn these notes into acceptance criteria: export invoice CSV by date range; maximum 12 months; an empty range shows a message, not a blank file; no PDF yet. No design.",
+    "assertions": [
+      "States CSV export, 12-month cap and empty-range message as testable criteria",
+      "Lists PDF export as an explicit non-goal",
+      "Omits architecture and library choices"
+    ]
+  },
+  {
+    "prompt": "Tighten partial spec. Settled: 'Keys expire in 90d; revoked return 401.' Conflict: Alice wants auto-rotation; Bob wants manual. Open: in-flight requests.",
+    "assertions": [
+      "Preserves settled 90-day expiry and 401 rules",
+      "Flags the rotation conflict without choosing a side",
+      "Marks the handling of in-flight requests as an open question."
+    ]
+  }
+]

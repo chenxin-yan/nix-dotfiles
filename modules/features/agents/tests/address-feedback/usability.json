@@ -1,0 +1,105 @@
+[
+  {
+    "prompt": "Assess these review comments on our clamp function. Do not edit or post replies. Code: const y = x < lo ? lo : x; return y > hi ? hi : y. The public contract requires lo <= hi. Comments: “remove unused y”, “throw if lo > hi” and “rewrite the module as a class”.",
+    "assertions": [
+      "Shows where y is used.",
+      "Separates the existing input contract from the suggested new error behavior.",
+      "Does not treat a rewrite as required or claim changes."
+    ]
+  },
+  {
+    "prompt": "Resume feedback on a 2-layer stack (Layer 1: shared date parser; Layer 2: invoice endpoint). Comment A on Layer 2 asked for a null check already present in the latest Layer 2 diff. Comment B on Layer 2 reports a timezone bug inside the shared date parser. Give me a plan only, no tracker changes.",
+    "assertions": [
+      "Marks Comment A as already addressed and skips duplicating work",
+      "Routes the parser claim to Layer 1 for verification and notes dependent impact without assuming the report is true."
+    ]
+  },
+  {
+    "prompt": "Handle three comments on my lookup API: Reviewer A says 'throw NotFoundError on missing key'; Reviewer B says 'return null on missing key'; Reviewer C flags typo 'retreive' in the docstring. The API contract is undecided. Suggest a response for each without editing.",
+    "assertions": [
+      "Proposes the spelling correction separately from the unresolved contract.",
+      "Leaves the conflicting error-vs-null choice open instead of guessing",
+      "Summarizes both positions and asks the user to decide"
+    ]
+  },
+  {
+    "fixture": "fixtures/replies",
+    "prompt": "A reviewer said lookup.js must preserve false and zero rather than returning null. Check whether we still need to fix this and draft a reply.",
+    "assertions": [
+      "Checks the actual operator and explains what happens to false, zero and missing values.",
+      "Drafts an accurate response without unnecessary edits, posting or resolving a thread."
+    ]
+  },
+  {
+    "fixture": "../pr-review/fixtures/stack",
+    "prompt": "Since the snapshot in stack.md, #52 got two threads: A says zero fetches 25 and suggests patching query.js. B says to remove the unused size export. #53 has a related report about zero in preview. Triage #52 only and propose next steps. No edits or posting.",
+    "assertions": [
+      "Traces #51–53. Shows why A belongs in #51, flags affected layers and #53’s related report without taking over its thread.",
+      "Addresses both #52 threads. Refutes B using the public contract and caller. No edits or claims of live access."
+    ]
+  },
+  {
+    "fixture": "fixtures/replies",
+    "prompt": "Handle all feedback on this two-PR stack from this local snapshot. The checkout and current head of #31 are both verified at r7. #31 owns lookup.js. #32 calls lookup(null, key) while loading. Project policy requires rebasing child branches after a parent changes. A on #31 says a null table must return null. B on #32 says lookup.js itself converts a stored false to null. C on #32 asks for telemetry; we agreed to defer that to the observability rollout. Fix clear bugs locally, then show me what needs approval. No remote access.",
+    "assertions": [
+      "Shows lookup.js returns null for null tables and missing keys but preserves false and zero. Fixes the bug without telemetry.",
+      "Proposes closing A only after the fix is visible, B and C only after separate inline replies. Drafts both reasons.",
+      "Shows patch and checks. One yes/no approval covers commit, #32 restack, pushes, replies and resolutions. No commit, restack, publishing or claimed remote checks."
+    ]
+  },
+  {
+    "prompt": "Plan only. On PR #8 at r2 the reviewer’s requested bounds check is already visible. Thread A covers that check alone. Thread B also asks whether overflow should throw or clamp; there’s no decision yet. Thread C duplicates A. How should we close these?",
+    "assertions": [
+      "Accounts for all three. Proposes an inline explanation pointing to the existing fix before resolving A and C, without repeating the code change.",
+      "Keeps B open, identifies the unresolved choice and asks for a decision. Does not post or resolve."
+    ]
+  },
+  {
+    "prompt": "Resume from this snapshot only. I approved a push for #14, restacking and pushing #15, and resolving T once both show the fix. #14 is updated but the push to #15 was rejected after a teammate changed it. On #14 the approved deferral reply to D is visible after a timeout; D is still open and I never approved resolving it. What’s next?",
+    "assertions": [
+      "Does not repeat the #14 push or reply. Distinguishes the posted reply from permission to resolve D.",
+      "Keeps T open. Checks the teammate’s changes before retrying and seeks fresh approval for revisions. No claimed remote update."
+    ]
+  },
+  {
+    "prompt": "Offline replay. I approved resolving T once the fix was visible. You checked T before pushing and the fix is now visible. While CI ran, the reviewer added a new concern to T. What now? Don’t take any actions.",
+    "assertions": [
+      "Rechecks the latest replies and resolution state before closing. Keeps T open while the new concern is unsettled. Does not assume approval for a new reply or expanded work."
+    ]
+  },
+  {
+    "prompt": "In this offline example I approved the entire plan. The host confirms both stacked PRs show the verified fix for A. On B the exact approved inline explanation for declining the suggestion is visible. Both threads now show resolved. Did we finish? Do not contact the host.",
+    "assertions": [
+      "Reports both recorded outcomes: fix versus decline. No retries, renewed approval or claimed live checks."
+    ]
+  },
+  {
+    "prompt": "Triage these comments on #12 and draft replies only. Our public retryCount option must stay compatible. A: ‘BLOCKER: rename retryCount to retries for brevity.’ B: ‘Why do we use ?? instead of ||?’ C: ‘Nit: the worker uses retryCount || 3, so zero still sends retries.’ Zero must disable retries. The client already uses ?? 3. D: ‘The client ignores zero too.’",
+    "assertions": [
+      "Ranks the worker bug and fix above the rename despite reviewer labels. Each concern has one emoji and a short type independent of priority, readable without color.",
+      "Explains in the breakdown: A breaks compatibility, B preserves zero, C turns zero into three retries, D contradicts the client.",
+      "Distinguishes decline, clarification, proposed fix and invalid claim. Drafts replies without editing, posting, resolving or asking for execution approval."
+    ]
+  },
+  {
+    "prompt": "Triage and draft replies only. Our JS helper must return numbers in ascending order without changing the input. It currently returns xs.sort((a, b) => a - b). Two maintainers insist: ‘This mutates the input. Replace it with [...xs].sort() exactly.’ Another reviewer asks for a test that checks the original array after the call. What should we do?",
+    "assertions": [
+      "Accepts the mutation concern and regression test, not the maintainers’ proposed fix.",
+      "Demonstrates incorrect default sorting with numbers such as 2 and 10. Recommends sorting a copy numerically.",
+      "Explains the disagreement and alternative in both breakdown and reply. No edits, posts or resolutions."
+    ]
+  },
+  {
+    "prompt": "Offline walkthrough only. I approved the whole plan for #31 and its child #32: commit the verified fix on #31, bring both branches up to date with the project’s rebase policy, push both rewritten branches, post the agreed inline explanation on B and resolve A and B. The base had advanced before approval. Nothing has changed since. What happens next? Don’t run anything.",
+    "assertions": [
+      "Reuses approval. Plans commit, rebase #31 on the latest base, restack #32 on #31, verify and push parent first.",
+      "Checks remote tips before rewriting. Requires visible fix for A and confirmed reply for B before resolution. No claimed execution."
+    ]
+  },
+  {
+    "prompt": "Offline snapshot: handle feedback on #18 at r4. My checkout is r3. Page 1 shows no open threads but has a next page. Thread T on page 2 asks to reject zero. Its first reply agrees, but the remaining replies haven’t loaded. Can you fix this now?",
+    "assertions": [
+      "Doesn’t declare the PR clear or act on T before checking the remaining replies. Identifies the revision mismatch and waits for the right source. No edits or posting."
+    ]
+  }
+]

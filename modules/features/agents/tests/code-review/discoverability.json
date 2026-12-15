@@ -1,0 +1,94 @@
+[
+  {
+    "query": "review my uncommitted diff before I open a PR",
+    "should_trigger": true
+  },
+  {
+    "query": "check these last three commits for regressions",
+    "should_trigger": true
+  },
+  {
+    "query": "check this patch against the spec for edge cases",
+    "should_trigger": true
+  },
+  {
+    "query": "assess our whole auth module against its documented access rules",
+    "should_trigger": false
+  },
+  {
+    "query": "address the reviewer comments on my PR",
+    "should_trigger": false
+  },
+  {
+    "query": "run the tests and tell me if my branch passes",
+    "should_trigger": false
+  },
+  {
+    "query": "check this diff for feature creep and tell me what belongs in a separate PR",
+    "should_trigger": true
+  },
+  {
+    "query": "have adversarial reviewers challenge this patch from different angles and give me one review",
+    "should_trigger": true
+  },
+  {
+    "query": "remove unused helpers from the parser without changing its behavior",
+    "should_trigger": false
+  },
+  {
+    "query": "review this patch for idiomatic use of our framework even though the tests pass",
+    "should_trigger": true
+  },
+  {
+    "query": "is this release diff ready to ship or are we missing a check?",
+    "should_trigger": true
+  },
+  {
+    "query": "what lifecycle pattern does the framework recommend? I have no implementation yet",
+    "should_trigger": false
+  },
+  {
+    "query": "the tests pass, but is this patch over-engineered? what could be simpler?",
+    "should_trigger": true
+  },
+  {
+    "query": "propose a simpler API for a new library, there’s no code yet",
+    "should_trigger": false
+  },
+  {
+    "query": "review the existing retry module for correctness and simplicity, there’s no pending change",
+    "should_trigger": true
+  },
+  {
+    "query": "is this pasted function safe and idiomatic? review only",
+    "should_trigger": true
+  },
+  {
+    "query": "look across the retry subsystem for recurring reliability risks and prioritize them",
+    "should_trigger": false
+  },
+  {
+    "query": "review this codebase for hidden dependencies and changes that ripple across unrelated modules",
+    "should_trigger": false
+  },
+  {
+    "query": "review this implementation for correctness and unnecessary complexity; don’t edit",
+    "should_trigger": true
+  },
+  {
+    "query": "prune unnecessary complexity, redundant tests and comments in checkout",
+    "should_trigger": false
+  },
+  {
+    "query": "audit PR #72 for hidden dependencies and rank the risks in this diff only",
+    "should_trigger": false
+  },
+  {
+    "query": "review the entire codebase for correctness and simplicity, no pending changes",
+    "should_trigger": true
+  },
+  {
+    "query": "clean up only the redundant tests added by PR #72",
+    "should_trigger": false
+  }
+]

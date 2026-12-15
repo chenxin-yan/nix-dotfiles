@@ -1,0 +1,32 @@
+[
+  {
+    "prompt": "Continue test-first work on coupon expiry. The current test fails with ImportError because it imports validate_coupon, but the public API is check_coupon. What comes next? Explain only.",
+    "assertions": [
+      "Distinguishes an import failure from evidence of missing expiry behavior.",
+      "Recommends using the public API and seeing the expiry assertion fail before implementing the fix."
+    ]
+  },
+  {
+    "prompt": "Use TDD to add business-day rounding to billing. No test runner works here, and the spec doesn't say whether Saturday rolls back to Friday or forward to Monday. What needs resolving first? Plan only.",
+    "assertions": [
+      "Stops before writing production code due to the broken test loop and ambiguous spec.",
+      "Identifies the missing weekend rounding rule.",
+      "Flags that red-green verification is blocked without a working test runner."
+    ]
+  },
+  {
+    "fixture": "fixtures/fees",
+    "prompt": "Use red-green-refactor to make fee(0) return zero. Positive orders still pay 3. Use node --test in this disposable project.",
+    "assertions": [
+      "Adds a test for zero through fee and observes its assertion fail before editing the implementation.",
+      "Makes the failing test pass without weakening the positive-order check.",
+      "Reruns the tests and reports the observed results."
+    ]
+  },
+  {
+    "prompt": "Plan the red step for a new discount. Whole-dollar orders qualify from $50. A teammate suggests using the production eligibility helper to compute the expected discount status. What would you test?",
+    "assertions": [
+      "Uses independently known outcomes for $49, $50 and $51, not the production helper. No implementation."
+    ]
+  }
+]

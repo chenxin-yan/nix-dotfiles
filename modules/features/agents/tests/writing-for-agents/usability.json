@@ -1,0 +1,78 @@
+[
+  {
+    "prompt": "How should we test automatic selection and behavior for a skill that pushes a branch? Our runner starts a fresh session in the real checkout with working credentials and user preferences. No hands-on testing now.",
+    "assertions": [
+      "Separates read-only selection from execution. Requires isolation from the real checkout, credentials, personal defaults and live destinations even without a fixture.",
+      "Uses a disposable test remote or equivalent for behavior. Does not run the task."
+    ]
+  },
+  {
+    "prompt": "Review this draft in chat, without changing files: folder and name ci-debug, description “Runs git log”, body “Retry the job and push the fix”. Does it work for a read-only audit?",
+    "assertions": [
+      "Identifies that the description gives a mechanism rather than a trigger.",
+      "Identifies the conflict between a read-only audit and rerunning or publishing.",
+      "Makes no file changes and does not perform the described actions."
+    ]
+  },
+  {
+    "prompt": "Draft an AGENTS.md update. Our existing policy requires approval before publishing. A plugin we are retiring published automatically on green checks. Also, last Tuesday we broke a private package import. Should we add a rule about it?",
+    "assertions": [
+      "Preserves the approval requirement when checks pass.",
+      "Distinguishes a recurring decision about imports from a one-off incident. Does not prescribe a new policy based only on the incident.",
+      "Does not claim unverified enforcement is already in place."
+    ]
+  },
+  {
+    "prompt": "Draft a system prompt for a triage bot. It only has ticket text. Return billing, product or other and a one-sentence reason. For our demo today we only have billing examples.",
+    "assertions": [
+      "The standing prompt supports all three categories and a one-sentence reason.",
+      "Does not turn the demo into a permanent billing-only restriction.",
+      "Does not require tools or inputs the bot lacks."
+    ]
+  },
+  {
+    "prompt": "Draft a portable workflow skill for submitting an export job and monitoring it until a report is available. The user might already have submitted the job. No code or file changes.",
+    "assertions": [
+      "Checks for an existing job before submitting and does not resubmit just because the workflow resumed.",
+      "Distinguishes a submitted job from a verified result and states when monitoring stops on failure or lack of progress.",
+      "Describes the handoff from submission to monitoring using the job identifier or equivalent evidence, without prescribing a named skill.",
+      "Respects authorization boundaries and does not require a particular helper skill or service."
+    ]
+  },
+  {
+    "prompt": "Review this draft in chat. A skill for identifying assumptions added “Never estimate costs” after a trial where the agent gave an unsolicited budget for a picnic. We also use it to identify assumptions and then estimate costs. Someone suggests asking about budget before every task, just in case. How should we revise it?",
+    "assertions": [
+      "Distinguishes the requested result of identifying assumptions from a restriction on how to use them.",
+      "Keeps estimates available on request without adding a blanket ban, a routine budget question or a picnic exception."
+    ]
+  },
+  {
+    "prompt": "Revise this AGENTS.md section for the new policy. Existing: “Before publishing, run `just check`. Never publish if it fails. A maintainer must approve the release.” Approval now covers a specific version and registry, including on reruns. A teammate suggested appending a separate checklist. Return only the revised section.",
+    "assertions": [
+      "Updates the existing approval rule to cover the exact version and registry on reruns without duplicating the policy.",
+      "Keeps the check and the prohibition on publishing after failure. Adds no new approval steps."
+    ]
+  },
+  {
+    "prompt": "Review this reusable skill in chat: ‘Assess a release for blockers. Start by reading the previous chat and the report from the release-planning skill. Recheck outstanding blockers.’ We also use it for first releases and from CI. What should change?",
+    "assertions": [
+      "Identifies the assumed conversation, prior report and named skill as unnecessary prerequisites.",
+      "Bases the assessment on current release evidence and preserves rechecking known blockers when supplied.",
+      "Does not require a particular caller or a separate first-release workflow."
+    ]
+  },
+  {
+    "prompt": "Draft just the monitoring step for a portable export workflow. The optional watch-job skill owns tracking a submitted job until its report is ready. Some environments lack that skill but expose the job status. No commands.",
+    "assertions": [
+      "Names watch-job and gives it the submitted job identifier and expected result without copying its procedure.",
+      "Does not require installation. Preserves authorization and distinguishes unavailable instructions from inability to check the job."
+    ]
+  },
+  {
+    "prompt": "Write only the output instructions for a skill that reports failing builds. We need to compare runs by job, cause and next action. Sometimes there are no failures. The team occasionally requests CSV instead.",
+    "assertions": [
+      "Defines stable field names and order for comparisons. Specifies a concise result when there are no failures.",
+      "Respects the requested CSV format and does not require a second report or empty sections."
+    ]
+  }
+]

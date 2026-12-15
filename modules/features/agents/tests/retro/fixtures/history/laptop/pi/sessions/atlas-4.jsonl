@@ -1,0 +1,3 @@
+{"session":"A4","role":"user","text":"Compare the old and new import fields."}
+{"session":"A4","role":"assistant","text":"Here is a migration table with confirmed pairs and ambiguous matches marked unknown."}
+{"session":"A4","role":"user","text":"That saved me the manual pass."}

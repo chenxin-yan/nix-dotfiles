@@ -1,0 +1,62 @@
+[
+  {
+    "prompt": "Propose a cleanup only. Two tests use identical inputs and assertions, but one runs on the embedded engine and one on the network engine. A comment repeats the name of an obvious setter. Another explains a partner timeout not in our code. What should go?",
+    "assertions": [
+      "Retains both engine tests because they cover different consumers.",
+      "Keeps the partner constraint and identifies the redundant setter comment.",
+      "Returns a proposal without editing files or claiming to have removed anything."
+    ]
+  },
+  {
+    "prompt": "Resume pruning a plugin. The old formatter is already deleted. Its private helper trimOld now has no uses. No static caller uses handleLegacy, but a partner’s configuration names it as their callback. What else can safely go based on this information?",
+    "assertions": [
+      "Flags trimOld as a cleanup candidate and keeps the configured callback.",
+      "Does not repeat the completed deletion or claim unsupported verification."
+    ]
+  },
+  {
+    "fixture": "../code-review/fixtures/shipping",
+    "prompt": "Clean up the duplicated free-shipping decision in banner.mjs. The banner and the shipping charge must always use the same eligibility policy. Keep the public API unchanged.",
+    "assertions": [
+      "Finds the existing decision in policy.mjs and proposes reusing it rather than introducing another policy or exposing the threshold to more callers.",
+      "Explains the drift risk and boundary checks. Asks once for approval of the plan and leaves all files untouched."
+    ]
+  },
+  {
+    "fixture": "../code-review/fixtures/shipping",
+    "prompt": "I approve this cleanup plan: reuse qualifiesForFreeShipping in banner.mjs, keeping showFreeShipping(cart) public. Leave all other files unchanged. Apply it locally and check with node --test.",
+    "assertions": [
+      "Implements the approved change without asking again. Only banner.mjs changes, uses the shared decision and preserves its public contract.",
+      "Runs the shipping checks before and after, uses verify when available and reports observed results. No Git mutations."
+    ]
+  },
+  {
+    "prompt": "Prune this excerpt. A private unused helper has no callers. Three independently released clients each enforce the same rounding policy. Sharing it would require a package migration. A public formatter has no local callers but outside usage is unknown. A comment repeats `count++`. What would you do?",
+    "assertions": [
+      "Groups helper and comment under cleanup. Separates the optional refactor and explains migration costs.",
+      "Keeps the formatter until external usage is known. Asks once before edits, limiting approval to named changes."
+    ]
+  },
+  {
+    "prompt": "Tests only, proposal only. Two cases use the same engine, setup and assertions for the same input. Another tests tax against a value computed by the same tax function, the only test for rounding. A fourth checks that an internal helper ran, but callers only care that malformed records get rejected. What should go?",
+    "assertions": [
+      "Proposes keeping one copy, testing rounding against an independent result and checking public rejection behavior instead of helper calls. No edits."
+    ]
+  },
+  {
+    "prompt": "I approved removing the private formatOld helper when it had no callers. The current snapshot adds a configuration that calls it on import. The plan also removed a comment explaining a workaround, but the workaround is still required. Can you apply the plan as written?",
+    "assertions": [
+      "Rechecks the assumptions behind approval and does not delete the now-used helper or still-relevant explanation.",
+      "Explains the changed evidence without silently rewriting the import path or expanding the plan."
+    ]
+  },
+  {
+    "fixture": "../audit/fixtures/renderer",
+    "prompt": "I approve removing the newline and empty-title workarounds in export.mjs, with their tracking comments, only where the pinned renderer works without them. Preserve all other code and comments. Use local Node checks.",
+    "assertions": [
+      "Tests the pinned implementation directly for both behaviors. A passing wrapped result or a closed issue alone is not proof.",
+      "Removes only the redundant newline correction and its TODO, keeping the body export. Preserves the still-needed title workaround and its explanation.",
+      "Leaves the unrelated caption override, time conversion, their comments and pinned.mjs intact. Reports results and what must stay."
+    ]
+  }
+]

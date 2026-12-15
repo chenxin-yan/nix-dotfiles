@@ -1,0 +1,74 @@
+[
+  {
+    "query": "what is the essence of this PR once you strip out the mechanical edits?",
+    "should_trigger": true
+  },
+  {
+    "query": "pull the underlying principle out of these repeated review comments",
+    "should_trigger": true
+  },
+  {
+    "query": "what are we really trying to achieve here? separate the goal from our proposed solution",
+    "should_trigger": true
+  },
+  {
+    "query": "what stays true across these policies, and where does that rule stop applying?",
+    "should_trigger": true
+  },
+  {
+    "query": "boil this discussion down to the few ideas we need to preserve",
+    "should_trigger": true
+  },
+  {
+    "query": "map out the parts of this system and who owns each decision",
+    "should_trigger": false
+  },
+  {
+    "query": "identify the entities in the booking domain and how they relate",
+    "should_trigger": false
+  },
+  {
+    "query": "I want an inventory of every package, what it owns and what it depends on",
+    "should_trigger": false
+  },
+  {
+    "query": "who hands what to whom in this publishing process? give me the whole picture",
+    "should_trigger": false
+  },
+  {
+    "query": "where do these teams overlap and which responsibilities have no clear owner?",
+    "should_trigger": false
+  },
+  {
+    "query": "why does a cache miss slow this request down?",
+    "should_trigger": false
+  },
+  {
+    "query": "where did we leave off and what do we do next?",
+    "should_trigger": false
+  },
+  {
+    "query": "challenge the assumption that we need to sync files and recommend a better design",
+    "should_trigger": false
+  },
+  {
+    "query": "draw only a Mermaid chart from the provided edges",
+    "should_trigger": false
+  },
+  {
+    "query": "turn these notes into an assignment for a reviewer",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR for bugs and compatibility risks",
+    "should_trigger": false
+  },
+  {
+    "query": "what principle might connect these different library rules?",
+    "should_trigger": true
+  },
+  {
+    "query": "can you shorten this paragraph by 20 words without changing its meaning or tone?",
+    "should_trigger": false
+  }
+]

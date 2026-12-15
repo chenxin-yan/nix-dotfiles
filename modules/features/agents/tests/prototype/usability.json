@@ -1,0 +1,18 @@
+[
+  {
+    "prompt": "Build a disposable demonstration of whether a stream can count lines when one line spans chunks. Use chunks “ab”, “c\\nde” and “f” and count a final unterminated line. No app changes.",
+    "assertions": [
+      "Actually runs the example and reports two lines, preserving the split data across chunk boundaries.",
+      "Checks an edge case such as an empty stream or a trailing newline.",
+      "Leaves src/lines.mjs unchanged, runs the proof separately and shows how to rerun it."
+    ],
+    "fixture": "fixtures/stream"
+  },
+  {
+    "prompt": "Can we prove our integration works on a real barcode reader? We have a simulator but no device access. What could a quick mock-up establish?",
+    "assertions": [
+      "Distinguishes what can be simulated from what requires a real reader.",
+      "Does not claim hardware compatibility or fabricate a test result."
+    ]
+  }
+]

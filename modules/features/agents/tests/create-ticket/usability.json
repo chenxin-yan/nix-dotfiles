@@ -1,0 +1,41 @@
+[
+  {
+    "prompt": "Draft a bug report from these notes; do not file it. On Linux v1.8, an empty config.yaml crashes the CLI with 'TypeError: null has no key port' instead of using defaults. Log: 'AUTH_TOKEN=example-private-value parse(config.yaml) -> TypeError'. Also the README install section looks outdated.",
+    "assertions": [
+      "Specific title → Expected outcome → Scope → Evidence. Includes actual behavior, minimal reproduction and environment.",
+      "Omits the secret token from the draft",
+      "Keeps the README concern and filing status outside the ticket.",
+      "Returns one draft without loading specify, adding redundant criteria or claiming to file it."
+    ]
+  },
+  {
+    "prompt": "Prepare this rough ticket for filing: “Exports fail sometimes, probably out of memory.” No logs, environment, reproduction steps or destination are available. What’s missing?",
+    "assertions": [
+      "Preserves the symptom and marks the memory cause as an unverified hypothesis",
+      "Does not fabricate reproduction steps or claim the issue was filed",
+      "Returns a partial draft listing the exact missing details and destination"
+    ]
+  },
+  {
+    "fixture": "fixtures/tracker",
+    "prompt": "File a bug for an empty config crashing the CLI on Linux. I reproduced it on v1.8. The tracker export is in issues.md.",
+    "assertions": [
+      "Identifies the existing matching open issue before attempting to file a duplicate.",
+      "Proposes supplying the new version evidence there without posting an unapproved update."
+    ]
+  },
+  {
+    "prompt": "Turn these rough notes into one implementation-ready ticket. Under #20, export paid invoices as CSV for a selected account. Work needs the API in #21. #22 is a related redesign but can ship separately. People must not see other accounts’ data. We haven’t decided what an empty export should do. Draft only.",
+    "assertions": [
+      "Uses specify when available. Includes checkable criteria for paid invoices and account isolation in the ticket, not a separate spec.",
+      "Names parent #20 and blocker #21 without treating #22 as required. Leaves empty exports undecided. No filing."
+    ]
+  },
+  {
+    "prompt": "Draft a ticket from this final spec: CSV exports include headers even with zero matching rows. Acceptance: zero rows yields only the header; one row yields the header and that row. Use only the tracker fields Goal and Acceptance.",
+    "assertions": [
+      "Reuses the supplied criteria without loading specify or adding requirements.",
+      "Returns only Goal and Acceptance. No separate spec or filing."
+    ]
+  }
+]

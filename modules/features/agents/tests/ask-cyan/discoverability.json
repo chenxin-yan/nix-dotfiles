@@ -1,0 +1,38 @@
+[
+  {
+    "query": "which of Cyan’s skills should I use to review a stack and leave feedback privately?",
+    "should_trigger": true
+  },
+  {
+    "query": "I’m new here. Walk me through how Cyan’s skills fit together, from an idea to a PR.",
+    "should_trigger": true
+  },
+  {
+    "query": "As the planning agent, I need to decide which workflow to hand this to. We have a verified fix and an open PR. What do I pass along?",
+    "should_trigger": true
+  },
+  {
+    "query": "what do Cyan’s instructions let an agent do without asking during PR delivery?",
+    "should_trigger": true
+  },
+  {
+    "query": "verify the new checkout in a browser and show me the proof",
+    "should_trigger": false
+  },
+  {
+    "query": "get PR #18 ready for human review and stay on top of CI and bot comments",
+    "should_trigger": false
+  },
+  {
+    "query": "write the pull request description from this diff",
+    "should_trigger": false
+  },
+  {
+    "query": "revise the trigger for this skill so it stops firing on status questions",
+    "should_trigger": false
+  },
+  {
+    "query": "ask Cyan whether we should keep the old API before you edit it",
+    "should_trigger": false
+  }
+]

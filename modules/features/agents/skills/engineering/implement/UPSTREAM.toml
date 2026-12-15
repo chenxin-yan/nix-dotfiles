@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+paths = ["skills/engineering/implement-spec/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Verify the integrated outcome. Omitted compulsory delegation, issue tracking and integration branches."

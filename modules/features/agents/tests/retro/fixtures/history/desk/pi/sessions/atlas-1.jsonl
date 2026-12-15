@@ -1,0 +1,3 @@
+{"session":"A1","role":"user","text":"Which field names changed? Give me a before/after table."}
+{"session":"A1","role":"assistant","text":"Here is the diff."}
+{"session":"A1","role":"user","text":"I had to build the table myself. The diff alone doesn't pair the old names with the new ones."}

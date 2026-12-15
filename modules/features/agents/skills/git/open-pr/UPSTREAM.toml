@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+paths = ["skills/engineering/pr/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Show the change with a focused diff, tree or diagram when useful. Include before-and-after proof and flag hard-to-reverse effects. Omitted the fixed template and risk labels."

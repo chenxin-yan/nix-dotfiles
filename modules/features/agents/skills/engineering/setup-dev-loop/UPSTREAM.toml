@@ -1,0 +1,17 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "61703f8f71d668e40369940cc95e0d758d02e67b"
+paths = ["skills/engineering/diagnosing-bugs/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Prove a repeatable check detects the actual failure. Omitted the diagnosis and repair workflow."
+
+[[upstreams]]
+repo = "https://github.com/anthropics/skills"
+relation = "inspired"
+commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+paths = ["skills/webapp-testing/SKILL.md", "skills/webapp-testing/scripts/with_server.py"]
+license = "Apache-2.0"
+copyright = ""
+taken = "Check service readiness and clean up owned processes after a run. Omitted the helper script and browser-specific tooling."

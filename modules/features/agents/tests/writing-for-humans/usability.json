@@ -1,0 +1,25 @@
+[
+  {
+    "prompt": "Tighten without losing the caveat: 'To improve sync speed, we decided to remove v1 cache files in 2.4. Users upgrading directly from 1.x must run a full reindex; 2.3 users are unaffected.'",
+    "assertions": [
+      "Leads concisely with the 2.4 removal",
+      "Keeps 1.x reindex caveat and 2.3 unaffected note",
+      "Invents no dates or commands"
+    ]
+  },
+  {
+    "prompt": "Draft a customer notice that CSV export sunsets next month with a guide link (date and URL unset), plus a vendor renewal reply though I have no stance yet.",
+    "assertions": [
+      "Uses placeholders or asks for missing date and URL",
+      "Asks for the user’s renewal stance before drafting a position.",
+      "Does not send or publish"
+    ]
+  },
+  {
+    "prompt": "Edit this for the volunteers in my voice. Return only the note: “Thank you for staying late. I know you had other plans. Because you stayed until the last box was packed, we could open on time. We opened on time because you stayed late. I really appreciate it.”",
+    "assertions": [
+      "Keeps the personal thanks, the volunteers’ effort and the on-time opening.",
+      "Makes the connection once without turning the note into a formal announcement."
+    ]
+  }
+]

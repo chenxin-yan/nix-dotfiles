@@ -1,0 +1,46 @@
+[
+  {
+    "query": "get PR #45 ready for human review — take care of CI and all the review bots",
+    "should_trigger": true
+  },
+  {
+    "query": "wait for CI and new reviews on my PR until it is ready",
+    "should_trigger": true
+  },
+  {
+    "query": "watch PR #412 until CI passes and fix review comments",
+    "should_trigger": true
+  },
+  {
+    "query": "keep an eye on this stack and let me know when all layers are ready",
+    "should_trigger": true
+  },
+  {
+    "query": "resume monitoring #88, only report changes, don’t push",
+    "should_trigger": true
+  },
+  {
+    "query": "is this PR ready for human review right now? just give me a snapshot",
+    "should_trigger": false
+  },
+  {
+    "query": "what checks are failing on PR #12 right now?",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR stack for regressions",
+    "should_trigger": false
+  },
+  {
+    "query": "go through the review comments on my PR, check which ones are valid and fix them",
+    "should_trigger": false
+  },
+  {
+    "query": "open a draft PR for this branch targeting main",
+    "should_trigger": false
+  },
+  {
+    "query": "diagnose the failing test from this CI log",
+    "should_trigger": false
+  }
+]

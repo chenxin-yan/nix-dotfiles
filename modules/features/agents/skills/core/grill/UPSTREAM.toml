@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+paths = ["skills/productivity/grilling/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Check facts first, ask independent questions in rounds, recommend answers and adapt until both sides understand the decisions. Omitted mandatory delegation, fixed formatting and scripted replies."

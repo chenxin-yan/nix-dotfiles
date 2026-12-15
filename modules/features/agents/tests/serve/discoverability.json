@@ -1,0 +1,34 @@
+[
+  {
+    "query": "serve the built docs site so I can click through it",
+    "should_trigger": true
+  },
+  {
+    "query": "get me a temporary preview link for this static report folder",
+    "should_trigger": true
+  },
+  {
+    "query": "share my local dev server over a temporary link for a teammate",
+    "should_trigger": true
+  },
+  {
+    "query": "can you use Cloudflare Tunnel to let a client preview the site running on my laptop?",
+    "should_trigger": true
+  },
+  {
+    "query": "start the dev server on localhost only, no tunnel or sharing",
+    "should_trigger": false
+  },
+  {
+    "query": "make an interactive chart of latency by region",
+    "should_trigger": false
+  },
+  {
+    "query": "build a clickable prototype of the onboarding flow",
+    "should_trigger": false
+  },
+  {
+    "query": "run the integration suite against staging",
+    "should_trigger": false
+  }
+]

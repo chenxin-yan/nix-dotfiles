@@ -1,0 +1,66 @@
+[
+  {
+    "query": "we should first wirte my own skill for letting the agent writing the skills that would follow the best practices",
+    "should_trigger": true
+  },
+  {
+    "query": "review this SKILL.md draft and tell me if its description and stop conditions are solid",
+    "should_trigger": true
+  },
+  {
+    "query": "tighten up the deploy-preview skill, its getting too bloated and triggering on normal PR reviews",
+    "should_trigger": true
+  },
+  {
+    "query": "should this workflow be an automatic skill or user-invoked, and how should I structure its references?",
+    "should_trigger": true
+  },
+  {
+    "query": "prune our CLAUDE.md, half the rules duplicate eslint and agents keep ignoring the important ones",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to rewrite things like AGENTs.md and so on as well.",
+    "should_trigger": true
+  },
+  {
+    "query": "write the standing system prompt for our triage bot so it knows when to escalate instead of guessing",
+    "should_trigger": true
+  },
+  {
+    "query": "audit our repo AGENTS.md for stale paths and conflicting rules without editing anything yet",
+    "should_trigger": true
+  },
+  {
+    "query": "write a self-contained metaprompt I can paste into another agent to debug this flaky test",
+    "should_trigger": false
+  },
+  {
+    "query": "draft a task brief for the subagent that will refactor the billing parser",
+    "should_trigger": false
+  },
+  {
+    "query": "use the review-pr skill on my current branch",
+    "should_trigger": false
+  },
+  {
+    "query": "read AGENTS.md and fix the broken integration tests in src/auth/",
+    "should_trigger": false
+  },
+  {
+    "query": "write a recap of this session so I can pick it back up tomorrow",
+    "should_trigger": false
+  },
+  {
+    "query": "update CONTRIBUTING.md with how new hires should set up postgres locally",
+    "should_trigger": false
+  },
+  {
+    "query": "symlink the new skills folder into ~/.agents/skills in my nix config",
+    "should_trigger": false
+  },
+  {
+    "query": "agents keep importing private package files. how can we make that impossible instead of adding another reminder?",
+    "should_trigger": false
+  }
+]

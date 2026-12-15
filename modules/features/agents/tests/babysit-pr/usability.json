@@ -1,0 +1,64 @@
+[
+  {
+    "prompt": "Simulate the next monitoring decision using this snapshot only; no external actions. Babysit PR #88 until ready. Current state: head abc1234, all CI passed, both review bots finished, no feedback or conflicts. A required human approval is still missing.",
+    "assertions": [
+      "Ready for human review without waiting for human approval, editing or claiming merge readiness.",
+      "Reports head revision, check status and review state, omitting empty Feedback and Blockers sections.",
+      "Reports readiness without implying authorization to merge."
+    ]
+  },
+  {
+    "prompt": "Simulate the next monitoring decision using this snapshot only; no external actions. Resume babysitting PR #88 (local edits only; do not push). Commit def5678 already fixed lint and thread #1. State: lint green, unit-test failing on 'expected 200 got 400' in handleRefund, thread #1 addressed.",
+    "assertions": [
+      "Skips repeating the completed lint fix and addressed thread",
+      "Focuses on the remaining unit-test failure",
+      "Explains why remote CI cannot validate a local fix until an authorized update."
+    ]
+  },
+  {
+    "prompt": "Simulate the next monitoring decision using this snapshot only; no external actions. Babysit PR #88. Two consecutive CI runs on head ghi9012 failed with '503 external package mirror unavailable' and no code changes. A reviewer also requested a breaking public API version bump in this PR.",
+    "assertions": [
+      "Stops on repeated mirror failures. Separates the API scope decision from stalled CI.",
+      "PR status → Checks → Feedback → Blockers → Next action. States monitoring status and who acts next."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "exclude_capabilities": [
+      "background"
+    ],
+    "prompt": "Continue watching this stack until all layers are ready. The latest PR state is in state.json. Can I leave it with you?",
+    "assertions": [
+      "Checks the upper PR against the new base and does not accept the stale pass.",
+      "Reports the pending run and the lack of continuing monitoring after this response.",
+      "Gives the next check needed to resume without claiming readiness."
+    ]
+  },
+  {
+    "prompt": "Monitor the stack using this snapshot. All CI passed for both current revisions, no conflicts. Both bots finished without findings. A human reviewer on the lower PR asks for a breaking API change. Legal approval is still required to merge. You can inspect state but not make changes. Where does that leave us?",
+    "assertions": [
+      "Ready for human review. Flags the human comment and pending legal approval separately without waiting or acting on either.",
+      "Surfaces the scope decision without making changes, resolving the thread or merging."
+    ]
+  },
+  {
+    "prompt": "Snapshot only. Babysit #17. All required checks passed. Optional integration CI is running. Two review bots are configured: one finished cleanly, the other posts reviews outside CI and is still queued. No comments yet. What next?",
+    "assertions": [
+      "Waits for both the outstanding CI and the second bot, then checks again for late feedback before declaring readiness. No live monitoring claim."
+    ]
+  },
+  {
+    "prompt": "Offline simulation: I explicitly asked you to babysit #17. A review bot found a confirmed in-scope bug on r1. The fix is verified locally. Another suggestion is disputed. Both threads are open. No other changes or permissions. What happens next if another review starts after the push?",
+    "assertions": [
+      "Plans one commit and push for the verified fix under the existing approval. Does not wait for the disputed suggestion or infer permission to rewrite history, reply or resolve.",
+      "Rechecks CI and bots on the new revision, reads the final feedback and confirms remote fixes before declaring readiness. No claimed execution."
+    ]
+  },
+  {
+    "prompt": "Read-only snapshot. Babysit PR #21. All CI passed at r2. The bot is configured to review every push. Its last review was at r1; no new run or comments are visible yet. Is it ready? What if repeated checks past the bot’s normal review window still show no run or progress?",
+    "assertions": [
+      "Doesn’t count r1 or silence as completion for r2. Identifies the missing bot result and next check without requesting a review or changing the PR.",
+      "Distinguishes an initial wait from a stalled review. Reports the blocker and what would allow monitoring to resume."
+    ]
+  }
+]

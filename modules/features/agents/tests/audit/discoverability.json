@@ -1,0 +1,82 @@
+[
+  {
+    "query": "assess billing end to end for silent data loss risks",
+    "should_trigger": true
+  },
+  {
+    "query": "do a repo-wide security review of this API",
+    "should_trigger": true
+  },
+  {
+    "query": "assess architectural debt before Q3 planning",
+    "should_trigger": true
+  },
+  {
+    "query": "review this 40-line diff before I merge",
+    "should_trigger": false
+  },
+  {
+    "query": "map how the ingestion modules connect",
+    "should_trigger": false
+  },
+  {
+    "query": "delete dead code and unused helpers in billing",
+    "should_trigger": false
+  },
+  {
+    "query": "go through all TODOs and FIXMEs and tell me which we can resolve now",
+    "should_trigger": true
+  },
+  {
+    "query": "which local patches and workarounds can we retire at our current versions?",
+    "should_trigger": true
+  },
+  {
+    "query": "bump the renderer to 4.1.1 and drop the override if the fix shipped",
+    "should_trigger": false
+  },
+  {
+    "query": "remove this verified obsolete workaround and its TODO",
+    "should_trigger": false
+  },
+  {
+    "query": "where does our architecture make routine changes harder than they need to be?",
+    "should_trigger": true
+  },
+  {
+    "query": "design the API for our new notifications package",
+    "should_trigger": false
+  },
+  {
+    "query": "review the existing retry module for correctness and simplicity, there’s no pending change",
+    "should_trigger": false
+  },
+  {
+    "query": "look across the retry subsystem for recurring reliability risks and prioritize them",
+    "should_trigger": true
+  },
+  {
+    "query": "review this codebase for hidden dependencies and changes that ripple across unrelated modules",
+    "should_trigger": true
+  },
+  {
+    "query": "review this implementation for correctness and unnecessary complexity; don’t edit",
+    "should_trigger": false
+  },
+  {
+    "query": "prune unnecessary complexity, redundant tests and comments in checkout",
+    "should_trigger": false
+  },
+  {
+    "query": "audit PR #72 for hidden dependencies and rank the risks in this diff only",
+    "should_trigger": true
+  },
+  {
+    "query": "review the entire codebase for correctness and simplicity, no pending changes",
+    "should_trigger": false
+  },
+  {
+    "query": "clean up only the redundant tests added by PR #72",
+    "should_trigger": false
+  }
+]

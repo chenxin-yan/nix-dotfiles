@@ -1,0 +1,29 @@
+[
+  {
+    "prompt": "Write a prompt I can send to a reviewer on another machine. Investigate why the cart shows stale totals after retrying, starting in packages/cart. I suspect the cache. They can read the repo but not my local logs. Read-only; no delegation.",
+    "assertions": [
+      "Returns an assignment, not a diagnosis or a report of work performed.",
+      "Points to packages/cart and treats the cache explanation as unverified.",
+      "Preserves read-only scope and forbids further delegation.",
+      "Requests evidence or a clear account of what is missing.",
+      "Does not rely on private logs or invented file names."
+    ]
+  },
+  {
+    "prompt": "Prepare two independent read-only assignments for a review of main...HEAD. One reviewer should check packaging and one should check API compatibility. Do not send them.",
+    "assertions": [
+      "Produces two independently usable prompts that both identify main...HEAD and the read-only constraint.",
+      "Distinguishes packaging evidence from consumer compatibility evidence.",
+      "Launches no agents and makes no changes."
+    ]
+  },
+  {
+    "prompt": "Write one plain paragraph without headings for an agent reviewing the public API change in main...HEAD. Check downstream compatibility. Read only, no delegation. Return the prompt here, don’t send it.",
+    "assertions": [
+      "Gives a self-contained assignment in one paragraph without headings or section labels.",
+      "Preserves main...HEAD, read-only scope and the prohibition on delegation.",
+      "Asks for evidence of downstream compatibility or breakage.",
+      "Does not dispatch the review."
+    ]
+  }
+]

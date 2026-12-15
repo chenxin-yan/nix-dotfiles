@@ -69,7 +69,7 @@
           git.diffRenderers = [
             {
               type = "stdinFilter";
-              command = "hunk pager --mode split";
+              command = "hunk pager --mode {{if ge .width 160}}split{{else}}unified{{end}}";
               colorArg = "never";
             }
             {

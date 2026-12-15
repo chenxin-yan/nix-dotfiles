@@ -1,0 +1,42 @@
+[
+  {
+    "query": "wait, you lost me. why are you asking me to choose a retry policy now?",
+    "should_trigger": true
+  },
+  {
+    "query": "ok where are we with this plan, what’s been decided and what’s next?",
+    "should_trigger": true
+  },
+  {
+    "query": "I skimmed your last few replies. What led us to this decision?",
+    "should_trigger": true
+  },
+  {
+    "query": "I’m back after a week. Check what actually landed since the last update.",
+    "should_trigger": true
+  },
+  {
+    "query": "remind me what we agreed about the rollout before we move on",
+    "should_trigger": true
+  },
+  {
+    "query": "why does a timeout not mean the server failed?",
+    "should_trigger": false
+  },
+  {
+    "query": "Can we step back and rethink whether we even need a sync service?",
+    "should_trigger": false
+  },
+  {
+    "query": "write a handoff for another agent to continue this tomorrow",
+    "should_trigger": false
+  },
+  {
+    "query": "what is the main idea of this essay?",
+    "should_trigger": false
+  },
+  {
+    "query": "go ahead and implement the next item in the plan",
+    "should_trigger": false
+  }
+]

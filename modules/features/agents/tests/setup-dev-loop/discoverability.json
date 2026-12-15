@@ -1,0 +1,46 @@
+[
+  {
+    "query": "set up a way for future agents to run checkout locally and see whether an order actually saved",
+    "should_trigger": true
+  },
+  {
+    "query": "every session rediscovers how to exercise the installed CLI. make that repeatable from a fresh checkout",
+    "should_trigger": true
+  },
+  {
+    "query": "we have browser tests but running them twice picks up old customers. give us a clean resettable setup",
+    "should_trigger": true
+  },
+  {
+    "query": "make our existing smoke test easy for the next agent to find and run",
+    "should_trigger": true
+  },
+  {
+    "query": "set up the dev loop so agents can change the UI and see their edits in the running app, not just run tests",
+    "should_trigger": true
+  },
+  {
+    "query": "check that password reset rejects expired links in the built app",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a fast feedback loop so devs catch invalid dependency edges before CI",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the save button and verify it in the browser",
+    "should_trigger": false
+  },
+  {
+    "query": "start the dev server so I can try the app",
+    "should_trigger": false
+  },
+  {
+    "query": "checkout started returning 500s after deploy — find out why",
+    "should_trigger": false
+  },
+  {
+    "query": "build an eval to score how well coding agents follow instructions",
+    "should_trigger": false
+  }
+]

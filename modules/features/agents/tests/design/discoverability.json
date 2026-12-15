@@ -1,0 +1,34 @@
+[
+  {
+    "query": "what should our CLI plugin interface and hooks look like?",
+    "should_trigger": true
+  },
+  {
+    "query": "shape an architecture for multi-region job scheduling",
+    "should_trigger": true
+  },
+  {
+    "query": "we’ve settled authentication, now shape the contract for token refresh and its errors",
+    "should_trigger": true
+  },
+  {
+    "query": "compare Redis Streams vs Postgres LISTEN/NOTIFY",
+    "should_trigger": false
+  },
+  {
+    "query": "improve dashboard card spacing and colors",
+    "should_trigger": false
+  },
+  {
+    "query": "write acceptance criteria for job scheduling",
+    "should_trigger": false
+  },
+  {
+    "query": "rethink this SDK API so adding a second plugin doesn’t double the number of methods",
+    "should_trigger": true
+  },
+  {
+    "query": "explain how the existing plugin hooks run, no redesign",
+    "should_trigger": false
+  }
+]

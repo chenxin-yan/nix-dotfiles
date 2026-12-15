@@ -1,0 +1,26 @@
+[
+  {
+    "query": "build a throwaway spike testing WebSockets across our proxy",
+    "should_trigger": true
+  },
+  {
+    "query": "mock up two keyboard flows so we can try them before deciding",
+    "should_trigger": true
+  },
+  {
+    "query": "hack a quick test to see if this hook allows async checks",
+    "should_trigger": true
+  },
+  {
+    "query": "implement async validation in the plugin loader with tests",
+    "should_trigger": false
+  },
+  {
+    "query": "benchmark the new vs old parser on our 10MB corpus",
+    "should_trigger": false
+  },
+  {
+    "query": "check if the docs say hooks support async validation",
+    "should_trigger": false
+  }
+]

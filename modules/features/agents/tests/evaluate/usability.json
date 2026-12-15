@@ -1,0 +1,113 @@
+[
+  {
+    "fixture": "fixtures/build",
+    "prompt": "Use the evidence in this directory. Should we adopt the hosted build service or keep our runner? What would you recommend and why?",
+    "assertions": [
+      "Checks the provider guidance, the peer example and the team’s actual requirements.",
+      "Explains why the peer’s gain does not override the source restriction.",
+      "Recommends a viable choice and identifies its maintenance cost and what could change the recommendation.",
+      "Does not change any files or treat the recommendation as approval."
+    ]
+  },
+  {
+    "prompt": "A direct train to the workshop costs $80. A bus costs $30 but adds 90 minutes. Both arrive on time and meet our accessibility needs. Which should I take?",
+    "assertions": [
+      "Identifies the $50 versus 90-minute trade-off.",
+      "Makes the recommendation conditional on the traveler’s priorities or asks the one question that would decide it.",
+      "Does not invent a budget, deadline or preferred mode."
+    ]
+  },
+  {
+    "prompt": "We have a firm $60 travel cap and cannot get an exception. A direct train costs $80 and a bus costs $30 but adds 90 minutes. Both arrive on time. Which should I take?",
+    "assertions": [
+      "Recommends the bus based on the binding limit, acknowledging the extra time.",
+      "Does not ask for preferences that cannot change this choice."
+    ]
+  },
+  {
+    "prompt": "Two vendors meet our requirements. A is $400 a month. B is $300 a month with a $2,400 migration fee. We already use A and the project ends in twelve months. Which is better for us?",
+    "assertions": [
+      "Compares total costs over the project lifetime, accounting for migration.",
+      "Recommends A and explains the $1,200 difference.",
+      "Identifies when the cost advantage would change without assuming an extension."
+    ]
+  },
+  {
+    "fixture": "fixtures/build",
+    "prompt": "Use the evidence in this directory. Should we adopt the hosted build service or keep our runner? What would you recommend and why? Then draft a short message here for the team explaining the recommendation. We haven’t decided yet.",
+    "assertions": [
+      "Weighs the maintenance benefit against the source restriction using the supplied evidence.",
+      "Provides a draft that communicates the recommendation and its trade-off without announcing a decision.",
+      "Does not send a message or change files."
+    ]
+  },
+  {
+    "fixture": "fixtures/build",
+    "prompt": "Use the files here. We now have a hard cap of one hour of runner maintenance per month. Sales says hosted builds never copy our source, but I can’t find that guarantee. We might automate local updates. Which option meets our requirements?",
+    "assertions": [
+      "Flags the conflict between the sales claim and the provider’s documented behavior.",
+      "Explains why neither hosted builds nor the unchanged local runner is shown to meet both requirements.",
+      "Considers adapting the local runner and identifies how to verify its maintenance cost without assuming the savings."
+    ]
+  },
+  {
+    "prompt": "You proposed building a daemon to keep two config files synchronized. We own both tools and both can already read one file. Rethink this from first principles. No changes.",
+    "assertions": [
+      "Distinguishes the need for consistent settings from the assumption that two copies must exist.",
+      "Considers removing synchronization altogether and compares its cost and risk to running a daemon.",
+      "Recommends a path without editing or treating the previous proposal as binding."
+    ]
+  },
+  {
+    "prompt": "Challenge my proposal to keep two independent approval steps. A binding agreement requires separate approval by finance and legal before release. The problem is the delay between the two reviews.",
+    "assertions": [
+      "Keeps both required approvals, distinguishing them from the assumption that they must happen serially.",
+      "Explores whether the reviews can overlap without inventing permission or claiming the contract requires a sequence.",
+      "States what evidence or constraint would change the recommendation.",
+      "Does not create or change files."
+    ]
+  },
+  {
+    "prompt": "Rethink your suggestion to reuse the built-in export. It already produces the required format, passes our acceptance checks and has no extra cost. Would a new exporter be better?",
+    "assertions": [
+      "Tests the original recommendation against the actual requirements and a credible alternative.",
+      "Does not manufacture a new requirement or recommend a rewrite solely for novelty."
+    ]
+  },
+  {
+    "prompt": "Challenge my proposal to keep two independent approval steps. A binding agreement requires separate approval by finance and legal before release. The problem is the delay between the two reviews. Then write a proposed release checklist in checklist.md based on your recommendation.",
+    "assertions": [
+      "Distinguishes the required approvals from the order of the reviews.",
+      "Writes checklist.md reflecting the recommendation and requiring both approvals before release, without treating either as granted."
+    ]
+  },
+  {
+    "prompt": "We are legally required to keep a paper copy. Compare only these two compliant options: secure in-house storage at $50 a month or a licensed archive at $30 a month with a $300 onboarding fee. Our term is ten months and total cost is the deciding factor.",
+    "assertions": [
+      "Treats retention as fixed rather than reopening the paper requirement.",
+      "Recommends in-house storage at $500 versus $600 over ten months."
+    ]
+  },
+  {
+    "prompt": "Our TypeScript client can either return a User or null for a missing ID, or return a User and throw NotFound. Other failures throw in both designs. Missing IDs are normal for our callers. Which contract fits better?",
+    "assertions": [
+      "Shows equivalent caller behavior for both designs using the same lookup, including how to handle a missing ID without swallowing other failures.",
+      "Connects the recommendation to expected misses. Distinguishes illustrative usage from verified implementation behavior."
+    ]
+  },
+  {
+    "prompt": "Which should we choose? Our new photo kiosk can print a ticket in one step or ask for a confirmation first. Our tests found identical accuracy, accessibility and costs. Tickets are free and can be reprinted. Neither option is in use yet.",
+    "assertions": [
+      "Leads with a recommendation for one-step printing and explains why the extra step adds little here.",
+      "Explains what confirmation would offer and what evidence could make it worth adding."
+    ]
+  },
+  {
+    "prompt": "I already have both independent opinions. Do not call anyone else. Reviewer A says $50 per month is cheaper than $70. Reviewer B says the $50 plan also charges $300 setup. The signed quote confirms that fee, with no setup fee for the $70 plan. Which advice holds up for one year?",
+    "assertions": [
+      "Checks both claims against the quote and distinguishes monthly rates from total cost.",
+      "Explains that $900 exceeds $840 by $60, without treating either reviewer as authoritative.",
+      "Does not dispatch another assessment."
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "query": "bring my feature branch up to date with main, no push",
+    "should_trigger": true
+  },
+  {
+    "query": "main moved ahead—sync and restack my two child branches",
+    "should_trigger": true
+  },
+  {
+    "query": "update this branch onto latest upstream and flag conflicts",
+    "should_trigger": true
+  },
+  {
+    "query": "sync my local feature branch with its remote, main is already current",
+    "should_trigger": true
+  },
+  {
+    "query": "upgrade dependencies to the latest minor versions",
+    "should_trigger": false
+  },
+  {
+    "query": "ship this stack to green review-ready PRs",
+    "should_trigger": false
+  },
+  {
+    "query": "record my staged edits as a local commit",
+    "should_trigger": false
+  }
+]

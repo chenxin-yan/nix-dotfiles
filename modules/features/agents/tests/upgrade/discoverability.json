@@ -1,0 +1,38 @@
+[
+  {
+    "query": "check upstream changes in our HTTP client and adopt selectively",
+    "should_trigger": true
+  },
+  {
+    "query": "compare our adapted skill with upstream keeping local tweaks",
+    "should_trigger": true
+  },
+  {
+    "query": "bring the linter and runtime forward two major versions safely",
+    "should_trigger": true
+  },
+  {
+    "query": "rebase my feature branch onto main and fix conflicts",
+    "should_trigger": false
+  },
+  {
+    "query": "compare Postgres and SQLite to pick a database",
+    "should_trigger": false
+  },
+  {
+    "query": "research what the OAuth spec recommends for PKCE",
+    "should_trigger": false
+  },
+  {
+    "query": "what’s outdated across this project, including build tools and pinned actions?",
+    "should_trigger": true
+  },
+  {
+    "query": "update all dependencies that have a compatible release",
+    "should_trigger": true
+  },
+  {
+    "query": "list the dependencies this package uses and explain what each does",
+    "should_trigger": false
+  }
+]

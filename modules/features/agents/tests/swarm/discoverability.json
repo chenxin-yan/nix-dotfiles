@@ -1,0 +1,74 @@
+[
+  {
+    "query": "use a swarm to map the parser and the serializer, then reconcile where their contracts disagree",
+    "should_trigger": true
+  },
+  {
+    "query": "delegate the whole investigation to a background coordinator that runs two agents while we keep talking",
+    "should_trigger": true
+  },
+  {
+    "query": "have one agent reproduce the failure, another fix it and a third independently verify the result",
+    "should_trigger": true
+  },
+  {
+    "query": "have one reviewer check packaging and another check API compatibility, then combine their findings",
+    "should_trigger": true
+  },
+  {
+    "query": "write two task briefs for independent reviewers; I will send them myself",
+    "should_trigger": false
+  },
+  {
+    "query": "resume coordinating the review; the API check is done but the packaging check still needs an agent",
+    "should_trigger": true
+  },
+  {
+    "query": "write a prompt for a single delegated reviewer; do not send it",
+    "should_trigger": false
+  },
+  {
+    "query": "send this one task to a background agent",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how swarms work without launching any agents",
+    "should_trigger": false
+  },
+  {
+    "query": "parallelize these test cases in the build system",
+    "should_trigger": false
+  },
+  {
+    "query": "ask one other model for its independent judgment on this plan",
+    "should_trigger": false
+  },
+  {
+    "query": "have two agents review the same proposal independently without seeing each other’s conclusions",
+    "should_trigger": true
+  },
+  {
+    "query": "ask two models independently about this trade-off and reconcile their advice",
+    "should_trigger": false
+  },
+  {
+    "query": "have two agents try different fixes in separate worktrees, then test both and recommend one",
+    "should_trigger": true
+  },
+  {
+    "query": "have two different models each build a parser prototype and verify which handles malformed input better",
+    "should_trigger": true
+  },
+  {
+    "query": "have three agents write alternative announcements and choose the clearest draft",
+    "should_trigger": true
+  },
+  {
+    "query": "compare these two existing patches and tell me which one to keep",
+    "should_trigger": false
+  },
+  {
+    "query": "ask the two models I chose for their independent opinions on this proposal",
+    "should_trigger": false
+  }
+]

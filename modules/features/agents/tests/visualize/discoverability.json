@@ -1,0 +1,74 @@
+[
+  {
+    "query": "plot these benchmark results, in ms: main 98, branch 94, previous release 110",
+    "should_trigger": true
+  },
+  {
+    "query": "draw the path of a request and show where the retry happens",
+    "should_trigger": true
+  },
+  {
+    "query": "make a dependency graph from these edges. just Mermaid source please",
+    "should_trigger": true
+  },
+  {
+    "query": "draw the before and after layouts side by side",
+    "should_trigger": true
+  },
+  {
+    "query": "let me move a slider to see how cache hit rate affects the average wait",
+    "should_trigger": true
+  },
+  {
+    "query": "show the survey results as a filterable chart I can open offline",
+    "should_trigger": true
+  },
+  {
+    "query": "make a visual summary of the trip itinerary with dates and connections",
+    "should_trigger": true
+  },
+  {
+    "query": "explain the role of the queue in plain text, no diagram",
+    "should_trigger": false
+  },
+  {
+    "query": "calculate the p95 of these latencies and return just the number",
+    "should_trigger": false
+  },
+  {
+    "query": "build a clickable prototype to test the navigation of our checkout app",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the tooltip bug in our production dashboard",
+    "should_trigger": false
+  },
+  {
+    "query": "write a prompt for another agent to graph the results",
+    "should_trigger": false
+  },
+  {
+    "query": "which chart would you recommend for these data? don’t draw it yet",
+    "should_trigger": false
+  },
+  {
+    "query": "implement a topological sort for this dependency graph",
+    "should_trigger": false
+  },
+  {
+    "query": "show how this request flows through the functions as a plain-text call tree",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what changed for callers using a short diff",
+    "should_trigger": false
+  },
+  {
+    "query": "compare the two APIs in a Markdown table so I can understand the difference",
+    "should_trigger": false
+  },
+  {
+    "query": "draw a sequence diagram showing the request and retry",
+    "should_trigger": true
+  }
+]

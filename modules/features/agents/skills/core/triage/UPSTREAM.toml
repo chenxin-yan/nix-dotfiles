@@ -1,0 +1,53 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+paths = ["skills/engineering/triage/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Recheck earlier answers, existing solutions and prior rejections before judging the request. Omitted tracker setup, mandatory labels, automatic publication and role transitions."
+
+[[upstreams]]
+repo = "https://github.com/vercel-labs/skills"
+relation = "inspired"
+commit = "97dc068369c333513f644050f39315cb745d73d4"
+paths = [".automations/triage/skills/triage/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Vercel, Inc."
+taken = "Check the current diff and CI, recheck the target before acting and account for partial delivery. Omitted automated routing."
+
+[[upstreams]]
+repo = "https://github.com/microsoft/WindowsAppSDK"
+relation = "inspired"
+commit = "31e7d3006f77a2ed328f72ca3bc69a68888bdfcb"
+paths = [".github/skills/triage-meeting-prep/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) Microsoft Corporation."
+taken = "Check what changed since the last assessment against code, documentation and history. Omitted meeting files and confidence scores."
+
+[[upstreams]]
+repo = "https://github.com/atlassian/atlassian-mcp-server"
+relation = "inspired"
+commit = "e7b96a35085bcfcf1f7e62368b2069caee492fa4"
+paths = ["skills/triage-issue/SKILL.md"]
+license = "Apache-2.0"
+copyright = "Copyright (c) 2026 Atlassian US, Inc."
+taken = "Search by symptom and error across open and closed work. Distinguish related reports from duplicates and regressions. Omitted Jira queries and scores."
+
+[[upstreams]]
+repo = "https://github.com/herdrdev/herdr"
+relation = "inspired"
+commit = "fc0f99a5c54e40e60270c4f91c20ebaef03bb924"
+paths = [".agents/skills/triage/SKILL.md"]
+license = "Apache-2.0"
+copyright = ""
+taken = "Use text with colored priority indicators and short action-oriented reasons. Replaced the table and project-specific rules with grouped concerns."
+
+[[upstreams]]
+repo = "https://github.com/rust-lang/rust-forge"
+relation = "inspired"
+commit = "34c3480b6ae27ec4272129c52e59fa3f9e9a999e"
+paths = ["src/release/triage-procedure.md"]
+license = "MIT"
+copyright = "Copyright (c) 2014 The Rust Project Developers"
+taken = "Identify who or what a PR is waiting on. Omitted activity cutoffs, status labels and automatic follow-up."

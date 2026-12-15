@@ -6,14 +6,6 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
-    anthropic-skills = {
-      url = "github:anthropics/skills";
-      flake = false;
-    };
-    caldo-skills = {
-      url = "github:caldoai/skills";
-      flake = false;
-    };
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,18 +31,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    humanlayer-skills = {
-      url = "github:humanlayer/skills";
-      flake = false;
-    };
     import-tree.url = "github:denful/import-tree";
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mattpocock-skills = {
-      url = "github:mattpocock/skills";
-      flake = false;
     };
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
@@ -71,24 +55,12 @@
       url = "github:otahontas/pi-coding-agent-catppuccin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ponytail = {
-      url = "github:DietrichGebert/ponytail";
-      flake = false;
-    };
-    pstack = {
-      url = "github:backnotprop/pstack";
-      flake = false;
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sourcesans = {
       url = "git+https://gitlab.com/slxh/latex/sourcesans?shallow=1";
-      flake = false;
-    };
-    vercel-skills = {
-      url = "github:vercel-labs/agent-skills";
       flake = false;
     };
     vim-herdr-navigation = {

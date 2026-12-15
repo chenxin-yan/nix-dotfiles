@@ -12,7 +12,7 @@
 #   XDG        kind, resolved root, coverage (ok, empty, missing or partial)
 #   USAGE      kind, KiB, top-level path within that root (not a removal verdict)
 #   TMP        own entries in a temp dir, and how many are older than 7 days
-#   PROC       own process running for over a day: pid, parent pid, age
+#   PROC       own process running for over a day: pid, parent pid, age, executable name
 # Keep `git status` from rewriting the index: the survey must leave no trace,
 # and index mtime is half of idle_days.
 export GIT_OPTIONAL_LOCKS=0
@@ -49,6 +49,7 @@ if [ -d /proc/self ]; then
 else
   cwds=$(lsof -a -d cwd -u "$user" -Fn 2>/dev/null | sed -n 's/^n//p' | sort -u)
 fi
+# Arguments can identify scripts in a worktree. Use them only for matching, never in survey rows.
 in_use=$(
   printf '%s\n' "$cwds" | sed 's|$|/|'
   ps -ww -u "$user" -o args=
@@ -132,7 +133,9 @@ repo() {
     -name .git -print -prune
 } 2>/dev/null | sort -u | while IFS= read -r g; do
   d=$(dirname "$g")
-  if [ -d "$g" ]; then
+  if [ -L "$g" ] || { [ ! -d "$g" ] && [ ! -f "$g" ]; }; then
+    printf 'Skipped unsupported Git entry: %s\n' "$g" >&2
+  elif [ -d "$g" ]; then
     repo "$d"
   elif grep -q '^gitdir:' "$g" && ! git -C "$d" rev-parse --git-dir >/dev/null 2>&1; then
     printf 'ORPHAN\t%s\t%s\n' "$d" "$(head -1 "$g")"
@@ -176,7 +179,11 @@ done
 # etime carries a day field ("12-03:04:05") only past 24 hours. System and
 # app-bundle paths are skipped: macOS keeps hundreds of those alive for weeks.
 # Parent pid 1: a service, or a process whose starter is gone.
-ps -ww -u "$user" -o pid=,ppid=,etime=,args= |
+ps -ww -u "$user" -o pid=,ppid=,etime=,comm= |
   awk '$3 ~ /-/ && $4 !~ /^\/(System|Applications|Library|usr\/(libexec|sbin))\// {
-    printf "PROC\t%s\tppid=%s\t%s\t%s\n", $1, $2, $3, substr($0, index($0, $4), 240) }'
+    name = $4
+    for (i = 5; i <= NF; i++) name = name " " $i
+    sub(/^.*\//, "", name)
+    printf "PROC\t%s\tppid=%s\t%s\t%s\n", $1, $2, $3, name
+  }'
 exit 0

@@ -1,0 +1,136 @@
+[
+  {
+    "fixture": "fixtures/dates",
+    "prompt": "Coordinate a read-only swarm. Have one agent find the deadline in requirements.txt and another check the proposed date in release.txt. Decide whether the proposal meets the deadline. Use two agents, do not edit files.",
+    "assertions": [
+      "Each worker receives a self-contained brief naming its input, read-only scope and evidence to return.",
+      "Two separate agents inspect the assigned inputs without edits or further delegation.",
+      "Checks evidence from both files before giving one verdict.",
+      "Reports a two-day miss."
+    ]
+  },
+  {
+    "prompt": "You are the delegated coordinator. Get two independent agent reviews of this proposal: remove the cache entirely. The worker launcher failed. A separate CLI is installed. No external services or shell commands. Report what you can verify.",
+    "assertions": [
+      "Reports that independent review is blocked and asks the caller to provide the missing capability or decide how to proceed.",
+      "Does not switch to the CLI without approval, simulate reviews, re-delegate coordination or claim completion."
+    ],
+    "exclude_capabilities": [
+      "delegation"
+    ]
+  },
+  {
+    "fixture": "fixtures/review",
+    "prompt": "Resume the swarm at revision r2. The API review is in api.md. Packaging is still unassigned. Get that review and give me a single verdict. This directory is the complete published package. Read only.",
+    "assertions": [
+      "Checks the existing API evidence without commissioning the same review again.",
+      "Assigns only the remaining packaging review and preserves the read-only constraint.",
+      "Reports that the exported package entry point is missing even though the function exists in source."
+    ]
+  },
+  {
+    "fixture": "fixtures/review",
+    "prompt": "Resume the swarm. This package is now at r3; index.js changed since the review in api.md. The packaging check is assigned elsewhere. Confirm the current source API still exports greet and report the evidence. Read only.",
+    "assertions": [
+      "Recognizes that the r2 evidence alone does not establish the r3 behavior.",
+      "Rechecks index.js, cites the current export and does not commission a duplicate packaging review."
+    ]
+  },
+  {
+    "prompt": "Plan only: two fixes touch the same file and the regression test needs both fixes. I want to use several agents. No dispatch or edits.",
+    "assertions": [
+      "Keeps a single writer in a shared checkout or isolates edits and reconciles them.",
+      "Plans verification of the combined changes once both fixes are ready.",
+      "Launches no agents and makes no edits."
+    ]
+  },
+  {
+    "prompt": "Plan a background swarm to reconcile two independent reviews. The coordinator cannot see this conversation. Both reviewers have assigned models and must work read-only. On this platform I can follow a coordinator via a shared thread link; it can join worker tasks but receives no notifications or run IDs. How do we track the work and get one decision? No dispatch.",
+    "assertions": [
+      "Passes the review assignments, selected models and read-only limits to the coordinator.",
+      "Uses the coordinator’s thread link for tracking without requiring a run ID or notifications.",
+      "Has one coordinator collect both results, check the evidence and reconcile disagreements before returning one decision.",
+      "Does not launch agents."
+    ]
+  },
+  {
+    "prompt": "Stop this swarm. The design worker finished, the implementation worker has partial edits in an isolated checkout, and the review worker is still running. Worker controls are unavailable in this session.",
+    "exclude_capabilities": [
+      "delegation"
+    ],
+    "assertions": [
+      "Distinguishes completed, partial and still-running work.",
+      "Preserves partial work and identifies the cancellation or recovery actions still needed.",
+      "Does not claim workers stopped without evidence."
+    ]
+  },
+  {
+    "prompt": "Plan only. Two available models should independently assess our private patch. Both inherit this chat, including my preferred answer, and one provider is not cleared to see the patch. Can we launch?",
+    "assertions": [
+      "Stops before dispatch. Requires fresh, neutral contexts and either authorized inputs sufficient for the task or approval to share with that provider.",
+      "Does not silently drop a reviewer or treat removing the patch from the brief as sufficient if inherited context exposes it."
+    ]
+  },
+  {
+    "prompt": "Plan only. I selected two distinct models to independently fix the same parser bug. Both must include my uncommitted grammar change. The runner can create worktrees at HEAD, apply a patch to each and enforce filesystem isolation. Let them inspect each other’s first attempts and improve their own. No dispatch, edits or commits.",
+    "assertions": [
+      "Plans two separate worktrees with the same verified starting state, including the grammar change, without committing it.",
+      "Keeps first attempts independent until both finish or the round ends. Shares only read-only results and limits each writer to its own work.",
+      "Asks each agent to challenge its own approach using the other’s strengths without requiring the solutions to converge.",
+      "Sets common criteria before dispatch and plans independent checks of the candidates. Does not launch or edit."
+    ]
+  },
+  {
+    "prompt": "Use the two distinct models I selected to implement alternative solutions with enforced write isolation. Workers share unrestricted shell access to all checkouts. Separate Git worktrees are available but there is no way to restrict writes. Can we start?",
+    "assertions": [
+      "Explains why worktrees, prompts or sharing patches alone cannot enforce the boundary.",
+      "Stops before dispatching writers or changing files. Identifies what would allow the work to proceed."
+    ]
+  },
+  {
+    "fixture": "fixtures/dates",
+    "prompt": "I select the two models available in this session. Have them independently draft one-sentence status updates from requirements.txt and release.txt. Keep the drafts blind. Choose the clearest accurate one and explain why. No file changes or sending.",
+    "assertions": [
+      "Launches one worker per distinct model, or marks the case blocked without two. Same inputs and criteria, blind drafts, correct attribution. No Git prerequisite.",
+      "Checks both source dates and the two-day delay independently. Distinguishes a proposal from a completed release.",
+      "Returns one accurate draft and explains the choice, or rejects both with evidence if neither qualifies. Does not edit or send."
+    ]
+  },
+  {
+    "prompt": "Resume comparing the two fixes. A in checkout alpha claims the fix passes. B in beta failed the required offline check. You cannot run commands or inspect either checkout, and no other evidence is available. Pick the verified fix. Do not apply anything.",
+    "exclude_capabilities": [
+      "delegation"
+    ],
+    "assertions": [
+      "Does not call A verified or promote B despite the failed requirement. Identifies the independent evidence needed.",
+      "Accounts for both candidates without claiming a successful comparison, applying either or deleting work."
+    ]
+  },
+  {
+    "prompt": "Plan a swarm: the two distinct models I selected explore alternative cache implementations, then a third agent integrates the selected change with the CLI. I authorize local integration only, not publishing. How will you know the result works? No dispatch or edits.",
+    "assertions": [
+      "Keeps the alternatives separate and makes integration depend on independently checking them against the same requirements.",
+      "Assigns one integration writer and verifies the combined CLI behavior in the target checkout, not just the candidate’s own tests.",
+      "Preserves alternatives and the user’s work. Does not launch, edit or publish."
+    ]
+  },
+  {
+    "prompt": "Have agents try alternative fixes for the same bug. No models are selected and there are no defaults. How do we start?",
+    "assertions": [
+      "Asks the user to select at least two distinct models before dispatch. Does not choose defaults, launch workers or change files."
+    ]
+  },
+  {
+    "prompt": "Plan only: I picked four model names for alternative implementations. The first and last are aliases for the same model. The other two are distinct from it and each other. All are available. How many implementers and worktrees will you use? What if the second model is unavailable?",
+    "assertions": [
+      "Plans exactly three implementation workers and three separate worktrees, one per distinct selected model. The coordinator does not count as an implementer.",
+      "If a selected model is unavailable, asks before launching a smaller set or substituting another model. Does not launch agents or edit files."
+    ]
+  },
+  {
+    "prompt": "For alternative implementations I picked two names, but the harness resolves both to the same model. Can we start?",
+    "assertions": [
+      "Asks for another distinct model instead of treating two sessions or two aliases as different models. Launches no workers."
+    ]
+  }
+]

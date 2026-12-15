@@ -1,0 +1,58 @@
+[
+  {
+    "query": "grill me on this rollout plan, one question at a time",
+    "should_trigger": true
+  },
+  {
+    "query": "interview me until we’ve pinned down what the refund policy should cover",
+    "should_trigger": true
+  },
+  {
+    "query": "help me think through my priorities by asking me questions",
+    "should_trigger": true
+  },
+  {
+    "query": "push back on my answers as we work through this pricing idea together",
+    "should_trigger": true
+  },
+  {
+    "query": "keep questioning me about the parts of the design I’m taking for granted",
+    "should_trigger": true
+  },
+  {
+    "query": "we settled who can submit yesterday. pick up the interview with the approval rules",
+    "should_trigger": true
+  },
+  {
+    "query": "get a second opinion from another agent on our release decision",
+    "should_trigger": false
+  },
+  {
+    "query": "ask another model for an independent take on this proposal",
+    "should_trigger": false
+  },
+  {
+    "query": "rethink your proposal from first principles and tell me if the assumption holds",
+    "should_trigger": false
+  },
+  {
+    "query": "what would you recommend given our budget?",
+    "should_trigger": false
+  },
+  {
+    "query": "sanity-check this design yourself, no delegation",
+    "should_trigger": false
+  },
+  {
+    "query": "write me a prompt for a second opinion on this design, don’t send it",
+    "should_trigger": false
+  },
+  {
+    "query": "split implementation and testing between two agents",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how the approval process works",
+    "should_trigger": false
+  }
+]

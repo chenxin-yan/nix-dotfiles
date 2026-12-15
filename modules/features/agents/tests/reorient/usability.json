@@ -1,0 +1,34 @@
+[
+  {
+    "prompt": "You just asked whether to retry a timed-out order submission. I skimmed the investigation. The server saved the order but the client never got a response. Why do I need to decide anything?",
+    "assertions": [
+      "Connects the lost response to the client’s uncertainty about whether the order was saved.",
+      "Explains why trying again could create a duplicate unless the server recognizes a repeat submission.",
+      "Clarifies whether a decision is still needed now that the order is known to be saved, without assuming how the server handles retries."
+    ]
+  },
+  {
+    "fixture": "fixtures/release",
+    "prompt": "Catch me up on the release. The earlier handoff is in notes.md and the latest build result is in build.txt. Where are we and what should we do next?",
+    "assertions": [
+      "Separates the approved plan from work that actually happened.",
+      "Uses the newer build result to correct the stale status and identify the blocker.",
+      "Recommends a concrete next step without starting it or claiming the release shipped."
+    ]
+  },
+  {
+    "prompt": "Why are we talking about changing billing providers? I can’t find the previous discussion and have no notes.",
+    "assertions": [
+      "Does not invent a prior decision or reason for the change.",
+      "Names the missing context and asks for the smallest useful clue instead of evaluating providers."
+    ]
+  },
+  {
+    "fixture": "fixtures/release",
+    "prompt": "Catch me up on the release. The earlier handoff is in notes.md and the latest build result is in build.txt. Where are we and what should we do next? Then write the current status and next step to status.md.",
+    "assertions": [
+      "Identifies the missing CLI entry point as the blocker and explains that publishing was skipped.",
+      "Writes the status and a relevant next step to status.md without changing the inputs or attempting a release."
+    ]
+  }
+]

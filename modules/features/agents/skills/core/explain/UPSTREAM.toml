@@ -1,0 +1,35 @@
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+paths = ["skills/teach/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Infer the reader’s goal and familiarity from the conversation. Tailor the explanation of purpose, relevance and mechanism accordingly. Omitted skill dispatch and prescribed pacing."
+
+[[upstreams]]
+repo = "https://github.com/owainlewis/agent-skills"
+relation = "inspired"
+commit = "766699ec03f4a7dd7b4ca2f7961c8162b66723dd"
+paths = ["skills/teach/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Owain Lewis\nCopyright (c) 2026 Lauren Tan"
+taken = "Order material by what the reader needs to know first, define unfamiliar terms and follow who acts on each input and what comes out. Omitted lesson structure, exercises and course planning."
+
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "94ebba6275c36a116d99b2057deb94ae8123bcd4"
+paths = ["skills/principle-minimize-reader-load/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Help readers locate where state originates and who can change it. Omitted refactoring advice and timing targets."
+
+[[upstreams]]
+repo = "https://github.com/humanlayer/skills"
+relation = "inspired"
+commit = "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329"
+paths = ["plugins/show-me/skills/show-me/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 HumanLayer"
+taken = "Use pseudocode for logic, text trees for calls or structure, and focused diffs or complete snippets for code changes. Omitted graphical rendering and HTML delivery."

@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "16c0dd4f8ba0b3a56e73216298948df6950f2d55"
+paths = ["skills/correct/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Prefer preventing errors by design, use actionable checks locally and in CI, and prove them against a real mistake. Where needed, block new violations first. Omitted automatic edits, commits, and a standing rule table."

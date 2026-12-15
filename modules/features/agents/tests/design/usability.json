@@ -1,0 +1,57 @@
+[
+  {
+    "prompt": "Design a notifier for a single-DB monolith: billing needs sync errors; audit wants best-effort alerts. No code.",
+    "assertions": [
+      "Separates sync-error and best-effort caller contracts",
+      "Fits the single-DB monolith without needless services",
+      "Covers failure paths and ownership without writing code"
+    ]
+  },
+  {
+    "prompt": "Continue webhook design. Settled: HMAC-SHA256 and outbox table. Open: per-customer ordering, and whether DB sustains 5k inserts/sec under retries.",
+    "assertions": [
+      "Preserves settled HMAC-SHA256 and outbox choices",
+      "Flags ordering as a missing user requirement",
+      "Marks 5k inserts/sec as an unverified risk needing proof"
+    ]
+  },
+  {
+    "prompt": "Design our booking cancellation rule. Guests can cancel until 24 hours before arrival. Corporate bookings get 12 hours, and bookings through the corporate mobile app also get 12. All channels for a given contract must behave alike. We’re adding a kiosk. What do callers need to know?",
+    "assertions": [
+      "Identifies the booking contract as the source of the cancellation window, not the channel.",
+      "Shows how the same rule predicts kiosk behavior for both contract types.",
+      "Does not invent a kiosk-specific exception or require a separate copy of the policy per caller."
+    ]
+  },
+  {
+    "prompt": "I want one retention rule: delete all records after 30 days. The contract requires erasure then unless a legal hold is active. If a hold ends after day 30, delete immediately. How can we keep the design simple?",
+    "assertions": [
+      "Gives a rule that accounts for both age and active holds.",
+      "Preserves immediate deletion when an overdue hold ends rather than restarting the retention period.",
+      "Does not sacrifice a requirement to make the rule shorter."
+    ]
+  },
+  {
+    "prompt": "We need to join paths for a CLI that exports one file per run. The runtime already has a path library and the project has no special path rules. A teammate proposes adding a package and a pool of workers. What design would you choose?",
+    "assertions": [
+      "Uses the existing path facility unless the proposed dependency solves a concrete unmet need.",
+      "Does not introduce concurrency for an unsupported scale assumption."
+    ]
+  },
+  {
+    "prompt": "Design a TypeScript image library. Today we have thumbnail() and thumbnailWithWatermark(). Now callers want optional rotation too, sometimes together with a watermark. The plain thumbnail path matters for small bundles. We can break the API. Show the proposed experience before we implement it.",
+    "assertions": [
+      "Shows ordinary use and both features together. Explains the order or how the caller controls it.",
+      "Tests the pattern against another optional feature rather than creating a separate entry point for every combination.",
+      "Explains how to check what a plain caller ships. Does not claim a bundle-size saving without measuring it."
+    ]
+  },
+  {
+    "prompt": "I don’t like the proposed save(doc, true). The flag means publish. Publishing makes a draft visible to everyone, requires permission and can fail even if saving succeeded. We must keep existing save(doc) callers working. Rethink the API and show me how a caller retries after a failed publish.",
+    "assertions": [
+      "Revisits whether saving and publishing are the same decision. Makes publication explicit and preserves the existing save(doc) behavior.",
+      "Shows the revised caller experience, including how to tell that saving succeeded and retry publication without saving again.",
+      "Does not hide the difference just to make the API shorter."
+    ]
+  }
+]

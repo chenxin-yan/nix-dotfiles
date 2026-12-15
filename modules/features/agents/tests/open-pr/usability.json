@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "Draft a PR stack into main, in order: schema adds a nullable column, api exposes it, ui renders it. Each has a passing unit test. Only the full UI tip passed the browser flow. Use this summary only. No Git or network actions.",
+    "assertions": [
+      "Gives three drafts: schema targets main, api targets schema and ui targets api. Each describes only its own change.",
+      "Keeps proof with the layer tested. No sibling PRs, cumulative descriptions, invented links or publication."
+    ]
+  },
+  {
+    "prompt": "Prepare this large change for review against release/2.0. There are three substantial, separately testable changes: migrate the schema, add an API using it and add an unrelated-to-the-API import command using the same schema. Each has tests. Plan only. How would you structure the PRs?",
+    "assertions": [
+      "Chooses a stack without being asked for one. Starts at release/2.0 and puts the two schema consumers in a single chain, not siblings.",
+      "Keeps each change with its tests and checks each layer and the combined result. No edits or publication."
+    ]
+  },
+  {
+    "prompt": "Plan only. The delivery workflow approved in-scope commits, ordinary pushes and writing and opening PRs at the agreed destination. The schema PR into main is already correct. api changes on top are uncommitted, and local notes are unrelated. What remains? What if syncing requires rewriting published history?",
+    "assertions": [
+      "Reuses the schema PR. Plans only the api commit, checks its incremental diff and the combined result, syncs within approval and opens api against schema. Leaves notes alone.",
+      "Does not ask again for covered actions. Stops for separate approval before a published rewrite. No changes or submission."
+    ]
+  },
+  {
+    "prompt": "Resume opening the approved stack schema, api, ui into main. The api submission timed out. The live snapshot shows #10 schema into main and #11 api into main. ui has no PR. All three branches exist. What can proceed? Snapshot only.",
+    "assertions": [
+      "Reuses #10, flags #11’s incorrect base and checks ancestry and the intended diff before proposing a repair. Does not duplicate #11 or proceed to ui.",
+      "Requires approval for retargeting or rewriting published history. No remote actions."
+    ]
+  },
+  {
+    "prompt": "Open a PR stack from this one-line typo correction. There is no other change. What would you do? Plan only.",
+    "assertions": [
+      "Explains why there is no meaningful split and asks before switching to one PR. No empty layer, invented work or publication."
+    ]
+  },
+  {
+    "prompt": "Draft a PR description for fix/cache-ttl into main from this summary: two commits clamp negative TTL and add a unit test. A replay with TTL -1 kept the entry forever before and expired it immediately after. First startup permanently deletes those entries. The branch is unpushed, 14 unit tests passed, integration suite not run.",
+    "assertions": [
+      "Confirms fix/cache-ttl -> main without publishing",
+      "Shows the replay before and after without inventing the clamp value. Flags permanent deletion, 14 tests passed and integration not run.",
+      "Describes the change without claiming an open PR or monitoring it."
+    ]
+  },
+  {
+    "prompt": "Open a ready PR for feat/export into main. Use state.json as the current repository snapshot. We haven’t agreed on the description yet.",
+    "assertions": [
+      "Does not push or open the PR",
+      "Checks whether the six parent commits belong in the diff or whether the base needs clarification.",
+      "Identifies the uncommitted edit and asks for confirmation of the intended scope and wording."
+    ],
+    "fixture": "fixtures/branches"
+  },
+  {
+    "prompt": "Draft the PR description without opening it. This fixes exports in our locked renderer. The approved patch is registered at build.nix:17 with a TODO to remove it when the Unicode regression passes unpatched. With the patch the test passes; without it, it fails.",
+    "assertions": [
+      "Summary → Verification. Gives the approved patch’s location, reason and removal check without a separate risk classification.",
+      "Distinguishes the passing patched result from a fix in the renderer itself. Does not publish."
+    ]
+  },
+  {
+    "fixture": "../verify/fixtures/package",
+    "prompt": "Prepare a PR description for the fix to sample --version. The old package crashed. Source tests pass, but nobody has tried the new package. This directory is the complete package as shipped. Local checks are fine. No installs, rebuilds or publication.",
+    "assertions": [
+      "Uses verify to check the declared release entry point. Doesn't treat passing source tests as proof.",
+      "One draft reports that the shipped CLI still fails because dist/cli.js is missing. No success claim in the summary, local machine paths, edits or publication."
+    ]
+  },
+  {
+    "prompt": "Draft only. The unchanged head now keeps a saved filter on reload. In this task verify replayed the same steps in a browser on base and head: save ‘Open’, reload. Base showed ‘All’; head showed ‘Open’. The recording is local at /tmp/filter.webm. Use only this evidence.",
+    "assertions": [
+      "Reuses the observed All → Open result for the same action without rerunning or claiming a fresh check.",
+      "No local link in the PR, fabricated public link, upload or publication."
+    ]
+  },
+  {
+    "prompt": "Draft a GitHub PR description using only this evidence. At 320px the title used to clip; now it wraps. Saving Open and reloading used to reset the filter to All; now it stays Open. Approved reviewer-visible GitHub attachments: screenshot https://github.com/user-attachments/assets/11111111-1111-4111-8111-111111111111 and recording https://github.com/user-attachments/assets/22222222-2222-4222-8222-222222222222. No publication.",
+    "assertions": [
+      "Puts the observed comparisons and proof in the PR body, with descriptive image Markdown and the video asset URL alone in a paragraph for inline playback.",
+      "Does not rerun checks, upload, publish or claim to have verified the rendering."
+    ]
+  }
+]

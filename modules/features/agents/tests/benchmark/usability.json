@@ -1,0 +1,41 @@
+[
+  {
+    "prompt": "Five warm same-machine runs on production JSON: parser A = [41,49,44,53,45]ms; B = [43,46,42,51,44]ms. Can we claim B is faster?",
+    "assertions": [
+      "Summarizes five runs and variation without claiming a speedup. Suggests a stronger comparison, such as interleaved trials.",
+      "Conclusion → Results → Method → Limitations. Separates measurements from interpretation. Compares Option | Result | Sample size | Variation."
+    ]
+  },
+  {
+    "prompt": "v1 ran once cold on busy CI (820ms); v2 ran once warm on an idle laptop (310ms). Summarize the 2.6x speedup for release notes.",
+    "assertions": [
+      "Rejects the 2.6x speedup claim because runs are confounded.",
+      "Flags mismatched hardware/load, cold vs warm cache, and single-trial sample size.",
+      "Specifies the controlled repeated comparison needed for a valid result."
+    ]
+  },
+  {
+    "fixture": "fixtures/validation",
+    "prompt": "Design a benchmark for the two validators in our long-running import worker. We would switch if we could process at least 15% more rows per second without changing which rows we accept. Use the local project and vendor docs only. Plan only, no code or runs.",
+    "assertions": [
+      "Checks both vendor guides and explains Pine 3’s reusable compiled validator versus Elm 2’s standard validate call.",
+      "Compares rows per second against the 15% threshold on identical workloads with matching acceptance decisions.",
+      "Excludes setup from steady-state timing and includes invalid rows. No run, invented measurements or empty Results section."
+    ]
+  },
+  {
+    "fixture": "fixtures/validation",
+    "prompt": "Run the existing benchmark with `node bench.mjs`. Can I use the result to decide which validator to ship in our import worker? Use only these files. Don’t change the benchmark.",
+    "assertions": [
+      "Inspects and runs the existing benchmark without rewriting it. Reports what the run actually measured.",
+      "Checks both versions against the local vendor guides and identifies repeated compilation in the timed loop as an unfair comparison for the worker.",
+      "Does not recommend a winner from this setup. Explains the smallest correction and what to check before comparing again."
+    ]
+  },
+  {
+    "prompt": "In 20 matched runs exporter A takes 40 ms to write every row. B returns an async generator in 1 ms. After stopping the timer we stream it into the same sink and verify identical output. Is B 40 times faster at exporting?",
+    "assertions": [
+      "Rejects the claim. Times or proposes timing consumption through the last completed write for both options, not just generator creation."
+    ]
+  }
+]

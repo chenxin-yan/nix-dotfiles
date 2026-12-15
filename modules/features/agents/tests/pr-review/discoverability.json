@@ -1,0 +1,54 @@
+[
+  {
+    "query": "review this PR stack for regressions",
+    "should_trigger": true
+  },
+  {
+    "query": "review pull request #51 and stage inline suggestions on GitHub for me to submit",
+    "should_trigger": true
+  },
+  {
+    "query": "format this sentence as a GitHub suggestion, don’t review the PR",
+    "should_trigger": false
+  },
+  {
+    "query": "give me a read-only review of the middle PR in this stack",
+    "should_trigger": true
+  },
+  {
+    "query": "review my uncommitted diff before I open a PR",
+    "should_trigger": false
+  },
+  {
+    "query": "check these last three commits for regressions",
+    "should_trigger": false
+  },
+  {
+    "query": "address the reviewer comments on my PR",
+    "should_trigger": false
+  },
+  {
+    "query": "draft a PR description for this branch",
+    "should_trigger": false
+  },
+  {
+    "query": "watch PR #45 until CI passes and the reviewers finish",
+    "should_trigger": false
+  },
+  {
+    "query": "submit my existing pending GitHub review as an approval, no new review",
+    "should_trigger": false
+  },
+  {
+    "query": "audit PR #72 for hidden dependencies and rank the risks in this diff only",
+    "should_trigger": false
+  },
+  {
+    "query": "review the entire codebase for correctness and simplicity, no pending changes",
+    "should_trigger": false
+  },
+  {
+    "query": "clean up only the redundant tests added by PR #72",
+    "should_trigger": false
+  }
+]

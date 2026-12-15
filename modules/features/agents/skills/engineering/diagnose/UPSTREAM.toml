@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+paths = ["skills/engineering/diagnosing-bugs/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Redact traces, reproduce the symptom, account for intermittent failures and test competing explanations. Omitted the prescribed phases and tool recipes."

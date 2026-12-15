@@ -1,0 +1,54 @@
+[
+  {
+    "query": "give me final copy-pastable metaprompt with all the context for an agent",
+    "should_trigger": true
+  },
+  {
+    "query": "create a comprehensive metaprompt for running this long running session",
+    "should_trigger": true
+  },
+  {
+    "query": "draft a self-contained task prompt I can paste into a fresh agent to migrate these tests",
+    "should_trigger": true
+  },
+  {
+    "query": "write the task brief for the subagent that will audit the nix module",
+    "should_trigger": true
+  },
+  {
+    "query": "write two task briefs for independent reviewers; I will send them myself",
+    "should_trigger": true
+  },
+  {
+    "query": "write me a prompt for a second opinion on this design, don’t send it",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm about to assign a subagent to check this failing test. Prepare its task message.",
+    "should_trigger": true
+  },
+  {
+    "query": "explain how subagent delegation works without running it",
+    "should_trigger": false
+  },
+  {
+    "query": "write a recap of this session so I can pick it back up later",
+    "should_trigger": false
+  },
+  {
+    "query": "update our AGENTS.md and system prompt so agents always run fmt before finishing",
+    "should_trigger": false
+  },
+  {
+    "query": "turn this release checklist into a reusable skill I can invoke by name",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the flaky integration test and open a PR",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize where debugging stands so another agent can take over",
+    "should_trigger": false
+  }
+]

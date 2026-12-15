@@ -1,0 +1,34 @@
+[
+  {
+    "query": "we have 12 new bug reports after the release, help me sort what actually needs action first",
+    "should_trigger": true
+  },
+  {
+    "query": "we have a feature request and a volunteer PR for the same thing, what should happen next?",
+    "should_trigger": true
+  },
+  {
+    "query": "look through these open PRs and stale tickets and tell me what to prioritize, close or follow up on",
+    "should_trigger": true
+  },
+  {
+    "query": "where does our auth refactor stand and what should we tackle next?",
+    "should_trigger": false
+  },
+  {
+    "query": "figure out why the worker crashes when the queue is empty",
+    "should_trigger": false
+  },
+  {
+    "query": "break down all the feedback on PR #52 in the context of its stack and tell me which threads we can close",
+    "should_trigger": false
+  },
+  {
+    "query": "go through the review comments on my PR and fix the valid ones",
+    "should_trigger": false
+  },
+  {
+    "query": "wait for CI and new reviews on my PR until it is ready",
+    "should_trigger": false
+  }
+]

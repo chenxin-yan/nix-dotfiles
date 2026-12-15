@@ -1,0 +1,26 @@
+[[upstreams]]
+repo = "https://github.com/DietrichGebert/ponytail"
+relation = "inspired"
+commit = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+paths = ["skills/ponytail-audit/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 DietrichGebert"
+taken = "Assess a whole system by checking real paths and ranking findings by impact. Omitted the finding cap and fixed report groups."
+
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
+paths = ["skills/engineering/improve-codebase-architecture/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Use change history to guide exploration. Check how much callers must know, where changes spread and what callers can test. Omitted required delegation, fixed vocabulary, HTML reports and follow-up interviews."
+
+[[upstreams]]
+repo = "https://github.com/caldoai/skills"
+relation = "inspired"
+commit = "d5b68dace378219890d821adb3685538e2c69b04"
+paths = ["skills/untangle-codebase/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Maze"
+taken = "Trace hidden and unnecessary dependencies and look for a common cause behind multiple exceptions. Omitted the automatic redesign and unbounded cleanup loop."

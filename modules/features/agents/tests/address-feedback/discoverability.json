@@ -1,0 +1,38 @@
+[
+  {
+    "query": "go through the review comments on my PR, check which ones are valid and fix them",
+    "should_trigger": true
+  },
+  {
+    "query": "there are 6 review threads across this 3-PR stack, sort them out and update the right layers",
+    "should_trigger": true
+  },
+  {
+    "query": "a teammate left feedback on my diff—verify their points, apply clear fixes and draft replies",
+    "should_trigger": true
+  },
+  {
+    "query": "review this pull request for regressions and edge cases",
+    "should_trigger": false
+  },
+  {
+    "query": "watch PR #45 until CI passes and the reviewers finish",
+    "should_trigger": false
+  },
+  {
+    "query": "triage these incoming release bugs and tell me what to fix first",
+    "should_trigger": false
+  },
+  {
+    "query": "break down all the feedback on PR #52 in the context of its stack and tell me which threads we can close",
+    "should_trigger": true
+  },
+  {
+    "query": "handle the review comments across my stack, fix what’s valid and ask before pushing or resolving anything",
+    "should_trigger": true
+  },
+  {
+    "query": "review the stack and leave inline suggestions for the author",
+    "should_trigger": false
+  }
+]

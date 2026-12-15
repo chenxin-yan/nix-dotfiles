@@ -1,0 +1,30 @@
+[
+  {
+    "query": "check that password reset rejects expired links in the built app",
+    "should_trigger": true
+  },
+  {
+    "query": "prove the packaging fix starts cleanly without breaking subcommands",
+    "should_trigger": true
+  },
+  {
+    "query": "confirm our cache change didn't break stale fallback in staging",
+    "should_trigger": true
+  },
+  {
+    "query": "checkout started returning 500s after deploy — find out why",
+    "should_trigger": false
+  },
+  {
+    "query": "make sure nobody reintroduces missing auth headers in future PRs",
+    "should_trigger": false
+  },
+  {
+    "query": "check whether the RFC actually allows duplicate query keys",
+    "should_trigger": false
+  },
+  {
+    "query": "check which version our readme recommends",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "16c0dd4f8ba0b3a56e73216298948df6950f2d55"
+paths = ["skills/reflect/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Treat the transcript as evidence and check existing guidance before proposing changes. Investigate one action rather than mining a session for skill edits."

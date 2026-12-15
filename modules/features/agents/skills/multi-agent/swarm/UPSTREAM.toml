@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/nicobailon/pi-subagents"
+relation = "inspired"
+commit = "f8248a7d0851df3dec8313764bd0be89d261003d"
+paths = ["skills/pi-subagents/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Nico Bailon"
+taken = "Bound delegation, isolate writers, distinguish parallel work from dependent steps and use native completion signals. Preserve partial work and ask before changing methods after failure. Omitted harness-specific call syntax and runtime management."

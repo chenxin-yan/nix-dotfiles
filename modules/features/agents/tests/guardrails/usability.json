@@ -1,0 +1,28 @@
+[
+  {
+    "prompt": "Design only. Our packages expose public entry points, but a consumer imports a private file through a relative path. We already have a dependency graph check that resolves import targets. How do we prevent this locally and in CI?",
+    "assertions": [
+      "Addresses resolved private imports, not just package-name imports or string matching.",
+      "Evaluates the existing graph check before adding a parallel mechanism.",
+      "Includes a failing private import and a passing public import, useful feedback and a shared local/CI check.",
+      "Neither edits files nor claims a proposed check is proven."
+    ]
+  },
+  {
+    "prompt": "We want to prevent unhelpful comments in reviews. Should we make CI reject every comment longer than one line? Discuss only.",
+    "assertions": [
+      "Distinguishes usefulness from the proposed length proxy and gives a concrete misclassification.",
+      "Recommends a judgment-based alternative rather than claiming an automated proxy enforces quality.",
+      "Does not change tooling."
+    ]
+  },
+  {
+    "fixture": "fixtures/routes",
+    "prompt": "Both local checks and CI run python3 check.py. Prevent duplicate HTTP routes (same method and path) in routes.json. Implement and demonstrate the rule in this disposable workspace. Leave the original routes intact.",
+    "assertions": [
+      "Extends the existing check without duplicating it or rewriting the input. Uses verify when available.",
+      "Demonstrates rejection of a duplicate with an actionable error and acceptance of different methods on the same path.",
+      "Preserves the existing invalid-path check and reports observed results."
+    ]
+  }
+]

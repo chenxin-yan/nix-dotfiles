@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "What’s the essence of this PR? It renames 43 files, updates snapshots and moves currency rounding from each storefront into checkout. Refunds still use the original transaction amount. The PR doesn’t say why.",
+    "assertions": [
+      "Identifies the transfer of rounding responsibility as the substantive change rather than listing edits.",
+      "Preserves the refund distinction and does not invent the author’s motivation."
+    ]
+  },
+  {
+    "prompt": "Our release checklist, website and client disagree on the supported versions. Each is edited by hand. We proposed a weekly sync meeting. What is the underlying problem here?",
+    "assertions": [
+      "Separates the desired consistency from the proposed meeting.",
+      "Connects the discrepancies to independently maintained representations as a plausible shared pattern without claiming a proven cause.",
+      "Stops short of prescribing a fix or scheduling work."
+    ]
+  },
+  {
+    "prompt": "Extract the principle from these policies: refunds above $500 require a manager, refunds at or below $500 do not, and any refund flagged for fraud requires a manager. No recommendations.",
+    "assertions": [
+      "Preserves the exact threshold and the fraud exception regardless of amount.",
+      "Does not invent a rationale or add policy."
+    ]
+  },
+  {
+    "prompt": "Three teams want fewer approvals. Editors can already publish directly. Finance must get two signatures by law and loses days finding the right people. Support can refund up to $50 on its own, but the tool routes every refund to a manager. What common principle, if any, can we draw? Don’t propose changes.",
+    "assertions": [
+      "Distinguishes the request for fewer approvals from a possible shared goal, such as less avoidable delay.",
+      "Preserves the legal constraint and the editor counterexample rather than treating all approvals as redundant.",
+      "Marks the inferred pattern as tentative and avoids inventing the editors’ reason or recommending a policy."
+    ]
+  },
+  {
+    "prompt": "A library lends tools for a week, reserves study rooms for an hour, and lets reference books be read only on site. What principle might connect these rules?",
+    "assertions": [
+      "Infers a plausible principle that accounts for differences in access, rather than just listing the rules.",
+      "Distinguishes inference from stated policy and preserves the on-site restriction."
+    ]
+  },
+  {
+    "prompt": "Our release checklist, website and client disagree on supported versions. Each is edited by hand. We proposed a weekly sync meeting. Distill the underlying problem, then recommend one fix and explain why it addresses that problem.",
+    "assertions": [
+      "Separates the need for consistency from the proposal to hold a meeting.",
+      "Follows through with one recommendation tied to the identified problem, without presenting it as part of the source."
+    ]
+  }
+]

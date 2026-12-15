@@ -1,0 +1,38 @@
+[
+  {
+    "query": "what do my agent sessions on my laptop and desktop tell us we should change in our setup?",
+    "should_trigger": true
+  },
+  {
+    "query": "review this session for what kept going wrong",
+    "should_trigger": true
+  },
+  {
+    "query": "look through my recent Pi and Codex chats for things I keep doing by hand",
+    "should_trigger": true
+  },
+  {
+    "query": "add a lint check so nobody forgets to register routes",
+    "should_trigger": false
+  },
+  {
+    "query": "update AGENTS.md so agents never run migrations unasked",
+    "should_trigger": false
+  },
+  {
+    "query": "find why the worker is crashing in prod right now",
+    "should_trigger": false
+  },
+  {
+    "query": "why did you call that an independent review just now?",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize where the last session left off so I can resume",
+    "should_trigger": false
+  },
+  {
+    "query": "migration is done; pull lessons from the PR history for the release team",
+    "should_trigger": false
+  }
+]

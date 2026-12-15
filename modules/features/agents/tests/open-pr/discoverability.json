@@ -1,0 +1,46 @@
+[
+  {
+    "query": "open a draft PR for this branch targeting main",
+    "should_trigger": true
+  },
+  {
+    "query": "draft a PR title and summary for cache-fix before publishing",
+    "should_trigger": true
+  },
+  {
+    "query": "publish a PR for this branch against release/2.4",
+    "should_trigger": true
+  },
+  {
+    "query": "open a PR stack for these three commits",
+    "should_trigger": true
+  },
+  {
+    "query": "this change is too big for one review, split it into stacked pull requests and draft the descriptions",
+    "should_trigger": true
+  },
+  {
+    "query": "take these changes to a green review-ready PR stack",
+    "should_trigger": true
+  },
+  {
+    "query": "get the existing PR stack green and ready for human review",
+    "should_trigger": false
+  },
+  {
+    "query": "restack the existing branches on the latest main",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR stack and stage suggestions",
+    "should_trigger": false
+  },
+  {
+    "query": "watch PR #412 until CI passes and fix review comments",
+    "should_trigger": false
+  },
+  {
+    "query": "file an issue for the intermittent login crash",
+    "should_trigger": false
+  }
+]

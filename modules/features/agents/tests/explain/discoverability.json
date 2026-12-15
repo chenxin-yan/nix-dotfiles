@@ -1,0 +1,182 @@
+[
+  {
+    "query": "what changed for callers in this PR? I only need to understand the new return value",
+    "should_trigger": true
+  },
+  {
+    "query": "can you map out how a request gets from the CLI to the worker? I keep losing track of who owns retries",
+    "should_trigger": true
+  },
+  {
+    "query": "i still don’t get it. why does a cache miss change the response time but not the result?",
+    "should_trigger": true
+  },
+  {
+    "query": "wait, you lost me. why are you asking me to choose a retry policy now?",
+    "should_trigger": false
+  },
+  {
+    "query": "why does a timeout not mean the server failed?",
+    "should_trigger": true
+  },
+  {
+    "query": "help me build a mental model of confidence intervals in plain english",
+    "should_trigger": true
+  },
+  {
+    "query": "what does this look like before and after for someone using the SDK? show the same call both ways",
+    "should_trigger": true
+  },
+  {
+    "query": "write the PR description with a before and after example",
+    "should_trigger": false
+  },
+  {
+    "query": "move retry handling into the worker and update its tests",
+    "should_trigger": false
+  },
+  {
+    "query": "which file defines the default retry count? just the path please",
+    "should_trigger": false
+  },
+  {
+    "query": "write a prompt for an agent to walk me through this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "I know what a commit is but don’t get why cherry-picking gives it a new ID. Can you break it down?",
+    "should_trigger": true
+  },
+  {
+    "query": "walk me thorugh this PR one piece at a time. I want to understand what changed for callers",
+    "should_trigger": true
+  },
+  {
+    "query": "I’m new to this repo. Give me a guided tour in an order that makes sense",
+    "should_trigger": true
+  },
+  {
+    "query": "take me through this stack one PR at a time and wait for my questions",
+    "should_trigger": true
+  },
+  {
+    "query": "we covered the parser yesterday. pick up the tour with the compiler, skip the CLI",
+    "should_trigger": true
+  },
+  {
+    "query": "guide me through the lease section by section in one reply",
+    "should_trigger": true
+  },
+  {
+    "query": "can you show me how to read this paper? start where the rest builds from",
+    "should_trigger": true
+  },
+  {
+    "query": "let’s go through the implementation together. pause after each subsystem",
+    "should_trigger": true
+  },
+  {
+    "query": "explain why a cache miss takes longer than a hit",
+    "should_trigger": true
+  },
+  {
+    "query": "walk me through why a timeout doesn’t prove the server failed",
+    "should_trigger": true
+  },
+  {
+    "query": "map out the parts of this system and who owns each decision",
+    "should_trigger": true
+  },
+  {
+    "query": "review this PR stack for regressions",
+    "should_trigger": false
+  },
+  {
+    "query": "draw the before and after layouts side by side",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize this entire paper in two sentences",
+    "should_trigger": false
+  },
+  {
+    "query": "what is the essence of this PR once you strip out the mechanical edits?",
+    "should_trigger": false
+  },
+  {
+    "query": "pull the underlying principle out of these repeated review comments",
+    "should_trigger": false
+  },
+  {
+    "query": "what are we really trying to achieve here? separate the goal from our proposed solution",
+    "should_trigger": false
+  },
+  {
+    "query": "what stays true across these policies, and where does that rule stop applying?",
+    "should_trigger": false
+  },
+  {
+    "query": "boil this discussion down to the few ideas we need to preserve",
+    "should_trigger": false
+  },
+  {
+    "query": "Help me understand at a high level how this order system works and how the pieces fit together.",
+    "should_trigger": true
+  },
+  {
+    "query": "identify the entities in the booking domain and how they relate",
+    "should_trigger": true
+  },
+  {
+    "query": "I want an inventory of every package, what it owns and what it depends on",
+    "should_trigger": true
+  },
+  {
+    "query": "who hands what to whom in this publishing process? give me the whole picture",
+    "should_trigger": true
+  },
+  {
+    "query": "where do these teams overlap and which responsibilities have no clear owner?",
+    "should_trigger": true
+  },
+  {
+    "query": "why does a cache miss slow this request down?",
+    "should_trigger": true
+  },
+  {
+    "query": "where did we leave off and what do we do next?",
+    "should_trigger": false
+  },
+  {
+    "query": "challenge the assumption that we need to sync files and recommend a better design",
+    "should_trigger": false
+  },
+  {
+    "query": "draw only a Mermaid chart from the provided edges",
+    "should_trigger": false
+  },
+  {
+    "query": "fix this code that calls Array.map with the wrong arguments",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR for bugs and compatibility risks",
+    "should_trigger": false
+  },
+  {
+    "query": "show how this request flows through the functions as a plain-text call tree",
+    "should_trigger": true
+  },
+  {
+    "query": "explain what changed for callers using a short diff",
+    "should_trigger": true
+  },
+  {
+    "query": "compare the two APIs in a Markdown table so I can understand the difference",
+    "should_trigger": true
+  },
+  {
+    "query": "draw a sequence diagram showing the request and retry",
+    "should_trigger": false
+  }
+]

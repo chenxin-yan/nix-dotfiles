@@ -1,0 +1,33 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+paths = [
+  "skills/engineering/codebase-design/SKILL.md",
+  "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Compare alternative interfaces through caller examples and check what each boundary hides and how locally it can change. Omitted prescribed vocabulary, glossary setup and mandatory parallel drafts."
+
+[[upstreams]]
+repo = "https://github.com/swiftlang/swift-org-website"
+relation = "inspired"
+commit = "7c39808fcf6694055bc42db4a73293994cccab98"
+paths = ["documentation/api-design-guidelines/index.md"]
+license = "Apache-2.0"
+copyright = ""
+taken = "Judge clarity at the call site and reconsider designs that are hard to explain. Omitted Swift-specific naming rules."
+
+[[upstreams]]
+repo = "https://github.com/Kotlin/api-guidelines"
+relation = "inspired"
+commit = "2f1eec4daebb3fc48d44c701fcaaa23cd0d19996"
+paths = [
+  "docs/topics/api-guidelines-simplicity.md",
+  "docs/topics/api-guidelines-consistency.md",
+  "docs/topics/api-guidelines-predictability.md",
+]
+license = "Apache-2.0"
+copyright = "Copyright 2000-2023 JetBrains s.r.o. and Kotlin Programming Language contributors."
+taken = "Build on a small set of operations, check for exposed mutable state and compare defaults and argument shapes across related calls. Omitted Kotlin-specific compiler and library conventions."

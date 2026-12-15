@@ -1,0 +1,110 @@
+[
+  {
+    "query": "Which option would you recommend based only on these quoted prices and our budget?",
+    "should_trigger": true
+  },
+  {
+    "query": "which storage option would you recommend for our workload and why?",
+    "should_trigger": true
+  },
+  {
+    "query": "look at upstream guidance and what similar projects do. what would fit our repo best?",
+    "should_trigger": true
+  },
+  {
+    "query": "is it worth switching from monthly to annual billing given our cancellation rate?",
+    "should_trigger": true
+  },
+  {
+    "query": "help me weigh the train and bus options for the workshop and suggest one",
+    "should_trigger": true
+  },
+  {
+    "query": "should we stick with the built-in exporter or pay for a plugin?",
+    "should_trigger": true
+  },
+  {
+    "query": "check the installed version and upstream docs for this flag, then recommend whether to enable it",
+    "should_trigger": true
+  },
+  {
+    "query": "what do the official docs and the installed implementation actually say about the timeout?",
+    "should_trigger": false
+  },
+  {
+    "query": "can you verify if the release notes apply to our pinned version? cite sources",
+    "should_trigger": false
+  },
+  {
+    "query": "challenge the assumption that we need to sync files at all",
+    "should_trigger": true
+  },
+  {
+    "query": "explain why a cache miss takes longer than a hit",
+    "should_trigger": false
+  },
+  {
+    "query": "boil these meeting notes down to the one principle that matters",
+    "should_trigger": false
+  },
+  {
+    "query": "map out our components and who owns what",
+    "should_trigger": false
+  },
+  {
+    "query": "evaluate this arithmetic expression: (12 + 5) * 3",
+    "should_trigger": false
+  },
+  {
+    "query": "I already picked PostgreSQL. Update the compose file.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can we step back and rethink whether we even need a sync service?",
+    "should_trigger": true
+  },
+  {
+    "query": "your proposal seems overengineered. what would we build if we started today?",
+    "should_trigger": true
+  },
+  {
+    "query": "I suggested a weekly meeting but challenge the premise. What do we actually need?",
+    "should_trigger": true
+  },
+  {
+    "query": "Are we solving the right problem or just patching around our last decision?",
+    "should_trigger": true
+  },
+  {
+    "query": "take a fresh look at the architecture without assuming we need backward compatibility",
+    "should_trigger": true
+  },
+  {
+    "query": "wait, you lost me. why are you asking me to choose a retry policy now?",
+    "should_trigger": false
+  },
+  {
+    "query": "ok where are we with this plan, what’s been decided and what’s next?",
+    "should_trigger": false
+  },
+  {
+    "query": "why does a timeout not mean the server failed?",
+    "should_trigger": false
+  },
+  {
+    "query": "compare the two retry policies on cost and latency",
+    "should_trigger": true
+  },
+  {
+    "query": "review this diff for bugs and missing tests",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize the essential argument without critiquing it",
+    "should_trigger": false
+  },
+  {
+    "query": "interview me about my priorities one question at a time",
+    "should_trigger": false
+  }
+]

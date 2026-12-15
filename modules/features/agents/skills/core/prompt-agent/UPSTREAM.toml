@@ -1,0 +1,11 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "9169c92c5e536f285f006f878095963b4afc675e"
+paths = [
+  "skills/productivity/writing-for-agents/SKILL.md",
+  "skills/productivity/handoff/SKILL.md",
+]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Reference existing material by path or URL, flag changing state, redact sensitive details and make completion checkable. Omitted the session recap and suggested next skills."

@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+paths = ["skills/technical-writing/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Put warnings and prerequisites before the affected steps. Omitted sentence length targets and document categories."

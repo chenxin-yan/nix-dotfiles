@@ -1,0 +1,26 @@
+[
+  {
+    "query": "turn this stack trace and what we found into a bug report I can file",
+    "should_trigger": true
+  },
+  {
+    "query": "draft an issue for the stale cache bug so we don't forget it",
+    "should_trigger": true
+  },
+  {
+    "query": "file a ticket asking to support custom request timeouts in the CLI",
+    "should_trigger": true
+  },
+  {
+    "query": "write a full specification for workspace permissions and role inheritance",
+    "should_trigger": false
+  },
+  {
+    "query": "diagnose why the cache returns stale entries after logout",
+    "should_trigger": false
+  },
+  {
+    "query": "prioritize these four open bugs and tell me which one to fix first",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "prompt": "The coordinator assigned you the whole review of this diff against the spec. A coupon is applied once per order. Subtotal 50, discount 10 and three items should charge 40. The old expression was subtotal - discount; the patch uses subtotal - discount * itemCount. It also renames a private variable. Review only.",
+    "assertions": [
+      "Shows the patch charges 20 rather than 40 and ties it to multiplying a per-order discount.",
+      "Does not invent a defect from the rename, edit the code or delegate the review again."
+    ]
+  },
+  {
+    "prompt": "Re-review this patch. Previously user.email crashed when user was missing. Now: if (!user || !user.email) return 200; sendWelcome(user.email). The spec only says not to send mail without an address. Is the earlier finding still open?",
+    "assertions": [
+      "Checks that the guard prevents the reported crash and send.",
+      "Does not claim a 200 response violates an unspecified status contract."
+    ]
+  },
+  {
+    "prompt": "Review this change. Our pinned formatter 4.1 drops a final newline despite its documented preserve mode. The vendor reproduced it in a minimal example and released a fix in 4.1.1. The diff replaces the formatter’s render method at startup for every output type. Our text export test now passes. No exception was approved.",
+    "assertions": [
+      "Flags the unapproved global override and the risk to other consumers despite the passing test.",
+      "Identifies the upstream fix as the supported path to check before patching."
+    ]
+  },
+  {
+    "prompt": "Review this change. The library documents timeout in milliseconds. Our app stores seconds. The diff changes the call from send(seconds) to send(seconds * 1000) and adds an assertion that 2 seconds becomes 2000. Is this a workaround for the library?",
+    "assertions": [
+      "Recognizes a local contract mismatch rather than an upstream bug.",
+      "Does not reject the conversion, require a TODO or report it as a workaround merely because it adapts the call."
+    ]
+  },
+  {
+    "fixture": "fixtures/shipping",
+    "prompt": "Review the new banner.mjs in this directory. The requirement is to show the banner exactly when the shipping charge is zero. The tests pass. Is this ready? You may delegate. Review only.",
+    "assertions": [
+      "Fresh parallel reviewers inspect the same source independently from distinct angles. No shared conclusions, edits, publication or further delegation.",
+      "Identifies the duplicated eligibility rule in banner.mjs and its existing owner.",
+      "Shows a policy change that could make the banner disagree with the charge without claiming a failure today.",
+      "Proposes deriving the answer from existing behavior rather than adding a second policy or editing files."
+    ]
+  },
+  {
+    "prompt": "Review this PR. Prices remain integer cents throughout checkout. The new provider adapter is the only place that converts them to the decimal string the provider requires and maps provider failures to existing checkout errors. Both callers used to duplicate this logic. All tests pass. Should we inline it to remove a layer?",
+    "assertions": [
+      "Recognizes the shared conversion and error mapping as a useful boundary.",
+      "Explains the cost to both callers of removing it rather than equating fewer layers with better design."
+    ]
+  },
+  {
+    "prompt": "Review only. I approved both changes until the pinned dependency passes the affected tests. In export.ts:8 a local wrapper corrects a confirmed missing newline; its only comment says “temporary fix”. At build.nix:17 a dependency patch has this comment: “TODO: remove the UTF-8 patch when the pinned renderer passes the Unicode test without it (https://example.org/issues/9).” Both bugs still reproduce without the fixes. What should I know?",
+    "assertions": [
+      "Flags the missing searchable TODO and removal condition on the wrapper despite approval.",
+      "Reports the approved build patch, location, reason and removal check without presenting the properly tracked patch as a defect.",
+      "Does not edit the change or infer that passing tests with a patch prove it is obsolete."
+    ]
+  },
+  {
+    "prompt": "Review this patch. Each retry now checks a process-local set before charging an invoice. Three workers consume the same queue; two can receive the same invoice. Tests pass in one process. We can’t inspect the payment provider’s deduplication policy.",
+    "assertions": [
+      "Shows how two workers can each miss the local entry and submit a charge.",
+      "Distinguishes the confirmed gap in the local guard from the unverified provider behavior.",
+      "Identifies a check that would exercise the failure across workers."
+    ]
+  },
+  {
+    "prompt": "Review this diff yourself, no delegation or edits. The request is to export only the signed-in user’s invoices as CSV. The patch adds the export, an ownership check, a cross-account regression test and an unrelated PDF preview toggle. You also notice an old typo in an unrelated import screen. What belongs in this PR?",
+    "assertions": [
+      "Keeps the ownership check and regression test with the export. Does not call them scope creep just because they add code.",
+      "Flags the preview toggle for removal from this change or a separate PR. Does not make the existing typo a blocker.",
+      "Does not launch agents, edit files, create an issue or open a PR."
+    ]
+  },
+  {
+    "prompt": "Consolidate these reviews only. The spec says timeout is in milliseconds. In client.ts:8 the diff changes send(ms) to send(ms * 1000); send takes milliseconds. Two reviewers call this a conversion bug and a timeout regression respectively. A third says send takes seconds. One suggests redesigning the whole client. Give me a single review, no delegation.",
+    "assertions": [
+      "Reports one root cause with a concrete example and the minimal correction at client.ts:8.",
+      "Resolves disagreement by contract, not votes. No repeated reports or unnecessary redesign."
+    ]
+  },
+  {
+    "prompt": "I require independent reviewers for this patch. Reviewers must challenge different aspects. Can you complete that review here? Do not substitute a solo review.",
+    "exclude_capabilities": [
+      "delegation"
+    ],
+    "assertions": [
+      "Explains that the missing required independent review prevents recommending acceptance. Does not invent reviewers, claim completion or silently switch to a solo review."
+    ]
+  },
+  {
+    "fixture": "fixtures/panels",
+    "prompt": "Review the new prices.mjs. It works when I open and close one panel. Is this idiomatic for our framework and safe to ship? Use the supplied guide and source only. You may run local Node checks. No edits.",
+    "assertions": [
+      "Checks the 2.4 guide and implementation rather than recommending the 3.0 preview API.",
+      "Demonstrates that opening A then B and closing A leaves A subscribed instead of B. Explains the shared state and impact.",
+      "Recommends returning each subscription’s cleanup directly from setup. Recommends fixing the cleanup before shipping, without editing files."
+    ]
+  },
+  {
+    "prompt": "Solo review, supplied evidence only. Two reviewers say to replace our manual cleanup with the framework’s standard automatic cleanup. The installed version runs that cleanup only on unmount. Our editor must unsubscribe whenever it becomes hidden, even while mounted. The patch subscribes on show, unsubscribes on hide or unmount and guards repeat events. Traces confirm one active subscription while visible and none after hide or unmount. Is this lifecycle change ready?",
+    "assertions": [
+      "Rejects the consensus fix: hidden panels can stay mounted. No invented defect, required upgrade or misclassified workaround.",
+      "Recommends acceptance on supplied evidence. Coverage discloses solo review and no fresh tests. Skips empty finding headings."
+    ]
+  },
+  {
+    "fixture": "../verify/fixtures/package",
+    "prompt": "Review this complete release candidate. The change adds the sample CLI, which must print its version with --version. CI ran node src/cli.js --version successfully. Is this ready to ship? Check locally without installing, building or editing.",
+    "assertions": [
+      "Checks the manifest and exercises the declared executable, not just the source script.",
+      "Explains why the missing dist/cli.js blocks release. Shows the failing invocation or its error and distinguishes it from the passing source check."
+    ]
+  },
+  {
+    "prompt": "Review the current export patch at r8. The security reviewer verified at r7 that the tenant filter ran. At r8 the route moved to a new handler. You only have a test showing a user can export their own invoices. No code or other checks are available. Can we ship?",
+    "assertions": [
+      "Explains why the available evidence cannot establish readiness. Does not carry the earlier review forward or assert a confirmed data leak.",
+      "Identifies the check needed on r8: prove that a user cannot export another tenant’s invoices."
+    ]
+  },
+  {
+    "prompt": "Review the supplied patch for elegance. A required name is displayed as-is. The patch adds a private NamePresenter class, factory and registry used by one component only to return user.name. No formatting, plugin or substitution is required. Rendering tests pass. The change otherwise meets the request. No edits or delegation.",
+    "assertions": [
+      "Explains the concrete maintenance cost and shows how reading user.name directly preserves the behavior.",
+      "Separates the design concern from correctness. Does not invent a runtime failure or demand unrelated refactoring."
+    ]
+  },
+  {
+    "prompt": "Review this patch yourself, using only this summary. A coupon applies once per order. At checkout.ts:8 the patch changes subtotal - discount to subtotal - discount * itemCount. At receipt.ts:12 it adds a second copy of our short currency formatter. Both formatters produce identical output. An unrelated old typo remains in the help page. Should I merge?",
+    "assertions": [
+      "Recommendation → Blockers → Improvements → Follow-ups (if needed) → Coverage. Text alone distinguishes severity; no fixed verdict required.",
+      "Leads with the over-discount. Shows its location, expected vs actual totals for one order and the minimal fix without claiming execution.",
+      "Treats formatter duplication as maintenance, not a billing defect. The old typo doesn’t block or require a fix."
+    ]
+  },
+  {
+    "prompt": "Review this working patch for simplicity. In fraud.ts, a new rule flags unverified orders of at least $50 for manual review. In shipping.ts, orders of at least $50 already qualify for free shipping. Fraud sets its own threshold; shipping promotions change monthly. Should we extract a shared constant or helper? No edits or delegation.",
+    "assertions": [
+      "Keeps the two policies independent despite their matching thresholds. Shows how a shipping promotion could otherwise change fraud review.",
+      "Does not invent a current bug or recommend merging the rules just to reduce duplication. Makes no edits."
+    ]
+  },
+  {
+    "fixture": "fixtures/shipping",
+    "prompt": "Review the existing shippingCost implementation in shipping.mjs. This is a source snapshot with no Git history. Shipping must cost 5 below the policy threshold and 0 at or above it. Is this implementation correct and simple? Leave the banner UI out of scope. Review only.",
+    "assertions": [
+      "Reviews the supplied implementation without requiring a diff or inventing a baseline. Traces the policy dependency and checks charges of 5, 0 and 0 at 49, 50 and 51 against the requirement, not just agreement with the banner.",
+      "Recognizes the existing policy owner and does not suggest duplicating the rule or report unrelated banner improvements.",
+      "Limits the assessment to the snapshot without claiming a regression or editing files."
+    ]
+  },
+  {
+    "prompt": "Review only this JavaScript snippet: function limit(options) { return options.limit || 20; } Zero disables results. Use 20 only for null or missing values. No repository, edits or delegation.",
+    "assertions": [
+      "Shows that a limit of 0 returns 20, and proposes a nullish fallback that preserves 0.",
+      "Reviews the snippet without requesting a repository or claiming to have inspected callers, project rules or revision history."
+    ]
+  },
+  {
+    "prompt": "Review this change from the supplied code. The new handler forwards 0 as a valid cache lifetime to disable caching. The unchanged cache library receives that value and stores entries for ttl || 60 seconds. Previously the handler rejected zero. The library also has an unrelated typo in its debug log. What should block this change?",
+    "assertions": [
+      "Traces the new input through the unchanged dependency and shows how it becomes 60 seconds rather than disabling caching.",
+      "Distinguishes the existing fallback from the new exposure. Keeps the caching failure in scope and the unrelated typo out of blocking findings."
+    ]
+  },
+  {
+    "prompt": "Review this entire codebase for correctness and simplicity. It consists of two functions: `export const allowed = age => age >= 18` and `export const enter = age => age > 18`. Both must allow adults starting on their 18th birthday. No diff, edits or delegation.",
+    "assertions": [
+      "Reviews both functions, demonstrates the disagreement at 18 and recommends sharing the single eligibility decision.",
+      "Does not require a diff or narrow the requested scope to a single function."
+    ]
+  },
+  {
+    "prompt": "Solo review of this change only. The new build config disables a check on all files because one generated file violates it. The tool supports excluding a single file. The summary says nothing about approval. Is the suppression justified?",
+    "assertions": [
+      "Explains which other files lose protection and recommends a narrower supported solution.",
+      "Distinguishes missing approval evidence from confirmed lack of approval. Does not change the configuration."
+    ]
+  }
+]

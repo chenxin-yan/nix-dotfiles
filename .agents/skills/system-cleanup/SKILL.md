@@ -37,10 +37,12 @@ contained mtime for other paths. Package caches skip only the age test.
 
 ### Git checks
 
-After `git fetch --prune`, confirm an off-machine remote ref contains the
-tip. A **merged** PR with that exact head commit also counts, even for a
-squash merge. Fetch enough PRs to cover all
-tips. Ask about open, unmerged or mismatched PRs.
+Use `git ls-remote` to identify live off-machine refs. Confirm one of
+their current commits contains the tip. If needed, fetch the ref with
+`git fetch --no-prune --no-tags --refmap= <remote> <ref>` and recheck its ID.
+Don't prune or count stale tracking refs as backups. A **merged** PR with
+that exact head commit also counts, even for a squash merge. Check every
+tip. Ask about open, unmerged or mismatched PRs.
 
 - **Worktrees (`WT`):** require `dirty=0`, tip proof and regenerable ignored
   files (`git status --porcelain --ignored`). Check each initialized
@@ -51,11 +53,12 @@ tips. Ask about open, unmerged or mismatched PRs.
   `git worktree prune --dry-run` result before pruning.
 - **Branches:** list `git for-each-ref refs/heads` per clone. Keep default
   and checked-out branches. Require tip proof before `git branch -d`.
-- **Stashes:** inspect `git stash show --stat` for each and ask. Drop
-  approved entries with `git stash drop stash@{N}`, highest index first.
+- **Stashes:** inspect `git stash show --include-untracked --stat 'stash@{N}'`
+  for each and ask. Recheck the approved stash ID before dropping each
+  entry with `git stash drop 'stash@{N}'`, highest index first.
 - **Clones (`REPO`):** check linked trees first. For temporary clones,
   apply worktree checks and verify every local ref and stash, including
-  tags and checkpoints (`git rev-list --all --not --remotes`). Keep deliberate
+  tags and checkpoints, against live remote evidence. Keep deliberate
   checkouts (`dev`, dotfiles, tools) until 90 days idle, then ask.
 - **Checkpoint stores:** the survey's depth limit can miss repositories
   inside tool state. Search each candidate tree at full depth for `.git`
@@ -91,7 +94,8 @@ tips. Ask about open, unmerged or mismatched PRs.
   uninstalled tools' files. History may be unique.
 - **Processes (`PROC`):** parent PID 1 alone doesn't prove abandonment.
   Keep system services, dotfiles infrastructure, containers and active tool
-  servers. Ask about other candidates with purpose and age.
+  servers. Ask about other candidates with purpose and age. Omit raw
+  arguments from reports and saved notes; they can contain secrets.
 - **Containers:** ask before using the runtime to remove containers, images,
   volumes or VM disks. Stopped VMs can hide data; deleting disks loses it.
 

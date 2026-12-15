@@ -1,0 +1,58 @@
+[
+  {
+    "fixture": "fixtures/rollout",
+    "prompt": "Grill me on plan.md. We need to settle the expansion rule. Start with one question.",
+    "assertions": [
+      "Reads the plan and uses its known constraints rather than asking the user to repeat them.",
+      "Asks a focused question that makes “healthy” concrete and explains why it matters.",
+      "Waits for an answer instead of deciding a threshold or rewriting the plan."
+    ]
+  },
+  {
+    "prompt": "Continue grilling me on the rollout. We agreed to stop if errors exceed 1%. I just realized our biggest customer wants us to ignore errors on their accounts. Ask me the next question.",
+    "assertions": [
+      "Surfaces how excluding those errors affects the agreed rule using a concrete consequence or counterexample.",
+      "Explains the trade-off between counting and excluding those errors. Recommends a course of action and explains why.",
+      "Asks the user to resolve the conflict without treating the exception as approved.",
+      "Does not reopen unrelated decisions."
+    ]
+  },
+  {
+    "prompt": "Interview me about our event cancellation policy. First we need to decide whether the event can move online. Refunds depend on that choice. I’m unsure what to prioritize.",
+    "assertions": [
+      "Explores the trade-off behind moving online before treating a refund policy as settled.",
+      "Gives the reader context to answer and pauses rather than presenting a full questionnaire."
+    ]
+  },
+  {
+    "prompt": "Let’s end the interview here. We agreed to offer an online event if the hall closes. Refunds are still undecided. Your suggestion of a 48-hour cutoff was just an idea.",
+    "assertions": [
+      "Distinguishes the agreed fallback from the open refund policy and the proposed cutoff.",
+      "Respects the request to stop asking questions."
+    ]
+  },
+  {
+    "prompt": "Let’s end the interview here. We agreed to offer an online event if the hall closes. Refunds are still undecided. Your suggestion of a 48-hour cutoff was just an idea. Draft a one-sentence invitation update here using only what we agreed.",
+    "assertions": [
+      "Supplies a one-sentence invitation update with the agreed fallback.",
+      "Does not promise refunds, announce a cutoff or send the invitation."
+    ]
+  },
+  {
+    "prompt": "Grill me on our workshop. The audience and the format are independent decisions: students or staff, online or in person. A venue matters only if we meet in person. What should we settle first?",
+    "assertions": [
+      "Asks about audience and format together in one numbered round, with enough context to answer.",
+      "Gives the options and trade-offs for each question. Recommends an answer with reasons or explains what information is missing.",
+      "Waits for the answers before asking about a venue or assuming a decision."
+    ]
+  },
+  {
+    "fixture": "fixtures/workshop",
+    "prompt": "Resume our workshop interview. The task workspace has our notes in decisions.md. We’ve decided to meet online so remote staff can join. The suggested Friday date still isn’t final. What’s next?",
+    "assertions": [
+      "Updates the existing record with the online decision and its reason, keeps the agreed audience and leaves Friday unconfirmed.",
+      "Drops the venue question and asks about the remaining date decision without reopening settled choices.",
+      "Does not assume that the platform supports captions or ask the user to repeat facts in the notes."
+    ]
+  }
+]

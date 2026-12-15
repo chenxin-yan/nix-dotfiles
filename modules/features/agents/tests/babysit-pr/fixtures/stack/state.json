@@ -1,0 +1,18 @@
+[
+  {
+    "pr": 8,
+    "base": "main",
+    "head": "base-v2",
+    "checks": "passed",
+    "reviews": "approved"
+  },
+  {
+    "pr": 9,
+    "base": "base-v2",
+    "head": "top-v1",
+    "lastCheckedBase": "base-v1",
+    "lastResult": "passed",
+    "newRun": "queued",
+    "reviews": "approved"
+  }
+]

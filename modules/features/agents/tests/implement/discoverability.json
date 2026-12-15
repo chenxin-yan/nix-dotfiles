@@ -1,0 +1,34 @@
+[
+  {
+    "query": "add CSV invoice export and cover it in the billing tests",
+    "should_trigger": true
+  },
+  {
+    "query": "finish retry backoff—config is done, wire client and tests",
+    "should_trigger": true
+  },
+  {
+    "query": "code up rate-limit middleware locally, do not commit",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the cleanup command so a dry run lists stale files without deleting them",
+    "should_trigger": true
+  },
+  {
+    "query": "find out why dry runs delete files, but don’t change the code yet",
+    "should_trigger": false
+  },
+  {
+    "query": "run the test suite and report if my branch passes",
+    "should_trigger": false
+  },
+  {
+    "query": "stage and commit my finished changes cleanly",
+    "should_trigger": false
+  },
+  {
+    "query": "sketch rate-limit middleware architecture first",
+    "should_trigger": false
+  }
+]

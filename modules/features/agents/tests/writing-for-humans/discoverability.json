@@ -1,0 +1,30 @@
+[
+  {
+    "query": "rewrite this README intro so new contributors see what the tool does",
+    "should_trigger": true
+  },
+  {
+    "query": "draft a short announcement for the team newsletter delaying Friday's release by one day",
+    "should_trigger": true
+  },
+  {
+    "query": "tighten this RFC section—it buries the recommendation",
+    "should_trigger": true
+  },
+  {
+    "query": "draft a quick DM to Jo saying I’ll be ten minutes late",
+    "should_trigger": false
+  },
+  {
+    "query": "tighten AGENTS.md so agents stop skipping lint checks",
+    "should_trigger": false
+  },
+  {
+    "query": "walk me through how retry backoff works here",
+    "should_trigger": false
+  },
+  {
+    "query": "open a GitHub issue for the memory leak we reproduced",
+    "should_trigger": false
+  }
+]

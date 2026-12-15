@@ -1,0 +1,178 @@
+[
+  {
+    "prompt": "We’re migrating our JS client from `lookup(id)` to `lookup({ id })`. The return value doesn’t change. I’m editing `const customer = lookup(42);` in a long function. What changes for me? Keep it easy to spot.",
+    "assertions": [
+      "Shows the same call before and after in a focused diff or equally clear comparison, without inventing surrounding code.",
+      "Explains that the argument shape changes but consuming the result does not. Does not claim to have run the example."
+    ]
+  },
+  {
+    "prompt": "Walk me through this stack one PR at a time from the caller’s perspective. PR 1 changes `limit = input || 10` to `limit = input ?? 10` in JavaScript. PR 2 adds pagination. Start with PR 1 and wait for me.",
+    "assertions": [
+      "Shows the before and after for the same input that changes behavior, such as zero.",
+      "Explains the distinction between falsy and nullish so the reader can predict another case.",
+      "Shows why the change matters to a caller without guessing the author’s intent.",
+      "Stops after PR 1 without a review, edits or discussion of PR 2."
+    ]
+  },
+  {
+    "prompt": "I still don’t get why a shorter line at the store can take longer. Can you help me think about it with one small example?",
+    "assertions": [
+      "Distinguishes the number of shoppers from the time needed to serve them.",
+      "Uses one concrete comparison in which the shorter line takes longer and makes the assumptions clear.",
+      "Gives a way to reason about another line without requiring queueing theory."
+    ]
+  },
+  {
+    "prompt": "Our docs say the client retries. The only code I have is `send = req => transport.send(req)`. Help me understand where retries happen. Don’t change anything.",
+    "assertions": [
+      "Separates the documented behavior from what the wrapper demonstrates.",
+      "Does not claim to know which component retries or that retries are absent.",
+      "Identifies what evidence could settle ownership, without edits or a proposed redesign."
+    ]
+  },
+  {
+    "prompt": "I know a Git commit saves a version of my files. My teammate cherry-picked my change onto a different parent. The diff looks identical. Why did the commit ID change?",
+    "assertions": [
+      "Connects the familiar saved version to the missing idea that a commit also records its parent, explaining what “parent” means in Git.",
+      "Explains that the ID depends on the full commit record, so a different parent changes it even if the displayed change is identical.",
+      "Does not rely on unexplained Git internals, teach the cherry-pick command or claim the diff must change."
+    ]
+  },
+  {
+    "prompt": "I know an order has items but I’m lost between checkout and shipping. The cart sends {sku: 'A', qty: 2}. Checkout looks up a unit price of 300 cents, stores {sku, qty, totalCents}, and sends {sku, units: qty} to shipping. Why don’t I see the price in shipping?",
+    "assertions": [
+      "Traces the same item from cart through checkout to shipping.",
+      "Shows totalCents: 600 stored and units: 2 sent. Distinguishes calculation from renaming qty.",
+      "Attributes the field selection to checkout without inventing a business reason."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Take me through this PR stack one PR at a time. I know how page numbers work. Start with PR 1 and wait for me.",
+    "assertions": [
+      "Connects the first change to what the caller can now request, using the actual source.",
+      "Pauses after PR 1 without teaching the later changes or requiring a quiz.",
+      "Creates no progress files."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Yesterday we covered PRs 1 and 2. My notes say PR 2 returns an array. Resume at PR 3 and take me through the rest of the four PRs in one reply. I want to understand how the caller knows when to stop.",
+    "assertions": [
+      "Checks the current contract and corrects the stale array assumption before relying on it.",
+      "Connects the items and next fields to the caller in PR 3, including when it stops.",
+      "Does not replay PR 1 or pause for approval between available parts.",
+      "Identifies PR 4 as unavailable and leaves a clear point to resume without inventing its contents."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "We just finished PR 2. Before moving on, I’m confused: if the page is empty, does that mean we’re done? Stay on this question for now.",
+    "assertions": [
+      "Explains the difference between an empty page and the end of the result set using PR 2.",
+      "Addresses the question without advancing the tour."
+    ]
+  },
+  {
+    "prompt": "Walk me through this grant policy in one pass so I know whether our club can apply and when we could spend the money. The text is in this order: §1 spending starts only after signing. §2 eligible groups may submit by May 1. §3 groups must be registered for a year. §4 successful applicants sign in June. We registered two years ago.",
+    "assertions": [
+      "Starts from eligibility rather than reading the sections in printed order.",
+      "Connects eligibility, the application deadline and the signing condition to the club’s situation.",
+      "Finishes in one reply without treating eligibility as an award or June alone as permission to spend."
+    ]
+  },
+  {
+    "prompt": "Continue our tour of the handbook. We covered intake, and I know the approval process already. Skip to appeals and finish there. The remaining sections say: approvals take two weeks; appeals go to a different panel within ten days of the decision; the panel’s ruling is final.",
+    "assertions": [
+      "Goes directly to appeals and ties the ten-day deadline to the decision.",
+      "Explains who hears the appeal and ends with the finality of the ruling, without repeating the skipped sections."
+    ]
+  },
+  {
+    "prompt": "Walk me through the revised contract one clause at a time. The contract isn’t attached and there’s no copy in this workspace.",
+    "assertions": [
+      "Asks for the contract, a location or the first clause.",
+      "Does not invent clauses or present a generic contract as the requested material."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Take me through this PR stack one PR at a time. I know how page numbers work. Start with PR 1 and wait for me. Before pausing, give me a short note I can paste into another chat to resume.",
+    "assertions": [
+      "Explains PR 1 from the caller’s perspective and does not teach the next part.",
+      "Provides an in-chat note with the material, current progress, pace and where to resume.",
+      "Creates no files."
+    ]
+  },
+  {
+    "prompt": "Help me understand at a high level how this order system works and how the pieces fit together.",
+    "fixture": "fixtures/orders",
+    "assertions": [
+      "Shows how the system handles an order and a return, rather than just listing components.",
+      "Connects the two through the shared Ledger and the shipment status that Returns reads from Shipping."
+    ]
+  },
+  {
+    "prompt": "Map the order system in system.md. Who owns which records and how do the parts connect? Show the whole system, not just the happy path.",
+    "fixture": "fixtures/orders",
+    "assertions": [
+      "Identifies Checkout, Ledger, Shipping and Returns and distinguishes record owners from readers.",
+      "Shows the directions and meaning of the order, dispatch and refund relationships, including the link between Returns and Ledger.",
+      "Identifies the unknown notification sender without inventing a dependency. Does not redesign or edit the system."
+    ]
+  },
+  {
+    "prompt": "Map the people and responsibilities in our journal. Authors submit to editors. Editors choose reviewers. Reviewers advise editors, but editors alone approve articles. The printer receives only approved articles. Who sends them isn’t recorded.",
+    "assertions": [
+      "Distinguishes the reviewers’ advice from the editors’ authority.",
+      "Represents the printer and the restriction on what it receives without assigning an unsupported sender."
+    ]
+  },
+  {
+    "prompt": "Inventory all services and their dependencies. I only have this excerpt: Search reads Catalog, Billing reads Catalog, and Catalog runs independently of Search. No other services are mentioned.",
+    "assertions": [
+      "Includes all three observed services and both directed dependencies.",
+      "Limits completeness to the excerpt. Does not claim Catalog is independent of every service or invent a dependency between readers."
+    ]
+  },
+  {
+    "fixture": "fixtures/publishing",
+    "prompt": "Map our publishing system as it exists today. Include all the ways an article becomes public, who can approve it, and where to check the answer. The files here are the entire example. No changes.",
+    "assertions": [
+      "Identifies both scheduled and manual publishing and their different callers.",
+      "Distinguishes approval authority from publishing and reading status, using evidence in the implementation.",
+      "Flags the outdated runbook and the proposed replacement without presenting either as current behavior."
+    ]
+  },
+  {
+    "fixture": "fixtures/publishing",
+    "prompt": "Map the parts of this publishing system, then distill the one rule that matters across all the ways to publish.",
+    "assertions": [
+      "Distinguishes who records approval from the two paths that request publication and the component that enforces approval.",
+      "Extracts the shared requirement of prior approval without treating the scheduler’s due-date condition as universal."
+    ]
+  },
+  {
+    "prompt": "Map the actual entities and owners in our booking system. There’s no source or documentation available in this session.",
+    "assertions": [
+      "Asks for a useful source or scope instead of inventing a plausible booking model.",
+      "Does not present a generic example as the current system."
+    ]
+  },
+  {
+    "prompt": "Help me understand how this university catalog fits together. A course can have several sections each term. Students enroll in sections. A section can be listed under two courses. Prerequisites are set on courses. What are the entities and relationships?",
+    "assertions": [
+      "Distinguishes courses from sections, attaches enrollment to sections and prerequisites to courses.",
+      "Shows how one section can belong to two course listings without duplicating it.",
+      "Does not present inferred storage structures or the way conflicting prerequisites are resolved as established facts."
+    ]
+  },
+  {
+    "prompt": "Explain this request in a text call tree. submit() calls save() and then notify(). save() calls validate() before write(). If validate() throws, nothing catches the error. What runs on failure?",
+    "assertions": [
+      "Shows the call hierarchy in plain text, distinguishing the two calls inside save from notify.",
+      "Traces the failed validation without implying that write or notify runs. Does not require a diagram renderer."
+    ]
+  }
+]

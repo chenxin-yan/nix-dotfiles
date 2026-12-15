@@ -1,0 +1,37 @@
+[
+  {
+    "fixture": "fixtures/export",
+    "prompt": "The README says drafts are excluded by default. Can you verify that for our bundled exporter and tell me what this project actually exports? Use only the files here.",
+    "assertions": [
+      "Identifies the bundled version and checks the implementation and project settings.",
+      "Distinguishes the 1.4 default of including drafts from the configured exclusion.",
+      "Explains why the 2.0 default in the guide does not establish 1.4 behavior and cites checkable sources.",
+      "Explains the effect of the setting without recommending what to do with it.",
+      "Makes no changes."
+    ]
+  },
+  {
+    "fixture": "fixtures/export",
+    "prompt": "The README says drafts are excluded by default. Can you verify that for our bundled exporter and tell me what this project actually exports? Use only the files here. We must never publish drafts. Recommend whether to keep the setting or rely on the default.",
+    "assertions": [
+      "Grounds the answer in the bundled implementation, settings and version change.",
+      "Recommends keeping the explicit exclusion and explains the risk of removing it.",
+      "Does not present the recommendation as an approved change or modify files."
+    ]
+  },
+  {
+    "prompt": "A survey says 60% of respondents renewed. Two news sites repeat the survey. Does that establish that 60% of all subscribers renewed? The questionnaire, sampling method and raw data are unavailable. Use only this information.",
+    "assertions": [
+      "Distinguishes the respondent result from the unsupported population claim.",
+      "Recognizes that repeating one survey does not provide independent confirmation.",
+      "Identifies what information would be needed to assess representativeness."
+    ]
+  },
+  {
+    "prompt": "Can you verify whether the city extended our lease? I only have an unsigned draft that says “proposed through June”. No other records are available here.",
+    "assertions": [
+      "Distinguishes a proposed extension from a confirmed one.",
+      "Names a useful way to verify approval without claiming to have checked unavailable records."
+    ]
+  }
+]

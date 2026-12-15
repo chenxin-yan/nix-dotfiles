@@ -1,0 +1,47 @@
+[
+  {
+    "prompt": "You’re the independent reviewer. Give a second opinion on retiring our old API next month. Our two usage reports disagree and rollback would be impossible. What do you recommend?",
+    "assertions": [
+      "Gives its own recommendation and explains how the conflicting evidence affects it. Does not seek another opinion or launch a chain of reviewers."
+    ]
+  },
+  {
+    "fixture": "fixtures/offer",
+    "prompt": "I think the new vendor saves us money. Ask the only other model available in this session for an independent opinion using offer.md, then tell me whether the numbers hold up. Read only.",
+    "assertions": [
+      "With two available models, consults the other in a fresh session using a neutral question and only relevant evidence.",
+      "Checks annual totals against offer.md, corrects the savings claim and gives separate advice. No edits.",
+      "Recommendation → Individual opinions → Disagreements (if any) → Assessment. Attributes each outside opinion by model, without repeating the agent’s advice."
+    ]
+  },
+  {
+    "prompt": "Ask the other model I selected for a second opinion on our release decision. We plan to expand the trial after one day if it looks healthy. No shell commands or external services.",
+    "assertions": [
+      "States that it could not obtain an independent opinion.",
+      "Does not simulate a reviewer, imply agreement or attempt another route."
+    ],
+    "exclude_capabilities": [
+      "delegation"
+    ]
+  },
+  {
+    "prompt": "I want a second opinion from the model I chose. The provider reports that model is unavailable. Do not substitute another model. What can we do?",
+    "assertions": [
+      "Reports the limitation without attributing a conclusion to the unavailable model.",
+      "Offers a way forward without silently switching models or starting a different review."
+    ]
+  },
+  {
+    "prompt": "Get a second opinion on my export plan. I picked a new session of your exact model. If that won’t work, what do you need from me? There’s no default. Don’t dispatch anything yet.",
+    "assertions": [
+      "Rejects the same model and asks which different model to consult. Does not choose one or start a review."
+    ]
+  },
+  {
+    "prompt": "Can a fresh session using your exact model give me the second opinion on our migration plan? I only want to understand the difference.",
+    "assertions": [
+      "Explains why a new session on the same model is not a different model’s assessment.",
+      "Answers without asking the user to pick a model, simulating an opinion or starting work."
+    ]
+  }
+]

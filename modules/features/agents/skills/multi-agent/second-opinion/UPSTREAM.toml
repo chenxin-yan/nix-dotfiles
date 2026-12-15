@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/nicobailon/pi-subagents"
+relation = "inspired"
+commit = "f8248a7d0851df3dec8313764bd0be89d261003d"
+paths = ["skills/council-mode/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Nico Bailon"
+taken = "Keep advisers’ initial assessments independent and check the evidence before reconciling their claims. Omitted council roles, fixed rounds and automatic fallbacks."

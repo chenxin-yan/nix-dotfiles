@@ -1,0 +1,30 @@
+[
+  {
+    "query": "hitting context limits—wrap up this migration for a fresh session",
+    "should_trigger": true
+  },
+  {
+    "query": "summarize where debugging stands so another agent can take over",
+    "should_trigger": true
+  },
+  {
+    "query": "pausing today; leave a continuation note for tomorrow",
+    "should_trigger": true
+  },
+  {
+    "query": "write a prompt for a reviewer to check the release notes",
+    "should_trigger": false
+  },
+  {
+    "query": "I lost the thread—where are we and what's next?",
+    "should_trigger": false
+  },
+  {
+    "query": "draft a weekly release status email for my manager",
+    "should_trigger": false
+  },
+  {
+    "query": "draft a self-contained task prompt I can paste into a fresh agent to migrate these tests",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[[upstreams]]
+repo = "https://github.com/nicobailon/visual-explainer"
+relation = "inspired"
+commit = "916b21212eac7ed002d00ef5dd12695099775521"
+paths = ["plugins/visual-explainer/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2025 Nico Bailon"
+taken = "Give each figure a point, label what connections do and show changes against a stable layout. Omitted the rendering kit, mandatory page format and automatic table conversion."
+
+[[upstreams]]
+repo = "https://github.com/owainlewis/agent-skills"
+relation = "inspired"
+commit = "766699ec03f4a7dd7b4ca2f7961c8162b66723dd"
+paths = ["skills/explain-visually/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Owain Lewis\nCopyright (c) 2026 Lauren Tan"
+taken = "Place context beside the visual, keep controls purposeful and check responsive, accessible standalone HTML. Made HTML a fallback rather than the required output."

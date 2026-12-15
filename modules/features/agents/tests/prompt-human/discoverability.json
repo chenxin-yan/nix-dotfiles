@@ -1,0 +1,34 @@
+[
+  {
+    "query": "slack my colleague Alex and ask if he can review the PR today",
+    "should_trigger": true
+  },
+  {
+    "query": "help me reply in this thread without sounding annoyed",
+    "should_trigger": true
+  },
+  {
+    "query": "draft a quick DM to Jo saying I’ll be ten minutes late",
+    "should_trigger": true
+  },
+  {
+    "query": "tell the group chat I can cover the morning shift",
+    "should_trigger": true
+  },
+  {
+    "query": "draft an email to the supplier about the new invoice",
+    "should_trigger": false
+  },
+  {
+    "query": "write the release announcement for our changelog",
+    "should_trigger": false
+  },
+  {
+    "query": "write a task prompt for another agent to check the migration",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize the discussion in this Slack channel",
+    "should_trigger": false
+  }
+]

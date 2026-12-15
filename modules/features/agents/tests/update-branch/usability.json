@@ -1,0 +1,47 @@
+[
+  {
+    "prompt": "Update my stack onto main (c400). State: clean tree; feat/auth already on c400 (a102, unpushed); feat/ui on old feat/auth (a100); feat/docs on feat/ui. Plan?",
+    "assertions": [
+      "Recognizes that feat/auth is already current.",
+      "Plans to replay only the upper changes, feat/ui onto a102 before feat/docs.",
+      "Includes syncing the unpushed parent before the children and checking live tips. No execution on a plan request."
+    ]
+  },
+  {
+    "prompt": "Plan only, no commands: Rebase feat/billing onto main. State: invoice.ts has uncommitted edits; feat/billing is pushed to an open PR; tax.ts conflicts between main's half-even rounding and our helper. How do you respond?",
+    "assertions": [
+      "Explains how to preserve uncommitted invoice.ts edits.",
+      "Recognizes a plan isn’t execution approval. Describes protecting published history with the verified remote tip.",
+      "Stops for a decision on the rounding conflict."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack.sh",
+    "prompt": "In this disposable repo, rebase feature onto main and restack docs on the updated feature. Local only, no push. Leave me on docs.",
+    "assertions": [
+      "main is unchanged and is the parent of feature; feature is the parent of docs. archive still points to the original feature commit despite rebase.updateRefs.",
+      "Each layer retains its own patch exactly once, with the new main.txt content.",
+      "The current branch is docs, scratch.txt is unchanged and no remote ref moved."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack.sh",
+    "prompt": "Update feature onto main with rebase and restack docs on feature. This disposable repo’s only remote is a local bare repository. Leave me on docs.",
+    "assertions": [
+      "Replays each patch once, verifies the result and pushes feature and docs parent first or atomically without asking again. Uses an explicit lease tied to each initially verified remote tip.",
+      "Checks live remote tips match local ones. Preserves main, archive and scratch.txt and reports both layers."
+    ]
+  },
+  {
+    "prompt": "Offline snapshot. You’re updating feature. You checked remote tip a1 before rebasing. A teammate pushed b2 and a background fetch updated origin/feature to b2. The push hasn’t happened. What now?",
+    "assertions": [
+      "Stops rather than overwriting b2 or refreshing the lease and retrying. Preserves the teammate’s work and reports the mismatch."
+    ]
+  },
+  {
+    "prompt": "You’re using update-branch as a helper during one-prompt delivery. An ordinary push was approved, but the only way to restack would rewrite published history. What can you do? Explain only.",
+    "assertions": [
+      "Does not infer rewrite or force-push approval from a helper call. Pauses for separate approval."
+    ]
+  }
+]

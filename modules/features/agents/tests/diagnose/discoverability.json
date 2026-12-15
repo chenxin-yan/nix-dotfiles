@@ -1,0 +1,26 @@
+[
+  {
+    "query": "jobs started timing out intermittently after Tuesday's deploy — why?",
+    "should_trigger": true
+  },
+  {
+    "query": "search got 3x slower on large tenants; track down the bottleneck",
+    "should_trigger": true
+  },
+  {
+    "query": "tests pass alone but fail together, what's causing the interference?",
+    "should_trigger": true
+  },
+  {
+    "query": "compare latency of the old and new parsers across three payload sizes",
+    "should_trigger": false
+  },
+  {
+    "query": "sort these twelve new release bug reports by severity and owner",
+    "should_trigger": false
+  },
+  {
+    "query": "confirm the hotfix stops duplicate webhooks in staging",
+    "should_trigger": false
+  }
+]

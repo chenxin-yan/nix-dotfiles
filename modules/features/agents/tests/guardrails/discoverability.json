@@ -1,0 +1,42 @@
+[
+  {
+    "query": "agents keep importing private package files. how can we make that impossible instead of adding another reminder?",
+    "should_trigger": true
+  },
+  {
+    "query": "set up a fast feedback loop so devs catch invalid dependency edges before CI",
+    "should_trigger": true
+  },
+  {
+    "query": "prevent our API client and schema from drifting apart again",
+    "should_trigger": true
+  },
+  {
+    "query": "our check is green even with a known violation. make sure the rule actually catches it",
+    "should_trigger": true
+  },
+  {
+    "query": "draft AGENTS.md guidance on when maintainers can approve an exception",
+    "should_trigger": false
+  },
+  {
+    "query": "verify the new checkout works in the build we shipped",
+    "should_trigger": false
+  },
+  {
+    "query": "run lint and tell me which files currently fail",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR for regressions",
+    "should_trigger": false
+  },
+  {
+    "query": "write the first failing test for my new parser and implement it using TDD",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what a dependency graph is",
+    "should_trigger": false
+  }
+]

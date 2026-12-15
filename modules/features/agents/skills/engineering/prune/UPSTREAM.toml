@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/caldoai/skills"
+relation = "inspired"
+commit = "d5b68dace378219890d821adb3685538e2c69b04"
+paths = ["skills/untangle-codebase/SKILL.md", "skills/prune-tests/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Maze"
+taken = "Check whether layers serve a purpose, retain useful explanations and preserve behavioral coverage while pruning tests last. Omitted automatic repository-wide refactoring and blanket deletion rules."

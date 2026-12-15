@@ -1,0 +1,26 @@
+[
+  {
+    "query": "turn these notes into offline sync requirements and acceptance",
+    "should_trigger": true
+  },
+  {
+    "query": "write a per-tenant rate limit spec before building",
+    "should_trigger": true
+  },
+  {
+    "query": "tighten this draft spec and flag whats open",
+    "should_trigger": true
+  },
+  {
+    "query": "grill me on billing assumptions for edge cases",
+    "should_trigger": false
+  },
+  {
+    "query": "design the rate-limit API contract and schema",
+    "should_trigger": false
+  },
+  {
+    "query": "file a bug ticket for broken webhook retries",
+    "should_trigger": false
+  }
+]

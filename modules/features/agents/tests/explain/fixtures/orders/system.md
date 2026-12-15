@@ -1,0 +1,1 @@
+Checkout owns orders and asks Ledger to record payments. Ledger owns payments and refunds. Checkout sends Shipping an order ID and address for dispatch. Shipping owns shipments and reads order status from Checkout. Returns owns return requests, reads shipment status from Shipping, and asks Ledger for a refund. Customers receive email updates; the sender is not documented.

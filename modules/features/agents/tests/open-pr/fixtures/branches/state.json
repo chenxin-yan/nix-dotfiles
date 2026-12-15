@@ -1,0 +1,11 @@
+{
+  "repo": "example/project",
+  "current": "feat/export",
+  "target": "main",
+  "branchParent": "feat/auth",
+  "unmergedParentCommits": 6,
+  "unstaged": [
+    "export.ts"
+  ],
+  "openPRs": []
+}

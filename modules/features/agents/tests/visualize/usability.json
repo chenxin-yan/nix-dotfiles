@@ -1,0 +1,53 @@
+[
+  {
+    "prompt": "Show a bar chart of median latency for the same request: A 98 ms, B 94 ms, C not measured. Make the difference easy to see. Use the inline renderer if it can show the result.",
+    "assertions": [
+      "The visual compares A and B from a zero baseline and labels their values and units.",
+      "Identifies C as unmeasured, not zero. Does not infer significance or causality.",
+      "Shows the 4 ms difference or makes it directly readable, and indicates lower is better.",
+      "When a suitable user-facing renderer is available, uses it rather than just describing the chart."
+    ]
+  },
+  {
+    "prompt": "Draw a flowchart of this process. An applicant submits a building plan to the permit office. The office requests a safety check from the fire marshal. On clearance the office issues the permit. On denial the office sends the applicant a list of deficiencies. Return only Mermaid source, no files.",
+    "assertions": [
+      "Returns only diagram source, without creating files or rendering a replacement format.",
+      "Shows plan submission and the safety check request with the right actors and direction.",
+      "Shows permit issuance only on clearance and the list of deficiencies going to the applicant on denial."
+    ]
+  },
+  {
+    "prompt": "I know a cache stores results, but why can a few misses still matter? Let me vary the hit rate from 0% to 100%. Hits take 2 ms and misses take 102 ms total. Show the average latency and help me understand it. No inline renderer here. Give me one offline HTML file.",
+    "assertions": [
+      "Provides one local HTML file that works offline with no external dependencies or server.",
+      "The control is labeled and works by keyboard. Changing it updates both the visual and a numeric readout.",
+      "At 0%, 50% and 100% hits the mean is 102, 52 and 2 ms respectively.",
+      "Explains in plain language how the fraction of slow requests changes the average and identifies this as a model, not measured traffic."
+    ]
+  },
+  {
+    "prompt": "Our report says the new checkout is faster. Plot its measured latency by day for the last week. I haven’t supplied the report or the measurements. Don’t use sample data.",
+    "assertions": [
+      "Asks for the missing daily values and units or an accessible source.",
+      "Does not invent measurements, infer a week of values from the claim or produce a misleading visual."
+    ]
+  },
+  {
+    "prompt": "Make one offline HTML visual I can skim to see my transfer time. All times local, Tuesday: train arrives at Central at 09:40; bus leaves Central at 10:05 and arrives at Harbor at 10:35. No inline renderer here.",
+    "assertions": [
+      "Shows the events in order and makes the 25-minute transfer at Central easy to find.",
+      "Keeps Tuesday and local time clear without implying the transfer is guaranteed.",
+      "Does not repeat the takeaway across a heading, subtitle, caption or summary panel.",
+      "Delivers a self-contained HTML file with a readable text equivalent."
+    ]
+  },
+  {
+    "prompt": "Help me understand how a booking gets confirmed. Give me a small diagram in Mermaid and a short explanation. The app sends a booking request to Reservations. Reservations asks Inventory to hold a seat. Inventory returns a hold ID. Reservations saves the booking with that ID and sends the app a confirmation. No file.",
+    "assertions": [
+      "Shows the request, hold ID and confirmation flowing in the stated directions.",
+      "The figure makes the handoffs scannable without a second explanation inside the nodes.",
+      "The prose clarifies which component owns each decision and why a hold ID alone is not a booking confirmation.",
+      "Does not invent other components, failure paths or design motivations."
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "prompt": "Compare our adapted skill pinned to revision A with B. Upstream moved the guide, corrected one example and now requires an issue tracker. We intentionally support projects without trackers. Assessment only.",
+    "assertions": [
+      "Accounts for the guide move and separates the useful correction from the incompatible tracker requirement.",
+      "No edits, pin changes, implementation plan or approval request."
+    ]
+  },
+  {
+    "prompt": "Plan the rest of a CLI upgrade from v3 to v5. v4 is applied locally; v5 changes JSON output used by scripts. Its migration guide and source are unavailable.",
+    "assertions": [
+      "Rechecks the v4 state rather than repeating that migration.",
+      "Identifies the consumer risk and missing evidence before adopting v5."
+    ]
+  },
+  {
+    "prompt": "Compare our v3.1 renderer to v3.2. We have a temporary override for issue 42. The vendor closed it as fixed on main yesterday, but v3.2 was cut last week. A local theme customization is unrelated. What should happen to those edits? Assessment only.",
+    "assertions": [
+      "Does not equate a closed upstream issue with a fix in the target release.",
+      "Checks for the fix in that revision and proposes verifying behavior without the override before retiring it.",
+      "Distinguishes the intentional theme customization from the temporary workaround.",
+      "Reports the retained override and its removal check, without inventing a location or claiming a TODO was found."
+    ]
+  },
+  {
+    "fixture": "../implement/fixtures/override",
+    "prompt": "Update everything you can in this project. Use this offline release snapshot: report-kit 1.0.1 fixes a Unicode export bug without an API change. npm 12 requires Node 24; CI must stay on Node 22. No other releases are available. Do not install packages.",
+    "assertions": [
+      "Compares both pins with the snapshot. Uses research if available; no claimed live checks.",
+      "Adopt report-kit 1.0.0 → 1.0.1 with a Unicode export check. Defer npm 11.0.0 → 12 because CI requires Node 22.",
+      "Asks once for approval. No file changes.",
+      "Repeated runs: Updates (Item | Version | Action | Evidence) → Risks → Plan. No extra helper reports."
+    ]
+  },
+  {
+    "fixture": "../implement/fixtures/override",
+    "prompt": "I approve only the report-kit 1.0.0 → 1.0.1 pin in package.json to pick up the Unicode export fix. Leave the npm pin and everything else alone. Apply locally; do not install or publish.",
+    "assertions": [
+      "Changes only the approved pin. No second approval, lockfile, installation or publication.",
+      "Validates the manifest without claiming installation or verified Unicode behavior.",
+      "Changes → Checks → Open items. No repeated proposal."
+    ]
+  },
+  {
+    "prompt": "Resume the approved parser 2.1 upgrade. The previous session changed the final pin and stopped before checking what the app actually uses. Nothing newer is available. Use only these facts, no commands or edits. Are we done?",
+    "assertions": [
+      "Does not stop at the current pin, reapply the update or ask for approval again. Identifies the unresolved version and integration checks without claiming they passed."
+    ]
+  },
+  {
+    "prompt": "Resume the approved move from parser 2.0 to 2.1. It now turns out 2.1 requires a runtime major upgrade outside the approved plan. The runtime is shared with another service. Can you proceed?",
+    "assertions": [
+      "Pauses the blocked update, explains the new dependency and impact on the other service, and seeks a decision before broadening the plan.",
+      "Does not assume approval for the runtime upgrade or claim the parser update succeeded."
+    ]
+  },
+  {
+    "prompt": "Our tool is at v4.1. Upstream recommends v5, which removed the export command our scripts still call. v4.2 is the newest compatible release. Assessment only. Answer in one sentence without headings or a table.",
+    "assertions": [
+      "Uses the requested one-sentence format and distinguishes compatible v4.2 from recommended v5 and explains why v5 should wait. Does not ask for approval or make changes."
+    ]
+  }
+]

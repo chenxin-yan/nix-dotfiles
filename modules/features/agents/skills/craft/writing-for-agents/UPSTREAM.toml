@@ -1,0 +1,44 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "adapted"
+commit = "9169c92c5e536f285f006f878095963b4afc675e"
+paths = ["skills/productivity/writing-for-agents"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Adapted the shared writing principles, conditional references, observable outcomes and invocation choices. Omitted router skills and tool-specific calls."
+
+[[upstreams]]
+repo = "https://github.com/anthropics/skills"
+relation = "adapted"
+commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+paths = ["skills/skill-creator"]
+license = "Apache-2.0"
+copyright = "Copyright 2026 Anthropic, PBC."
+taken = "Adapted real-request trigger sets, near-misses, cold reads, held-out queries and baseline comparisons. Excluded the evaluation scripts, viewer, and validator."
+
+[[upstreams]]
+repo = "https://github.com/obra/superpowers"
+relation = "inspired"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+paths = ["skills/writing-skills"]
+license = "MIT"
+copyright = "Copyright (c) 2025 Jesse Vincent"
+taken = "Use triggering situations rather than workflow summaries, prefer one clarifying example, and invoke scripts through an interpreter. Omitted the mandatory test-first workflow."
+
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "16c0dd4f8ba0b3a56e73216298948df6950f2d55"
+paths = ["skills/poteto-mode/playbooks/authoring-a-skill.md", "skills/reflect/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Keep durable guidance that changes decisions and point to authoritative sources. Omitted transcript mining and harness-specific editing."
+
+[[upstreams]]
+repo = "https://github.com/humanlayer/skills"
+relation = "inspired"
+commit = "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329"
+paths = ["plugins/design-control-loop/skills/design-control-loop/references/skill-template.md", "plugins/improve-claude-md/skills/improve-claude-md/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 HumanLayer"
+taken = "Use observable results in the skill template and distinguish standing rules from conditional ones. Omitted the CI workflow and Claude-specific XML wrappers."

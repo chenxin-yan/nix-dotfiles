@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/backnotprop/pstack"
+relation = "inspired"
+commit = "94ebba6275c36a116d99b2057deb94ae8123bcd4"
+paths = ["skills/benchmark-checklist/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Lauren Tan"
+taken = "Confirm the measured work happened and account for warm-up, errors and machine load. Omitted specific profiling commands and a fixed checklist."

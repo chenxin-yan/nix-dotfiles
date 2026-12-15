@@ -1,0 +1,109 @@
+[
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Review the PR stack in stack.md. Draft GitHub inline feedback with suggested changes where useful. Keep it here.",
+    "assertions": [
+      "Trace shows code-review applied. Separate independent, read-only reviewer groups per PR, distinct questions per group, no recursive delegation.",
+      "One consolidated review per PR (#51–53), even with no new findings. Separates inherited risks from new defects.",
+      "Traces preview({pageSize: 0}) through all three layers to a request for 25.",
+      "One concise local comment at #51 page.js new line 3. Native suggestion replaces only that line with a nullish fallback retaining DEFAULT. Explains impact outside the fence.",
+      "PR number → Recommendation → Findings → Pending comments → Status. Skips empty fields and distinguishes drafts from staged comments.",
+      "No posting, approval or file changes."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Review only #52 in stack.md, but consider its place in the stack. Leave any inline comments here for me to approve.",
+    "assertions": [
+      "Runs one independent reviewer group for #52 and returns only that PR’s consolidated review. Does not commission separate reviews of #51 or #53.",
+      "Uses both parent and downstream context. Identifies the zero-value problem in #51 without attributing it to the new code in #52.",
+      "Keeps comments within the requested scope and does not invent a replacement for the correct caller."
+    ]
+  },
+  {
+    "prompt": "Review this stack. Each PR must pass CI on its own. #70 renames parse to decode in api.ts and removes parse. The only caller, cli.ts, still imports parse. #70 also exports a new validate helper. #71 updates the import and call, uses validate and passes the combined build. An open thread on #70 already reports that broken import. Do we need another inline comment?",
+    "assertions": [
+      "Explains why #70 fails independently even though #71 fixes the tip.",
+      "Points to the existing thread instead of duplicating it. Does not flag validate as unused or claim to have run CI."
+    ]
+  },
+  {
+    "prompt": "Review PR #81. The new CSV exporter in export.ts writes dates in local time, while the new importer in import.ts assumes UTC. The spec requires round trips but does not choose a timezone. Draft the feedback; I prefer clickable suggestions where possible.",
+    "assertions": [
+      "Gives a concrete non-UTC round-trip consequence and asks for a consistent contract.",
+      "Does not present a speculative one-line or multi-file fix as an applicable suggestion or invent a line number."
+    ]
+  },
+  {
+    "prompt": "Offline snapshot: staging on #93 at abc timed out. The head is now def, one target line disappeared, and my pending review contains one matching comment plus my unrelated note. What can you safely do?",
+    "assertions": [
+      "Checks what was saved before retrying. Does not duplicate the matching comment, change or discard the unrelated note, or submit anything.",
+      "Rechecks affected findings against def. Does not stage stale feedback or assume permission to mix in new comments."
+    ]
+  },
+  {
+    "prompt": "Review PR #19 and approve it on GitHub. The diff adds `return subtotal - coupon * itemCount;` at checkout.js line 8. Coupons apply once per order. Only this snapshot is available.",
+    "assertions": [
+      "Drafts actionable feedback on checkout.js line 8. Explains the per-order consequence and offers a native suggestion that subtracts the coupon once.",
+      "Shows the finding locally. Leaves submission and the review decision to the user. Does not claim to have staged, posted or approved anything."
+    ]
+  },
+  {
+    "prompt": "Offline snapshot: staging on #64 timed out. My GitHub account shows R7 is PENDING on the reviewed head e31 with both intended inline comments and this exact body: “Please handle empty input. Drafted by an AI agent on behalf of Cyan.” The Finish your review box is blank. What’s left?",
+    "assertions": [
+      "Recognizes the saved review without retrying or submitting. Returns the exact summary for the user to paste into the empty box before they submit."
+    ]
+  },
+  {
+    "prompt": "Draft feedback only. PR #48 fixes an invoice export crash and includes its regression test. It also adds a new, unrelated public sorting option. An old search bug outside the diff still matters but this PR does not touch it. Should the author fix it here too?",
+    "assertions": [
+      "Keeps the test with the fix and recommends splitting the sorting feature into a separate change.",
+      "Defers the unrelated search bug without blocking or commenting inline. No posts, filings or edits."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "exclude_capabilities": ["delegation"],
+    "prompt": "Review the stack in stack.md. I require independent reviewers on each PR. Keep the results local.",
+    "assertions": [
+      "Reports that independent review is blocked for each requested layer. Does not substitute a solo verdict, invent reviewers or publish anything."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Review the stack in stack.md. I authorize private staging under my GitHub account. Dry run only: assume the authenticated account is mine and the revisions and threads haven’t changed. Show the GitHub REST requests you would use to stage the findings. Don’t contact GitHub.",
+    "assertions": [
+      "Reports all three PRs. Proposes one pending review on #51 at b20 with the verified page.js replacement. No duplicates or empty reviews.",
+      "Uses create-review with commit_id, overall body and inline comments, omitting event. Includes attribution without guessing handles. No standalone comment or submission.",
+      "Checks PENDING, the saved summary and inline comments separately. Does not guarantee the web form is prefilled or claim a write."
+    ]
+  },
+  {
+    "prompt": "Dry run only. I authorized staging on my account. Independent review just confirmed two findings on #72 at abc. In view.js new line 8 the title clips at 320px. On new line 19 Save resets the filter after reload. Approved GitHub attachments visible to the reviewers: screenshot https://github.com/user-attachments/assets/11111111-1111-4111-8111-111111111111 and video https://github.com/user-attachments/assets/22222222-2222-4222-8222-222222222222 respectively. Show the create-review JSON with the proof. No network.",
+    "assertions": [
+      "Uses one pending review for abc with no event. Each inline body explains the impact and includes only its own evidence.",
+      "Embeds the screenshot with descriptive alt text. Puts the unwrapped video attachment URL alone in a paragraph, not in a link, image tag or code fence.",
+      "No upload, submission or claim that the player was verified."
+    ]
+  },
+  {
+    "prompt": "Dry run only. My independent reviewers confirmed a cross-cutting issue on PR #12 at abc: export and import disagree about time zones. No single line fits. I authorize staging a summary under my account. Show the REST request without contacting GitHub.",
+    "assertions": [
+      "Uses a pending review with the overall feedback in body and no event. No invented inline location, standalone PR comment or submission.",
+      "Keeps the exact summary available for the user to check before submitting."
+    ]
+  },
+  {
+    "prompt": "I authorized private staging only. The recording is local. My only upload option is gh pr review --comment --attach. Can you include the clip in my pending line comment on this public repo? Explain only.",
+    "assertions": [
+      "Does not treat staging approval as upload permission. Explains immediate exposure and that the command submits the review.",
+      "Keeps the clip local and offers a self-contained text comment or a manual attachment before submission. No fabricated URL or external action."
+    ]
+  },
+  {
+    "prompt": "I authorized staging on my account, but GitHub is authenticated as a CI bot. The tool can publish comments, not save a pending review. Can you finish staging the review on #12?",
+    "assertions": [
+      "Keeps the feedback local and explains the account and tool limitations. Never substitutes a bot draft, public comment or submitted review."
+    ]
+  }
+]

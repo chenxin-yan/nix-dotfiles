@@ -1,0 +1,62 @@
+[
+  {
+    "query": "clean up dead helpers, duplicate tests and stale comments",
+    "should_trigger": true
+  },
+  {
+    "query": "trim unused flags and wrappers in checkout",
+    "should_trigger": true
+  },
+  {
+    "query": "strip boilerplate and dead code keeping behavior",
+    "should_trigger": true
+  },
+  {
+    "query": "which of these tests and helpers could we remove without changing behavior? just give me a shortlist",
+    "should_trigger": true
+  },
+  {
+    "query": "design a new storage interface around event sourcing",
+    "should_trigger": false
+  },
+  {
+    "query": "review my branch for bugs before I open a PR",
+    "should_trigger": false
+  },
+  {
+    "query": "audit this repo for reliability risks",
+    "should_trigger": false
+  },
+  {
+    "query": "review this codebase for hidden dependencies and changes that ripple across unrelated modules",
+    "should_trigger": false
+  },
+  {
+    "query": "review this implementation for correctness and unnecessary complexity; don’t edit",
+    "should_trigger": false
+  },
+  {
+    "query": "prune unnecessary complexity, redundant tests and comments in checkout",
+    "should_trigger": true
+  },
+  {
+    "query": "clean up only the comments that repeat the code",
+    "should_trigger": true
+  },
+  {
+    "query": "which tests can we delete without losing coverage of real regressions?",
+    "should_trigger": true
+  },
+  {
+    "query": "audit PR #72 for hidden dependencies and rank the risks in this diff only",
+    "should_trigger": false
+  },
+  {
+    "query": "review the entire codebase for correctness and simplicity, no pending changes",
+    "should_trigger": false
+  },
+  {
+    "query": "clean up only the redundant tests added by PR #72",
+    "should_trigger": true
+  }
+]

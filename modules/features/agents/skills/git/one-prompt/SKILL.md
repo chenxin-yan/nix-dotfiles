@@ -1,0 +1,30 @@
+---
+name: one-prompt
+description: Take an agreed change to a PR or stack ready for human review.
+disable-model-invocation: true
+---
+
+# One prompt away
+
+An explicit request to deliver with `one-prompt` approves in-scope commits and non-force pushes, including verified CI and bot fixes. It delegates writing and opening the PRs at the agreed destination. Carry this approval through the workflow without asking again.
+
+Respect narrower limits. Clarify ambiguous targets. Get separate approval for scope changes, published history rewrites, replies or thread resolutions. Never merge.
+
+## Deliver the change
+
+Resume at the first unfinished step. Reuse current evidence and recheck what changed.
+
+1. **Implement.** Use `implement` for unfinished work and `verify` for gaps in behavioral evidence, including likely regressions.
+2. **Review.** Use `code-review` for independent review before publishing. Validate findings, fix in-scope issues with `implement` and recheck affected behavior and new risks.
+3. **Publish.** Give `open-pr` the reviewed changes, evidence, destination and approvals. Have it prepare and publish one PR or a linear stack and confirm each result.
+4. **Follow through.** Use `babysit-pr` to handle CI and bot reviews until each PR is ready for human review or blocked. Leave human feedback to the user.
+
+## Report
+
+Default to one report with these `##` headings in order. Skip empty sections.
+
+- **Outcome:** Ready for human review or not, and why. Don’t claim readiness with missing evidence.
+- **Changes:** What changed in this pass.
+- **Verification:** Evidence, independent review and gaps for the final revision.
+- **PR status:** Links, revisions, CI, bot feedback and monitoring status.
+- **Open items:** Decisions, blockers and where to resume.

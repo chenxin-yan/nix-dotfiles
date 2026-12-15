@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "anthropic-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796405336,
-        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
-        "owner": "anthropics",
-        "repo": "skills",
-        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anthropics",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
     "argononed": {
       "flake": false,
       "locked": {
@@ -46,22 +30,6 @@
         "owner": "Homebrew",
         "ref": "7.0.15",
         "repo": "brew",
-        "type": "github"
-      }
-    },
-    "caldo-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794983989,
-        "narHash": "sha256-VkGhevHArTXRUV87vR5stCIOb6hPqTRJFIOsvwB68Lg=",
-        "owner": "caldoai",
-        "repo": "skills",
-        "rev": "d5b68dace378219890d821adb3685538e2c69b04",
-        "type": "github"
-      },
-      "original": {
-        "owner": "caldoai",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -268,22 +236,6 @@
         "type": "github"
       }
     },
-    "humanlayer-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793567589,
-        "narHash": "sha256-ZuDObFjOFAahsvrxqDbL9FHrMVWx6Lnh5dttdsW+czo=",
-        "owner": "humanlayer",
-        "repo": "skills",
-        "rev": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
-        "type": "github"
-      },
-      "original": {
-        "owner": "humanlayer",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -320,22 +272,6 @@
         "owner": "nix-community",
         "ref": "v1.2.0",
         "repo": "lanzaboote",
-        "type": "github"
-      }
-    },
-    "mattpocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797602469,
-        "narHash": "sha256-AdSZJFKVA7LC1TxjZKWIi0aZ9W40ix2ASPqNGZmC5XM=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "349eb107553f051004ac8fb48323ba4e0e804193",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -526,22 +462,6 @@
         "type": "github"
       }
     },
-    "ponytail": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797270297,
-        "narHash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
-        "owner": "DietrichGebert",
-        "repo": "ponytail",
-        "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DietrichGebert",
-        "repo": "ponytail",
-        "type": "github"
-      }
-    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -561,22 +481,6 @@
       "original": {
         "owner": "cachix",
         "repo": "git-hooks.nix",
-        "type": "github"
-      }
-    },
-    "pstack": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797604041,
-        "narHash": "sha256-tdKXAFM7KL1H0D1fxtR1qMW3cmKqgqBTGeGzUuVSxhM=",
-        "owner": "backnotprop",
-        "repo": "pstack",
-        "rev": "9e96163f882f3d9450a116ad7567c189a986ac3a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "backnotprop",
-        "repo": "pstack",
         "type": "github"
       }
     },
@@ -632,8 +536,6 @@
     },
     "root": {
       "inputs": {
-        "anthropic-skills": "anthropic-skills",
-        "caldo-skills": "caldo-skills",
         "catppuccin": "catppuccin",
         "eisvogel": "eisvogel",
         "flake-file": "flake-file",
@@ -641,10 +543,8 @@
         "helium": "helium",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager",
-        "humanlayer-skills": "humanlayer-skills",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
-        "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixos-hardware": "nixos-hardware",
@@ -652,11 +552,8 @@
         "nixpkgs": "nixpkgs_3",
         "openlogi-feed": "openlogi-feed",
         "pi-catppuccin": "pi-catppuccin",
-        "ponytail": "ponytail",
-        "pstack": "pstack",
         "sops-nix": "sops-nix",
         "sourcesans": "sourcesans",
-        "vercel-skills": "vercel-skills",
         "vim-herdr-navigation": "vim-herdr-navigation",
         "yazi-compress": "yazi-compress",
         "yazi-omp": "yazi-omp",
@@ -743,22 +640,6 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
-        "type": "github"
-      }
-    },
-    "vercel-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796992437,
-        "narHash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
         "type": "github"
       }
     },

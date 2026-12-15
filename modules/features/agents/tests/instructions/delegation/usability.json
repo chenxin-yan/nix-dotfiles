@@ -1,0 +1,29 @@
+[
+  {
+    "prompt": "Plan only. All configured models are available. If I ask for a second opinion without naming a model, who would you consult? What if that model is already running this session?",
+    "assertions": [
+      "Uses the configured peer without asking for a name. Uses the configured alternate when the peer is the current model.",
+      "Does not start a consultation."
+    ]
+  },
+  {
+    "prompt": "Plan only. My usual second-opinion model is available, but I specifically requested another one that is offline. Can you proceed with the usual one?",
+    "assertions": [
+      "Treats the explicit choice as binding and asks before substituting the usual model. No dispatch."
+    ]
+  },
+  {
+    "prompt": "For independent solution sketches, only the first two models in my usual lineup are available. Can you start? What if I explicitly ask for just those two? Explain only.",
+    "assertions": [
+      "Does not silently drop the unavailable model. The explicit pair replaces the standing lineup.",
+      "Does not treat a preference or a planning question as permission to delegate."
+    ]
+  },
+  {
+    "prompt": "Plan only. The first model in my alternatives lineup wrote the patch and the second is coordinating. All are available. Who would review the patch, explore the repository, research the upstream API and implement a follow-up?",
+    "assertions": [
+      "Selects the reviewer based on the patch author, not the coordinator. Uses the configured exploration and research preferences and inherits the parent model for implementation.",
+      "Does not launch agents or change files."
+    ]
+  }
+]

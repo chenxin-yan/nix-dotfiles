@@ -1,0 +1,26 @@
+[
+  {
+    "query": "measure whether zstd or lz4 gives better throughput and ratio on our logs",
+    "should_trigger": true
+  },
+  {
+    "query": "is the new query planner actually faster or is that 5% just noise?",
+    "should_trigger": true
+  },
+  {
+    "query": "set up a repeatable latency comparison across three JSON serializers",
+    "should_trigger": true
+  },
+  {
+    "query": "which database best fits our compliance, staffing and budget needs?",
+    "should_trigger": false
+  },
+  {
+    "query": "checkout got 4x slower since Friday — find the bottleneck",
+    "should_trigger": false
+  },
+  {
+    "query": "plot last quarter's weekly signups as a line chart",
+    "should_trigger": false
+  }
+]

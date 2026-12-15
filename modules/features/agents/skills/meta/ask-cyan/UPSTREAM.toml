@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/mattpocock/skills"
+relation = "inspired"
+commit = "8497ce434abe59d36dc159ef47d46b4f84912c4f"
+paths = ["skills/engineering/ask-matt/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Matt Pocock"
+taken = "Check skill definitions before advising. Guide people and agents through Cyan’s library without the upstream catalog, prescribed workflow, harness commands or by-name restriction."

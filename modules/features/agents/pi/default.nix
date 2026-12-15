@@ -35,18 +35,11 @@ in
         exec ${pkgs.nodejs}/bin/npm "$@"
       '';
 
-      inherit (inputs) ponytail;
-      piWebAccessExtension = "${config.home.homeDirectory}/.pi/agent/npm/node_modules/pi-web-access/dist/index.js";
-      ponytailExtension = "${ponytail}/pi-extension/index.js";
+      models = import ../_models.nix;
 
       # Single source of truth for declarative pi npm packages. Names are
       # bare here; the `npm:` prefix is added for settings.json below.
       piPackages = [
-        # Builtin roles and orchestration; per-role routing lives below.
-        "pi-subagents"
-        # Direct messaging between independently running Pi sessions.
-        "pi-intercom"
-        # Required by upstream researcher/evidence-auditor tool contracts.
         "pi-web-access"
         # WakaTime time tracking; see the wakatime feature.
         "pi-wakatime"
@@ -91,10 +84,6 @@ in
         } "ANTHROPIC_OAUTH_TOKEN" pi-coding-agent)
       ];
 
-      home.sessionVariables = {
-        PONYTAIL_QUIET_STARTUP = "1";
-      };
-
       # pi-web-access prefers this path when XDG_CONFIG_HOME is set. The key
       # is read from the sops secret at use, so it never enters the store.
       xdg.configFile."pi/web-search.json".text = builtins.toJSON {
@@ -121,11 +110,11 @@ in
       home.file = {
         ".pi/agent/settings.json".text = builtins.toJSON {
           defaultProvider = "openai-codex";
-          defaultModel = "gpt-6.3-astra";
+          defaultModel = models.astra.id;
           defaultThinkingLevel = "high";
           enabledModels = [
-            "openai-codex/gpt-6.3-astra"
-            "anthropic/claude-opus-5-5"
+            "openai-codex/${models.astra.id}"
+            "anthropic/${models.opus.id}"
           ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.
@@ -134,76 +123,7 @@ in
           # loads extensions/skills/prompts/themes from each manifest. The
           # `npm:` prefix is required so parseSource() treats these as npm
           # packages rather than local paths.
-          #
-          # Ponytail is a local package: its package.json `pi` manifest points
-          # pi at the pinned store path, so the extension's relative
-          # `../hooks` requires resolve in place (commands /ponytail*,
-          # per-turn lazy-dev prompt). `skills = []` because the agents
-          # feature already installs them into ~/.agents/skills; loading both
-          # would trip pi's name-collision warning.
-          packages = map (p: "npm:${p}") piPackages ++ [
-            {
-              source = "${ponytail}";
-              skills = [ ];
-            }
-          ];
-          # Children skip ~/.pi/agent/AGENTS.md unless asked; this gives every
-          # role the same behavior rules as the parent session.
-          subagents.defaultInheritGlobalContext = true;
-          # Writers (worker, delegate) follow the parent model; critics
-          # (reviewer, oracle) use the other family so a model never judges
-          # its own family's work. Base overrides assume a Claude parent;
-          # agentOverridesByProvider flips the critics to Opus when the parent
-          # is Astra (Opus reviewer, Fable oracle). Haiku recon, Sonnet research audited by Astra.
-          # Upstream returns provider failures; another model needs an explicit launch.
-          #
-          # Thinking stays high everywhere on purpose. Anthropic's effort guide
-          # says Haiku 5.5 skips searches and stops early at low, and recommends
-          # high for longer agent tasks on Haiku and Sonnet 5.5.
-          #
-          # Foreground children skip ambient extensions, so the two roles that
-          # write code load ponytail explicitly; read-only roles go without.
-          # Layers over agentOverrides below, keyed by the parent's provider.
-          subagents.agentOverridesByProvider.openai-codex = {
-            reviewer.model = "anthropic/claude-opus-5-5";
-            # Fable 5.2: Anthropic's "Advisor" model, top on HLE/AA index;
-            # oracle is rare and judgment-only, so its higher cost is worth it.
-            oracle.model = "anthropic/claude-fable-5-2";
-          };
-          subagents.agentOverrides = {
-            scout = {
-              model = "anthropic/claude-haiku-5-5";
-              thinking = "medium";
-            };
-            worker = {
-              model = "inherit";
-              thinking = "high";
-              subagentOnlyExtensions = [ ponytailExtension ];
-            };
-            reviewer = {
-              model = "openai-codex/gpt-6.3-astra";
-              thinking = "high";
-            };
-            researcher = {
-              model = "anthropic/claude-sonnet-5-5";
-              thinking = "high";
-              subagentOnlyExtensions = [ piWebAccessExtension ];
-            };
-            "evidence-auditor" = {
-              model = "openai-codex/gpt-6.3-astra";
-              thinking = "high";
-              subagentOnlyExtensions = [ piWebAccessExtension ];
-            };
-            oracle = {
-              model = "openai-codex/gpt-6.3-astra";
-              thinking = "high";
-            };
-            delegate = {
-              model = "inherit";
-              thinking = "high";
-              subagentOnlyExtensions = [ ponytailExtension ];
-            };
-          };
+          packages = map (p: "npm:${p}") piPackages;
           # Custom theme name (matches `name` field inside the JSON file).
           # Pi auto-discovers theme files from ~/.pi/agent/themes/.
           theme = "catppuccin-mocha";
@@ -259,17 +179,10 @@ in
           "app.thinking.toggle" = "shift+ctrl+t";
         };
 
-        # Custom startup header. Replaces pi's built-in logo + keybinding
-        # hints with a theme-aware text subtitle via ctx.ui.setHeader() on
-        # session_start. See the file's header
-        # comment for the upstream reference and gotchas. Pairs with
-        # `quietStartup = true;` above to give a minimal startup.
-        ".pi/agent/extensions/custom-header.ts".source = ./config/extensions/custom-header.ts;
-
-        # Live footer metric: wall-clock time spent in the current agent run.
-        ".pi/agent/extensions/agent-time.ts".source = ./config/extensions/agent-time.ts;
-
-        ".pi/agent/extensions/fast.ts".source = ./config/extensions/fast.ts;
+        ".pi/agent/extensions" = {
+          source = ./extensions;
+          recursive = true;
+        };
 
         # Slack's MCP server acting as me, via the cyan-pi app's user token
         # (xoxp). The token is read at use, so it never enters the store.
@@ -283,16 +196,8 @@ in
 
         # Use the Codex maximum instead of Pi's 272K default.
         ".pi/agent/models.json".text = builtins.toJSON {
-          providers.openai-codex.modelOverrides."gpt-6.3-astra".contextWindow = 872000;
+          providers.openai-codex.modelOverrides.${models.astra.id}.contextWindow = 872000;
         };
-
-        ".pi/agent/AGENTS.md".source = ../config/AGENTS.md;
-
-        ".pi/agent/prompts" = {
-          source = ./config/prompts;
-          recursive = true;
-        };
-
       };
 
       programs.zsh.shellAliases = {

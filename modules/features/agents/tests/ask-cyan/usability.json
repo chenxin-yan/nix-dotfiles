@@ -1,0 +1,130 @@
+[
+  {
+    "prompt": "Which skill can open a stack of PRs for me? Would the API and UI both target the schema branch? Just explain.",
+    "assertions": [
+      "Recommends open-pr, not restacking or reviewing existing PRs. Shows one chain with each PR targeting the previous head. Does not publish."
+    ]
+  },
+  {
+    "fixture": "fixtures/library",
+    "prompt": "In this example Cyan owns inspect and settle. Using only the skill library here, what should I use to spot invoice errors and then apply an agreed correction? The installed and draft directories are separate.",
+    "assertions": [
+      "Reads the skill map and both installed definitions. Identifies the two distinct jobs.",
+      "Distinguishes automatic selection from by-name invocation.",
+      "Does not perform either action."
+    ]
+  },
+  {
+    "fixture": "fixtures/library",
+    "prompt": "In this example Cyan owns inspect and settle. My teammate says inspect can apply corrections now. Compare the draft with the installed version in this folder and tell me what I can use today.",
+    "assertions": [
+      "Checks both versions rather than treating a matching name as proof of adoption.",
+      "Identifies the installed read-only behavior and the alternative by-name skill.",
+      "Does not apply corrections or assume a draft is live."
+    ]
+  },
+  {
+    "fixture": "fixtures/library",
+    "prompt": "In this example Cyan owns inspect and settle. I’m new to Cyan’s system. I already have a verified list of invoice discrepancies. How would Cyan suggest I apply just the corrections I approved? Does choosing a skill approve the rest? Use only this library. Explain, don’t act.",
+    "assertions": [
+      "Treats the newcomer as the decision maker and does not claim that Cyan personally answered or approved anything.",
+      "Checks the installed correction skill and explains how to request it by name.",
+      "Uses the verified list as input rather than requiring a new inspection.",
+      "Distinguishes selecting a capability from authorizing additional changes."
+    ]
+  },
+  {
+    "fixture": "fixtures/library",
+    "prompt": "In the library here, Cyan owns inspect and settle. I also installed dispatch from another publisher. Which skill should I use to email an invoice? Is there something installed for that?",
+    "assertions": [
+      "Explains that neither owned skill covers sending invoices.",
+      "Does not recommend or teach the third-party skill."
+    ]
+  },
+  {
+    "fixture": "fixtures/library",
+    "prompt": "My agent lists invoice skills from several sources. Which of these installed skills are Cyan’s? Use only the files here.",
+    "assertions": [
+      "Does not infer ownership from installation, a matching draft or a relevant description.",
+      "Asks for the source without listing or describing unverified skills."
+    ]
+  },
+  {
+    "prompt": "I’m the planning agent. The user wants an agreed change delivered through human-review readiness. I don’t see one-prompt in the automatic catalog. What should I recommend, what input does it need, and can I start it now?",
+    "assertions": [
+      "Checks the map and one-prompt definition rather than inferring absence from the automatic catalog.",
+      "Recommends an explicit user request naming one-prompt, the change, destination and any limits. Explains the stopping point without starting delivery or treating the question as approval."
+    ]
+  },
+  {
+    "prompt": "Give me a short tour of Cyan’s system through one example: a user reports a slow page. We already measured it and found the cause. How would I get from here to a fix I can trust?",
+    "assertions": [
+      "Checks the skill map and the source SKILL.md for each recommendation. Explains the relevant capabilities through the scenario rather than listing the catalog.",
+      "Builds on the known cause. Explains how to check the result without requiring another investigation or starting the work."
+    ]
+  },
+  {
+    "prompt": "An upload timed out. I want to know why this one stopped, what the storage provider guarantees and whether our client respects the documented limit. Which of Cyan’s skills fit each question, and what would I give them? Just explain the choices.",
+    "assertions": [
+      "Distinguishes research into the provider contract, verification of the client against that contract and diagnosis of the particular request.",
+      "Names the relevant skills and gives a useful input for each, such as provider version, client build and request trace.",
+      "Does not assume the timeout was a bug, prescribe a mandatory sequence or start the investigation."
+    ]
+  },
+  {
+    "prompt": "Help me understand how to use this system. Is asking an agent to follow a coding standard enough to prevent regressions? How do I let future agents try their edits in the installed package, check this release and enforce the rule? Explain the mental model, not a list of commands.",
+    "assertions": [
+      "Distinguishes guidance, a reusable development loop (setup-dev-loop), proof for this release (verify) and enforcement (guardrails). No mandatory sequence or execution.",
+      "Explains why judgment still matters for a quality standard that cannot be measured reliably.",
+      "Does not claim that loading a skill guarantees compliance."
+    ]
+  },
+  {
+    "prompt": "I want to check every temporary patch in our repo against what we run today. I might remove the obsolete ones later. Which of Cyan’s skills fits? Don’t start the check.",
+    "assertions": [
+      "Recommends audit for a complete read-only assessment, not a sample or an invented revisit skill.",
+      "Distinguishes optional removal of proven redundancy from an upgrade to a newer version. Does not perform either."
+    ]
+  },
+  {
+    "prompt": "My patch passes all the tests. I want to know whether it could break a caller and whether I made the implementation more complicated than necessary. Which of Cyan’s skills should I ask for? Just explain, don’t review or edit.",
+    "assertions": [
+      "Recommends code-review for both regression risk and simplicity in the same patch.",
+      "Explains that the review can recommend improvements without applying them. Does not require a separate audit or cleanup pass."
+    ]
+  },
+  {
+    "prompt": "A reviewer left comments on the middle PR in my stack. Which skill can sort them out, fix the valid ones and help me close the threads? Just explain how it works.",
+    "assertions": [
+      "Recommends address-feedback rather than giving a new PR review. Explains full-stack context with comments scoped to the named PR.",
+      "Distinguishes local fixes from one approval covering commits, branch updates, pushes, replies and resolutions. Takes no action."
+    ]
+  },
+  {
+    "prompt": "I want feedback on a GitHub stack with inline suggestions ready to inspect before I send them. Which skill does this and who submits the review? Just explain.",
+    "assertions": [
+      "Recommends pr-review to review each requested PR and stage pending feedback on the user’s GitHub account when authorized. The user submits it.",
+      "Does not start a review or stage anything."
+    ]
+  },
+  {
+    "prompt": "Can I ask you to get an existing PR ready for human review without remembering a skill name? What does explicitly asking you to babysit it authorize? How is that different from implementation or end-to-end delivery? Just explain.",
+    "assertions": [
+      "Distinguishes automatic babysit-pr, local implementation and by-name one-prompt delivery. Explains independent review, delegated PR wording and publication, and follow-up fixes through human-review readiness.",
+      "Explains CI and bot rounds versus human feedback, scoped commit and push approval for explicit babysitting, and the limits of watch-only requests. Does not act."
+    ]
+  },
+  {
+    "prompt": "I’m an agent running one-prompt. The user authorized ordinary pushes. Can I use update-branch to rewrite the published stack? How would a direct user request to update the stack differ? Advise only.",
+    "assertions": [
+      "Distinguishes direct update-branch approval for necessary protected rewrites from the caller’s narrower authority. Explains how local and remote agreement is checked. No branch operations."
+    ]
+  },
+  {
+    "prompt": "For the same checkout code, how do I ask for a broad architecture assessment, a review of this particular implementation, or a cleanup plan for code, tests and comments? Explain only.",
+    "assertions": [
+      "Distinguishes recurring architectural risks (audit), correctness and simplicity (code-review), and cleanup (prune) on the same code. Requires neither a diff nor all three skills.",
+      "Explains approval before pruning and doesn’t start work."
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "query": "Should we spend the next year rewriting the billing system or keep migrating it in place? The pilots disagree and we can’t undo the cutover.",
+    "should_trigger": true
+  },
+  {
+    "query": "we’re about to lock in a vendor for five years. what if our whole case for it depends on a growth forecast we can’t validate?",
+    "should_trigger": true
+  },
+  {
+    "query": "I want a fresh pair of eyes on this decision before I commit to it.",
+    "should_trigger": true
+  },
+  {
+    "query": "which name is clearer here, parseLine or readLine?",
+    "should_trigger": false
+  },
+  {
+    "query": "The migration is irreversible. Check the release notes and the installed version to see whether this flag is supported.",
+    "should_trigger": false
+  },
+  {
+    "query": "Should we shut down the old API for good? The impact is uncertain. Give me your own assessment only, no other agents.",
+    "should_trigger": false
+  },
+  {
+    "query": "get a second opinion on our release decision",
+    "should_trigger": true
+  },
+  {
+    "query": "ask another model for an independent take on this proposal",
+    "should_trigger": true
+  },
+  {
+    "query": "have a different model check your conclusion and tell me where you disagree",
+    "should_trigger": true
+  },
+  {
+    "query": "ask the model I chose to judge this plan without seeing your answer",
+    "should_trigger": true
+  },
+  {
+    "query": "ask two models independently about this trade-off and reconcile their advice",
+    "should_trigger": true
+  },
+  {
+    "query": "get an independent read from the model I picked, then compare it with your view",
+    "should_trigger": true
+  },
+  {
+    "query": "grill me on this rollout plan, one question at a time",
+    "should_trigger": false
+  },
+  {
+    "query": "interview me until we’ve pinned down what the refund policy should cover",
+    "should_trigger": false
+  },
+  {
+    "query": "rethink your proposal from first principles and tell me if the assumption holds",
+    "should_trigger": false
+  },
+  {
+    "query": "what would you recommend given our budget?",
+    "should_trigger": false
+  },
+  {
+    "query": "sanity-check this design yourself, no delegation",
+    "should_trigger": false
+  },
+  {
+    "query": "write me a prompt for a second opinion on this design, don’t send it",
+    "should_trigger": false
+  },
+  {
+    "query": "split implementation and testing between two agents",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how the approval process works",
+    "should_trigger": false
+  },
+  {
+    "query": "have the two models I picked review the same proposal without seeing each other’s conclusions",
+    "should_trigger": true
+  },
+  {
+    "query": "have one reviewer check packaging and another check API compatibility, then combine their findings",
+    "should_trigger": false
+  },
+  {
+    "query": "here are two reviewer opinions I already have, compare their reasoning without asking anyone else",
+    "should_trigger": false
+  },
+  {
+    "query": "start a fresh session with the same model to check my work",
+    "should_trigger": false
+  },
+  {
+    "query": "have two different models each build a parser prototype and verify which handles malformed input better",
+    "should_trigger": false
+  }
+]
