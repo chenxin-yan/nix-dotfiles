@@ -9,10 +9,6 @@ end
 return {
   'ThePrimeagen/refactoring.nvim',
   cmd = 'Refactor',
-  dependencies = {
-    -- Only needed on Neovim 0.12; 0.13 ships vim.async.
-    'lewis6991/async.nvim',
-  },
   keys = {
     { '<leader>rf', op 'extract_func', mode = { 'n', 'x' }, expr = true, desc = 'Extract [F]unction' },
     { '<leader>rF', op 'extract_func_to_file', mode = { 'n', 'x' }, expr = true, desc = 'Extract [F]unction to file' },
