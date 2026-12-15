@@ -281,48 +281,9 @@ in
           };
         };
 
-        # shortcut: Once Pi ships GPT-6.3 Astra, keep only the contextWindow
-        # modelOverride for the Codex maximum (https://developers.openai.com/codex/models).
+        # Use the Codex maximum instead of Pi's 272K default.
         ".pi/agent/models.json".text = builtins.toJSON {
-          providers.openai-codex.models = [
-            {
-              id = "gpt-6.3-astra";
-              name = "GPT-6.3 Astra";
-              api = "openai-codex-responses";
-              baseUrl = "https://chatgpt.com/backend-api";
-              reasoning = true;
-              input = [
-                "text"
-                "image"
-              ];
-              cost = {
-                input = 8;
-                output = 40;
-                cacheRead = 0.4;
-                cacheWrite = 10;
-                tiers = [
-                  {
-                    inputTokensAbove = 272000;
-                    input = 16;
-                    output = 60;
-                    cacheRead = 0.8;
-                    cacheWrite = 20;
-                  }
-                ];
-              };
-              contextWindow = 872000;
-              maxTokens = 128000;
-              thinkingLevelMap = {
-                off = null;
-                minimal = "low";
-                low = "low";
-                medium = "medium";
-                high = "high";
-                xhigh = "xhigh";
-                max = "max";
-              };
-            }
-          ];
+          providers.openai-codex.modelOverrides."gpt-6.3-astra".contextWindow = 872000;
         };
 
         ".pi/agent/AGENTS.md".source = ../config/AGENTS.md;
