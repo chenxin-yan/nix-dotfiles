@@ -68,6 +68,11 @@
         settings = {
           git.diffRenderers = [
             {
+              type = "stdinFilter";
+              command = "hunk pager --mode split";
+              colorArg = "never";
+            }
+            {
               type = "extDiff";
               command = "difft --color=always";
             }
