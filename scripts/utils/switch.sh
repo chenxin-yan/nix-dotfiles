@@ -17,6 +17,13 @@ die() {
   exit 1
 }
 
+# switch-all has already updated the checkout. Never pull past its pinned commit.
+revision=''
+if [ "$#" -eq 2 ] && [ "$1" = --revision ]; then
+  revision=$2
+  [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || die "invalid fleet revision"
+  shift 2
+fi
 [ $# -le 1 ] || die "usage: switch.sh [TARGET]"
 
 root="$(cd -P "$(dirname "$0")/../.." && pwd -P)"
@@ -50,17 +57,23 @@ login="$(id -un)"
 # --ff-only never merges; offline or diverged warns and switches what's local.
 # Over HTTPS (the repo is public), so pulling needs no GitHub key: machines
 # that aren't workstations have none.
-git -C "$root" -c url.https://github.com/.insteadOf=git@github.com: pull --ff-only --quiet \
-  || printf 'switch: git pull failed; switching the local checkout as-is\n' >&2
+flake=$root
+if [ -n "$revision" ]; then
+  # Pin Nix itself, even if a nightly upgrade moves HEAD during the build.
+  flake="$root?rev=$revision"
+else
+  git -C "$root" -c url.https://github.com/.insteadOf=git@github.com: pull --ff-only --quiet \
+    || printf 'switch: git pull failed; switching the local checkout as-is\n' >&2
+fi
 
 # flake.nix is generated from the modules' flake-file.inputs; a stale one
 # would silently build with the old inputs.
-nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.check-flake-file" \
+nix build --no-link --no-update-lock-file --no-write-lock-file "$flake#checks.$system.check-flake-file" \
   || die "the flake.nix check failed (see above). If it shows a diff, flake.nix is out of date with the modules' flake-file.inputs: run 'just write-flake', then switch"
 
 # Each secret is encrypted for exactly the hosts that declare it; a host
 # missing from one would fail partway through activation.
-nix build --no-link --no-update-lock-file --no-write-lock-file "$root#checks.$system.secrets" \
+nix build --no-link --no-update-lock-file --no-write-lock-file "$flake#checks.$system.secrets" \
   || die "the secrets check failed (see above). If it names a secret, its readers aren't the hosts that declare it: run 'just secrets-rekey', then switch"
 
 if [ $# -eq 1 ]; then
@@ -77,7 +90,7 @@ nix_eval() {
   nix eval --raw --no-update-lock-file "$@"
 }
 
-registered="$(nix_eval "$root#hosts" --apply 'hosts: builtins.concatStringsSep " " (builtins.attrNames hosts)')"
+registered="$(nix_eval "$flake#hosts" --apply 'hosts: builtins.concatStringsSep " " (builtins.attrNames hosts)')"
 case " $registered " in
   *" $target "*) ;;
   *) die "'$target' is not a registered target (registered: $registered); this machine's hostname must match one, or pass it explicitly to bootstrap" ;;
@@ -86,7 +99,7 @@ esac
 # One evaluation, one fact per line. Command substitution (not process
 # substitution) so a failing nix eval aborts under set -e.
 # shellcheck disable=SC2016
-facts="$(nix_eval "$root#hosts.$target" \
+facts="$(nix_eval "$flake#hosts.$target" \
   --apply 'host: "${host.system}\n${host.login}\n${toString host.uid}\n${host.dotfiles}"')"
 {
   IFS= read -r want_system
@@ -105,8 +118,14 @@ EOF
 
 printf 'switch: %s -> %s (%s) as %s from %s\n' "$selection" "$target" "$system" "$login" "$root"
 
+if [ -n "$revision" ]; then
+  changes=$(git -C "$root" status --porcelain --untracked-files=normal)
+  [ -z "$changes" ] && [ "$(git -C "$root" rev-parse HEAD)" = "$revision" ] \
+    || die "checkout changed; refusing to activate anything other than clean $revision"
+fi
+
 # Local activation only; the lock file is never touched by a switch.
 case "$os" in
-  darwin) exec nh darwin switch --hostname "$target" --no-update-lock-file --no-write-lock-file "$root" ;;
-  nixos) exec nh os switch --hostname "$target" --no-update-lock-file --no-write-lock-file "$root" ;;
+  darwin) exec nh darwin switch --hostname "$target" --no-update-lock-file --no-write-lock-file "$flake" ;;
+  nixos) exec nh os switch --hostname "$target" --no-update-lock-file --no-write-lock-file "$flake" ;;
 esac

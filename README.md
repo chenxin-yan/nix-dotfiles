@@ -78,6 +78,7 @@ Finish with `just doctor`.
 Run `just` for all recipes. Core ones:
 
 - `just switch [target]` — pull, check `flake.nix` + secrets, rebuild, activate (`target` once if hostname differs; Macs run Homebrew `cleanup = "zap"`, deleting undeclared casks/data)
+- `just switch-all` — from a workstation, switch locally and then over SSH, one host at a time. Each host builds the same commit from `origin/main` and may prompt for sudo. Requires clean `main` checkouts that can fast-forward. Unreachable hosts are skipped; other failures are reported at the end and return a nonzero exit code.
 - `just update [input…]` — regenerate `flake.nix`, update lockfile
 - `just write-flake` — regenerate `flake.nix` after `flake-file.inputs` changes
 - `just doctor` — verify host key, decrypted secrets, login key, GitHub auth
