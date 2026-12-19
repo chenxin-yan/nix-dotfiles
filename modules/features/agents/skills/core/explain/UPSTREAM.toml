@@ -5,7 +5,7 @@ commit = "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
 paths = ["skills/teach/SKILL.md"]
 license = "MIT"
 copyright = "Copyright (c) 2026 Lauren Tan"
-taken = "Infer the reader’s goal and familiarity from the conversation. Tailor the explanation of purpose, relevance and mechanism accordingly. Omitted skill dispatch and prescribed pacing."
+taken = "Infer the reader’s goal and familiarity from the conversation. Tailor the explanation of purpose, relevance and mechanism accordingly. Build from the big picture to deeper layers. Omitted skill dispatch and prescribed pacing."
 
 [[upstreams]]
 repo = "https://github.com/owainlewis/agent-skills"

@@ -1,20 +1,22 @@
 ---
 name: explain
-description: Use when the user wants to understand a concept or change, map how a system fits together, or follow a text sketch, code example or guided walkthrough.
+description: Use when the user wants to understand a concept or change, map how parts fit together, or follow a text sketch, code example or walkthrough.
 ---
 
 # Explain
 
-Start from what the reader knows. Answer simple questions directly. For a deeper explanation, carry one example through the answer. Show the outcome, trace what produces it and explain what the reader can predict next.
+Start from what the reader knows. Answer simple questions directly. For deeper explanations, show the result, trace what produces it and explain what the reader can predict next.
 
-Choose the simplest form that makes the point clear. When deciding how to show structure, flow, a change or a comparison, read the matching section of [Examples](references/examples.md).
+Choose the simplest form that answers the question:
 
-- **Structure:** Use a shallow file or component tree. Show who makes each decision, who owns each record and which parts share dependencies. Use a text diagram if the connections are hard to follow in prose. Render a graphic when requested.
-- **Flow:** Use a text call tree to show the order of calls or pseudocode to explain a decision. Follow one input and show how its values change.
-- **Change:** Show what the caller does and sees before and after. Prefer a focused `diff` for small edits and a complete snippet for new or copyable code.
-- **Comparison:** Show how each option handles the same task. Use a compact table for exact values or trade-offs.
-- **Concept:** Define unfamiliar terms. Change one detail in a familiar example to show when the result differs from what the reader expects.
+- **Concept:** Define unfamiliar terms. Vary one detail in a familiar example to show why it matters.
+- **Structure:** Map how the parts connect and what passes between them. Distinguish decision makers from advisers and record owners from readers.
+- **Flow:** Follow one input. Show how its values change and what runs next.
+- **Change:** Show what the caller does and sees before and after.
+- **Comparison:** Show how each option handles the same task.
 
-Show what supports your answer. For code, trace real calls and types. Say what you inferred and what you couldn’t check. One example doesn’t prove a rule. Behavior alone doesn’t reveal intent.
+For text sketches, pseudocode, diffs and tables, read the matching section of [Examples](references/examples.md).
 
-For a guided tour or a request to resume one, read [Walkthrough](references/walkthrough.md).
+For walkthroughs, including follow-up questions and requests to resume, read [Walkthrough](references/walkthrough.md).
+
+Base claims on what you inspected. For code, trace real calls and types. Separate observations from inference. Flag gaps and ask for missing material if it blocks the answer. One example doesn’t prove a rule. Behavior alone doesn’t reveal intent.

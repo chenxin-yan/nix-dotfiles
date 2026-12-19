@@ -1,18 +1,19 @@
 # Explanation examples
 
-These examples use a fictional CSV export tool. Pick the view that answers the reader’s question, not the whole set. Use names and values from the actual case. Label invented examples as illustrations.
+Use names and values from the actual case. Label invented examples like these as illustrations.
 
-## Structure — Who owns what?
+## Structure — Where does `--limit 0` become 100?
+
+Direct exports return no rows. Background exports can return up to 100. Both use the same parser and exporter.
 
 ```text
-src/
-├── cli.ts       Parses command-line options
-├── export.ts    Decides which rows to include
-├── csv.ts       Encodes rows as CSV
-└── storage.ts   Saves the file and returns its URL
+cli.ts parses --limit 0 as the number 0
+├── Direct     → export.ts receives 0
+└── Background → jobs.ts stores 0
+                 └── worker.ts reads 0 → export.ts receives 100
 ```
 
-To change which rows qualify, edit `export.ts`. To change how a comma inside a field is escaped, edit `csv.ts`.
+The queue preserves zero. The worker replaces it with 100 because `job.limit || 100` treats zero as false. With `--limit 1`, both paths pass 1.
 
 ## Flow — What happens to my input?
 
@@ -27,7 +28,7 @@ run(["--limit", "100"])
 
 The parser turns `"100"` into a number. The limit caps the result; it doesn’t guarantee 100 rows.
 
-If the question is about a decision, isolate the branch instead:
+To explain how `export.ts` uses the limit it receives, isolate the decision:
 
 ```text
 if limit is missing: use the default
@@ -42,14 +43,14 @@ otherwise:          take up to limit matching rows
 + const url = await exportReport({ limit: 100 });
 ```
 
-Only the argument changed. The caller still gets a URL.
+Only the argument changed. The caller still gets a URL. For new code the reader needs to copy, show a complete snippet instead of a diff.
 
 ## Comparison — What does each option give me?
 
-| For the same 100-row limit | Direct export | Background export |
-| --- | --- | --- |
-| Call | `await exportReport({ limit: 100 })` | `await startExport({ limit: 100 })` |
-| First result | Report URL | Job ID |
-| If saving fails | The call rejects | The accepted job later reports failure |
+| For the same 100-row limit | Direct export                        | Background export                      |
+| -------------------------- | ------------------------------------ | -------------------------------------- |
+| Call                       | `await exportReport({ limit: 100 })` | `await startExport({ limit: 100 })`    |
+| First result               | Report URL                           | Job ID                                 |
+| If saving fails            | The call rejects                     | The accepted job later reports failure |
 
 A job ID confirms the request was accepted, not that the file exists.
