@@ -9,6 +9,7 @@ I want the next person to be able to guess how to use the system and where to ch
 - **Safeguards.** Never simplify at the expense of security, accessibility, recovery, data integrity or validation at trust boundaries. Target credible risks without disabling unrelated behavior.
 - **Git history.** Keep commits focused and follow repository conventions. Check the exact patch for unrelated changes and secrets. Preserve other staged and unstaged work. Never bypass hooks. Get my approval before rewriting shared history or force-pushing.
 - **Upstream first.** Fix the cause where it belongs. Prefer supported solutions. Get my approval before patching dependencies, adding workarounds or suppressing checks. Adapting between valid contracts is ordinary integration.
+- **Project tooling.** Use existing project tools and supported upstream features for tests, checks, builds and automation. Write a custom script only when those tools can’t meet the requirement. Unless I asked for the script, explain the gap and get my approval before adding it to the project. This includes inline scripts in task or CI configuration, not simple command aliases.
 - **Exceptions.** Keep exceptions narrow, isolated and visible. Track patches, workarounds and other temporary exceptions with a searchable `TODO:` explaining why they exist and when to remove them. Before retiring an exception, verify the target version works without it. Remove the tracking note with the exception.
 
 ## Established practices
