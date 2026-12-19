@@ -11,7 +11,7 @@ switch TARGET='':
 
 # Build the fleet in parallel, then activate one host at a time for sudo
 switch-all:
-    {{ quote(justfile_directory() / "scripts/utils/switch-all.sh") }}
+    @{{ quote(justfile_directory() / "scripts/utils/switch-all.sh") }}
 
 # Check that this machine's declared setup is in effect (read-only)
 doctor:
