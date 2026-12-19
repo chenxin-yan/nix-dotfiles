@@ -43,7 +43,33 @@ Interactive; confirms every write, build, and activation:
 - Defaults: Macs → `workstation desktop`; NixOS → `workstation`
 - **After:** add extra roles if needed → commit host file + `.sops.yaml` + `secrets/` → push → `just switch` other hosts (to accept the new key)
 
-**Raspberry Pi (`pi`):** Pi 5 can't boot NixOS installers from NVMe — flash its image:
+### Replacement disks (`minipc`, `framework`)
+
+For an installed system use the normal rebuild, **not** the installer. [Disko](https://github.com/nix-community/disko) derives the mounts from `modules/hosts/<name>/_disko.nix` and the shared EFI partition in `modules/features/system/disko.nix`. Keep hardware detection separate (`nixos-generate-config --no-filesystems`); don't overwrite the host's other hardware settings.
+
+**A fresh install erases the target.** Verify backups and recovery access first. Disconnect the old disk: the replacement reuses its GPT partition UUIDs. Boot a trusted NixOS installer in UEFI mode, inspect `lsblk -o NAME,MODEL,SIZE,PARTUUID,MOUNTPOINTS`, and identify the **whole** replacement disk by `/dev/disk/by-id/`. The flake has no default target.
+
+Preview from this checkout in Bash (builds the system, **does not write the disk**):
+
+```bash
+host=minipc  # or framework
+disk=/dev/disk/by-id/REPLACE-ME
+src=$(nix flake prefetch --json . | jq -er .storePath)
+args=(--flake "$src#$host" --disk system "$disk" --write-efi-boot-entries)
+if [[ $host == framework ]]; then
+  # The previous swapfile's physical offset is invalid on a new filesystem.
+  args+=(--system-config '{"boot":{"kernelParams":["noresume"]},"systemd":{"sleep":{"settings":{"Sleep":{"AllowHibernation":false}}}}}')
+fi
+nix run --inputs-from . disko#disko-install -- --dry-run "${args[@]}"
+```
+
+- Before a real install, arrange the host's SSH identity for SOPS (restore the verified key pair via `--extra-files` outside the Nix store, or rekey), the workstation login key and a local password for `cyan`. The installer does not restore accounts' credentials or user data. Only run as root without `--dry-run` after checking the target and recovery plan.
+- **Framework:** keep the LUKS recovery passphrase off-device. Plan for [Secure Boot provisioning](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md) and TPM enrollment separately. An empty disk has neither the old signing keys nor the TPM enrollment. Verify passphrase boot before enabling automatic unlock.
+- On the new Framework installation, check `swapon --show` and run `sudo filefrag -v -b4096 /var/lib/swapfile` (4 KiB pages). Set `resume_offset` to the **first physical offset** in the extent starting at logical page 0. Rebuild from the updated checkout without the temporary installer settings and reboot. Check `/sys/power/resume_offset` and `/sys/power/resume` against the file and `lsblk -no MAJ:MIN /dev/mapper/cryptroot` before testing hibernation. Repeat if the file is recreated.
+
+### Raspberry Pi (`pi`)
+
+Pi 5 can't boot NixOS installers from NVMe — flash its image:
 
 1. On an `aarch64-linux` builder, trust `nixos-raspberrypi.cachix.org` (else builds vendor kernel locally)
 2. Build `.#nixosConfigurations.pi.config.system.build.sdImage` and flash drive
