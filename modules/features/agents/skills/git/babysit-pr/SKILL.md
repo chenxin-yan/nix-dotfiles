@@ -21,7 +21,7 @@ Wait for notifications or check at intervals. Stop at agreed limits, repeated fa
 
 ## Report
 
-Default to one report with these `##` headings. Omit empty Feedback and Blockers sections.
+By default, use these `##` headings in order and omit empty Feedback and Blockers sections:
 
 - **PR status:** Links, revisions, readiness and monitoring status. Include known approvals and open thread counts.
 - **Checks:** CI and bot results. Pending, stale or unknown results aren’t passes.

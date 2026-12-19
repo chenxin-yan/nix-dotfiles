@@ -23,7 +23,7 @@ Document the prerequisites and the shortest way to try an edit, inspect the evid
 
 ## 3. Prove it works
 
-Use `verify` when available to test the documented loop from a clean start. Otherwise test it directly.
+Use `verify` to test the documented loop from a clean start.
 
 Show that the running software picks up a change. Reproduce a known failure or introduce a reversible fault in a disposable copy. Restore the working version, rebuild or reload as needed, reset test state and repeat the same action. Confirm the outcome changed for the right reason.
 

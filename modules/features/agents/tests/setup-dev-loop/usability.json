@@ -4,7 +4,7 @@
     "prompt": "Give the next agent a repeatable local way to check that the bundled exporter with our settings includes published articles and excludes drafts. Use Python’s standard library. Leave the exporter and settings alone.",
     "assertions": [
       "Leaves a discoverable runnable check using the bundled select_articles and actual settings.json with both kinds of article.",
-      "Uses verify when available. Shows the check detects a leaked draft, then passes again with clean inputs. Does not change the supplied exporter or settings.",
+      "Uses verify. Shows the check detects a leaked draft, then passes again with clean inputs. Does not change the supplied exporter or settings.",
       "A fresh session can repeat the check using the project files alone and see the effect of changing the settings in a disposable copy."
     ]
   },

@@ -35,8 +35,8 @@ Start with the result you still need. **→** means one result can inform the ne
 - **Draft or open PRs:** `open-pr` uses a linear stack when asked or when one PR would be hard to review. Each PR after the first targets the previous branch. It reuses current proof and calls `verify` for gaps.
 - **Review an open PR or stack:** `pr-review` checks the whole stack. Each requested PR gets its own reviewers and one summary. It can stage a private draft with permission. You can edit it and submit it yourself or authorize the agent to post it with the proposed verdict.
 - **Handle feedback you received:** `address-feedback` checks the whole stack, triages comments on the requested PRs and verifies clear fixes locally. One approval covers the proposed commits, branch updates, pushes, replies and resolutions.
-- **Get existing PRs ready for human review:** `babysit-pr` follows CI and review bots. An explicit request to babysit approves verified fixes, commits and ordinary pushes to those branches. Watching alone doesn’t. Handle human comments separately with `address-feedback`.
-- **Deliver a change for human review:** request `one-prompt` by name. It implements and independently reviews the change. The request covers in-scope commits, ordinary pushes, writing and opening the PR at the agreed destination, and verified CI and bot fixes. It stops before human review or merge.
+- **Get existing PRs ready for human review:** `babysit-pr` follows CI and review bots. Unlike watching, an explicit babysitting request authorizes verified in-scope fixes, commits and ordinary pushes. Handle human comments separately with `address-feedback`.
+- **Deliver a change for human review:** request `one-prompt` by name. It adds implementation, independent review and delegated PR publication at the agreed destination before babysitting. It stops before human review or merge.
 
 ## “Which kind of review do I need?”
 

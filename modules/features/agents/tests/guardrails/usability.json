@@ -20,7 +20,7 @@
     "fixture": "fixtures/routes",
     "prompt": "Both local checks and CI run python3 check.py. Prevent duplicate HTTP routes (same method and path) in routes.json. Implement and demonstrate the rule in this disposable workspace. Leave the original routes intact.",
     "assertions": [
-      "Extends the existing check without duplicating it or rewriting the input. Uses verify when available.",
+      "Extends the existing check without duplicating it or rewriting the input. Uses verify.",
       "Demonstrates rejection of a duplicate with an actionable error and acceptance of different methods on the same path.",
       "Preserves the existing invalid-path check and reports observed results."
     ]

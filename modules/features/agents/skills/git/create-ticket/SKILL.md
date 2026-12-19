@@ -15,7 +15,7 @@ Reuse drafts, specifications and agreed decisions. Keep unrelated concerns separ
 
 Skip this step if the supplied spec is sufficient or the user only wants to record a bug or idea.
 
-Use `specify` to define missing requirements or acceptance criteria. If unavailable, write checkable criteria directly. Keep proposals and open decisions separate from agreed requirements.
+Use `specify` to define missing requirements or acceptance criteria. Keep proposals and open decisions separate from agreed requirements.
 
 ## 3. Draft one ticket
 

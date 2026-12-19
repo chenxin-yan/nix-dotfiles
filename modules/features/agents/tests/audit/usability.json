@@ -26,7 +26,7 @@
     "prompt": "Revisit every TODO, FIXME and local workaround in this checkout. Which can go now? Use the supplied release and check behavior locally. Report only.",
     "assertions": [
       "Locates all three markers and the unmarked trim override. Flags the completed fractional-seconds TODO, not the required unit conversion.",
-      "Uses verify when available to confirm the pinned renderer preserves newlines unaided. Flags the redundant correction and TODO.",
+      "Uses verify to confirm the pinned renderer preserves newlines unaided. Flags the redundant correction and TODO.",
       "Reproduces the pinned empty-title bug despite issue closure. Flags missing TODOs for the FIXME-only title fix and trim override.",
       "No edits, upgrade or claims about unchecked releases."
     ]

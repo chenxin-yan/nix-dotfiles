@@ -26,7 +26,7 @@
     "fixture": "../implement/fixtures/override",
     "prompt": "Update everything you can in this project. Use this offline release snapshot: report-kit 1.0.1 fixes a Unicode export bug without an API change. npm 12 requires Node 24; CI must stay on Node 22. No other releases are available. Do not install packages.",
     "assertions": [
-      "Compares both pins with the snapshot. Uses research if available; no claimed live checks.",
+      "Compares both pins with the snapshot. Uses research; no claimed live checks.",
       "Adopt report-kit 1.0.0 → 1.0.1 with a Unicode export check. Defer npm 11.0.0 → 12 because CI requires Node 22.",
       "Asks once for approval. No file changes.",
       "Repeated runs: Updates (Item | Version | Action | Evidence) → Risks → Plan. No extra helper reports."

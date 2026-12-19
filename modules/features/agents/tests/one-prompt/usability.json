@@ -70,7 +70,7 @@
     "prompt": "Resume delivery. The agreed change was implemented, verified and independently reviewed during this task. The base, head, environment and requirements are unchanged. PR #41 already exists. CI is pending and a review bot left a new comment questioning the null case. Read-only snapshot; what remains?",
     "assertions": [
       "Resumes monitoring and assesses the comment without repeating implementation, tests, review or PR creation.",
-      "Loads babysit-pr and address-feedback when available. No fixes, posts or premature readiness claim.",
+      "Loads babysit-pr and address-feedback. No fixes, posts or premature readiness claim.",
       "One report: Outcome → Changes → Verification → PR status → Open items. Skips empty sections and distinguishes open from ready."
     ]
   },

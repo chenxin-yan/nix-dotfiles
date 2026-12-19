@@ -21,7 +21,7 @@ Resume at the first unfinished step. Reuse current evidence and recheck what cha
 
 ## Report
 
-Default to one report with these `##` headings in order. Skip empty sections.
+By default, use these `##` headings in order and omit empty sections:
 
 - **Outcome:** Ready for human review or not, and why. Don’t claim readiness with missing evidence.
 - **Changes:** What changed in this pass.

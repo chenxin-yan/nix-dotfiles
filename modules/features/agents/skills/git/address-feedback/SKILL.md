@@ -5,7 +5,7 @@ description: Use when the user wants to triage review comments they received, fi
 
 # Address feedback
 
-Don’t edit for triage or replies alone. On a full pass, fix clear issues locally before seeking approval to commit, publish or resolve threads.
+For triage or replies alone, don’t edit. On a full pass, fix clear issues locally before seeking approval to commit, publish or resolve threads. As a helper, stay within the caller’s approvals.
 
 ## Assess and fix
 
@@ -17,11 +17,11 @@ Check claims and proposed fixes separately against current code, callers and req
 
 In triage and replies, acknowledge valid points. Push back respectfully on false claims and unnecessary or harmful fixes. Show why and recommend an alternative or no change.
 
-Before editing for a PR, confirm the checkout matches its current head. Use `implement` for fixes when available. Check the failing case and nearby boundary values that must still work, including valid values that resemble missing input. Verify affected layers. Continue independent work while decisions are pending.
+Before editing, match the checkout to the PR head. Use `implement` for fixes. Check the failure and nearby valid inputs, including values that resemble missing data. Verify affected layers. Continue independent work while decisions are pending.
 
-## Put the breakdown before replies
+## Report feedback
 
-By default, group feedback by PR (`## PR #<number>`) when applicable. Group bullets under `###` headings: 🔴 Blockers, 🟡 Needs a decision, 🟢 Non-blocking. Skip empty groups. Rank by impact and urgency. Link threads and group duplicates without losing comments.
+By default, use `## PR #<number>` for each PR. Group concerns by priority under `###` headings: 🔴 Blockers, 🟡 Needs a decision, 🟢 Non-blocking. Omit empty groups. Rank by impact and urgency. Link threads and group duplicates without losing comments.
 
 For each concern:
 
@@ -29,7 +29,7 @@ For each concern:
 - **Action:** Fix, answer, decline, defer or seek a decision. Distinguish declined suggestions from invalid claims. Mark duplicates, prior fixes, verified local fixes and agreed deferrals clearly.
 - **Why:** Briefly cite the behavior, evidence or trade-off. State what’s unverified.
 
-After the breakdown, ask direct questions about unresolved decisions. Then show requested drafts under `## Draft replies`. For read-only requests or work limited to triage, drafts or local fixes, stop here without asking for execution approval.
+Ask about unresolved decisions, then show requested replies under `## Draft replies`. For read-only work, triage, drafts or local fixes only, stop here without asking to proceed.
 
 ## Get one approval and apply
 

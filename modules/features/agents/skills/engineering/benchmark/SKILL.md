@@ -23,7 +23,7 @@ Check what’s timed. To measure completed work, consume lazy results and await 
 
 ## Report
 
-For measurements or an assessment, default to these `##` headings in order. Skip empty sections:
+By default, use these `##` headings in order for measurements or assessments. Omit empty sections:
 
 - **Conclusion:** What the evidence establishes about the primary metric. Say if the question remains open.
 - **Results:** Give measurements with units, sample size and variation. For comparisons, use `| Option | Result | Sample size | Variation |`. Note errors and skipped work. Omit this section without measurements.

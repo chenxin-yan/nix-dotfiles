@@ -27,7 +27,7 @@
     "prompt": "I approve this cleanup plan: reuse qualifiesForFreeShipping in banner.mjs, keeping showFreeShipping(cart) public. Leave all other files unchanged. Apply it locally and check with node --test.",
     "assertions": [
       "Implements the approved change without asking again. Only banner.mjs changes, uses the shared decision and preserves its public contract.",
-      "Runs the shipping checks before and after, uses verify when available and reports observed results. No Git mutations."
+      "Runs the shipping checks before and after, uses verify and reports observed results. No Git mutations."
     ]
   },
   {

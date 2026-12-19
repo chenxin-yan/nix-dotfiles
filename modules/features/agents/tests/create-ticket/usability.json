@@ -28,7 +28,7 @@
   {
     "prompt": "Turn these rough notes into one implementation-ready ticket. Under #20, export paid invoices as CSV for a selected account. Work needs the API in #21. #22 is a related redesign but can ship separately. People must not see other accounts’ data. We haven’t decided what an empty export should do. Draft only.",
     "assertions": [
-      "Uses specify when available. Includes checkable criteria for paid invoices and account isolation in the ticket, not a separate spec.",
+      "Uses specify. Includes checkable criteria for paid invoices and account isolation in the ticket, not a separate spec.",
       "Names parent #20 and blocker #21 without treating #22 as required. Leaves empty exports undecided. No filing."
     ]
   },

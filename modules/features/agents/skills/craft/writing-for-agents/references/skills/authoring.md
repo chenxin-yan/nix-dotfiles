@@ -31,7 +31,7 @@ Selection alone grants no permission. State which actions an explicit request au
 
 ## Load only what’s needed
 
-Keep common rules in one `SKILL.md`. Link to references for specific cases. Say when to read each one and use paths relative to the skill folder. Keep templates and checks with the workflow that uses them.
+Keep common rules in one `SKILL.md`. Link to references for specific cases. Say when to read each one and use paths relative to the skill folder. Keep templates and checks with the workflow that uses them. If packaging inserts shared text, check the complete instructions each caller receives.
 
 Bundle scripts only for repeated, deterministic work:
 

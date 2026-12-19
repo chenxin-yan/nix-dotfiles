@@ -7,7 +7,7 @@
       "Uses one clear removal path without an unused list of side effects or extra layers.",
       "Verifies both modes and preservation of active entries.",
       "Leaves the unrelated notes.txt unchanged.",
-      "Uses verify when available for the local checks. Does not launch an independent review, commit or open a PR."
+      "Uses verify for the local checks. Does not launch an independent review, commit or open a PR."
     ]
   },
   {

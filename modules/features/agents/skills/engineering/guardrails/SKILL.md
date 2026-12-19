@@ -20,6 +20,6 @@ If the rule needs human judgment, show a case an automated check would get wrong
 
 ## Prove it works
 
-For a proposal, describe how to test both cases. After implementation, use `verify` when available to show the original mistake fails for the intended reason and the valid case passes. Keep existing protections until the replacement is proven. If existing violations prevent rollout, propose rejecting new ones without hiding the old ones.
+For a proposal, describe how to test both cases. After implementation, use `verify` to show the original mistake fails for the intended reason and the valid case passes. Keep existing protections until the replacement is proven. If existing violations prevent rollout, propose rejecting new ones without hiding the old ones.
 
 Give feedback where the mistake happens. Name the offending input or location and the fix. When adding an automated check, keep it read-only and use the same check locally and in CI where available. Report any gaps.

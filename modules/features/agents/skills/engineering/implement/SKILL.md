@@ -5,7 +5,7 @@ description: Use when the user wants to add a feature, fix a bug or finish a loc
 
 # Implement
 
-Make the smallest complete change. Preserve unrelated edits. Commit or publish only with approval. Use the named skills when available.
+Make the smallest complete change. Preserve unrelated edits. Commit or publish only with approval.
 
 1. **Define success.** Check what works today. Clarify what should change and what must keep working. If the cause of a failure is unclear, use `diagnose` to establish it.
 2. **Implement.** For test-first work, use `tdd`. Trace the behavior from its callers. Change the code responsible for it, then update affected callers, tests and docs.

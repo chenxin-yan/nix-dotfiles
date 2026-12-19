@@ -18,7 +18,7 @@ Skip this step for blind comparisons. Otherwise, share read-only copies or diffs
 
 ## Compare the results
 
-Check each solution independently of its author under the same conditions. If none qualifies or evidence is missing, say so. Use `evaluate` when available to compare qualifying options against the agreed criteria. Otherwise weigh the trade-offs directly and prefer the simpler option on a tie.
+Check each solution independently of its author under the same conditions. If none qualifies or evidence is missing, say so. Use `evaluate` to compare qualifying options against the agreed criteria. Prefer the simpler option on a tie.
 
 Give one comparison. Unless asked otherwise, lead with your recommendation and why, then list each alternative’s actual model, status, verified findings and location. Flag any gaps.
 

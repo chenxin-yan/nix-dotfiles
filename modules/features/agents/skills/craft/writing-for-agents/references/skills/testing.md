@@ -36,9 +36,9 @@ In `usability.json`, pair realistic prompts with observable assertions. Include 
 ]
 ```
 
-Load the skill explicitly. Send only the prompt. Inspect the answer, tool calls and file changes. Check facts directly. Judge quality against clear criteria. A plan doesn’t prove what the agent did or avoided. Mark missing evidence as unverified.
+Load the skill explicitly as shipped, including any shared text inserted during packaging. Send only the prompt. Inspect the answer, tool calls and file changes. Check facts directly. Judge quality against clear criteria. A plan doesn’t prove what the agent did or avoided. Mark missing evidence as unverified.
 
-Test a task alone and with a requested follow-up. Check that the agent stays in scope and passes the right result to the next step. For named helpers, check the trace for actual use when applicable. Test without them too: does the workflow still meet its requirements or report the blocker?
+Test a task alone and with a requested follow-up. Check that the agent stays in scope and passes the right result to the next step. Check the trace for expected helper calls. For optional helpers, also test without them. Does the workflow still meet its requirements or report the blocker?
 
 For recurring reports, repeat the same case. Compare section names, field order and grouping, not exact prose. Check an empty result and a requested format. Helpers shouldn’t produce extra reports.
 

@@ -8,12 +8,12 @@ description: Use when asked for another model’s perspective or a second opinio
 If you’re giving the second opinion, answer without delegating. If you’re seeking one, consult a different model only when authorized.
 
 1. **Confirm the model.** Verify that the selected model is available and different from yours. Otherwise, ask which other model to consult. A new session or alias doesn’t count. Report failures and ask before switching.
-2. **Ask independently.** Use `prompt-agent` when available for a neutral brief. Check provider access before sharing. Give each model the same question in a fresh session, with only necessary, authorized evidence and constraints. Ask for reasons, not changes. Withhold your conclusions and other answers.
+2. **Ask independently.** Use `prompt-agent` for a neutral brief. Check provider access before sharing. Give each model the same question in a fresh session, with only necessary, authorized evidence and constraints. Ask for reasons, not changes. Withhold your conclusions and other answers.
 3. **Check the answers.** Verify the claims that matter. Explain where the models agree or disagree and which facts, assumptions or priorities account for the difference. Weigh evidence, not votes.
 
 ## Report
 
-Once another model responds, default to these `##` headings in order:
+By default, use these `##` headings in order once another model responds:
 
 - **Recommendation:** Give your own advice and say whether the other opinions changed it.
 - **Individual opinions:** Summarize only the other models’ answers. Name each model and note any missing responses.
