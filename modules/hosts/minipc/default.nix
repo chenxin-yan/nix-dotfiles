@@ -9,6 +9,7 @@
     features = with config.features; [
       server
       workstation
+      t3-fast-sync
     ];
 
     nixos =
