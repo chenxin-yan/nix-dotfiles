@@ -1,0 +1,10 @@
+# Check Git work
+
+Use `git ls-remote` to identify live off-machine refs. Confirm one of their current commits contains the tip. If needed, fetch the ref with `git fetch --no-prune --no-tags --refmap= <remote> <ref>` and recheck its ID. Don’t prune or count stale tracking refs as backups. A **merged** PR with that exact head commit also counts, even for a squash merge. Check every tip. Ask about open, unmerged or mismatched PRs.
+
+- **Worktrees (`WT`):** require `dirty=0`, tip proof and regenerable ignored files (`git status --porcelain --ignored`). Check each initialized submodule for edits and unpushed commits; force bypasses these checks. Ask about locked trees and those under `$HOME/.*` after inspecting session state read-only. Offer to pin stranded detached tips to a branch. Use `git worktree remove`; for prunable entries review the entire `git worktree prune --dry-run` result before pruning.
+- **Branches:** list `git for-each-ref refs/heads` per clone. Keep default and checked-out branches. Require tip proof before `git branch -d`.
+- **Stashes:** inspect `git stash show --include-untracked --stat 'stash@{N}'` for each and ask. Recheck the approved stash ID before dropping each entry with `git stash drop 'stash@{N}'`, highest index first.
+- **Clones (`REPO`):** check linked trees first. For temporary clones, apply worktree checks and verify every local ref and stash, including tags and checkpoints, against live remote evidence. Keep deliberate checkouts (`dev`, dotfiles, tools) until 90 days idle, then ask.
+- **Checkpoint stores:** the survey’s depth limit can miss repositories inside tool state. Search each candidate tree at full depth for `.git` files and directories, and for `HEAD` beside `objects/` and `refs/`. Check `git --git-dir="$dir" rev-parse --is-bare-repository` even when the directory is named `.git`. For bare stores, inspect refs, detached tips and linked worktrees instead of running `git status`. Ask about local history or unreadable stores before touching any enclosing path.
+- **Orphans:** ask before removal. If the clone moved, offer `git worktree repair`.

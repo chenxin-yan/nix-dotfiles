@@ -1,18 +1,30 @@
 #!/usr/bin/env bash
-# Read-only residue survey for the system-cleanup skill: one tab-separated
-# line per candidate. Sticks to what macOS and Linux share, so the same file
-# surveys a remote machine:  ssh <host> bash -s < survey.sh
-#
-# Line kinds:
-#   MACHINE    host, OS, uptime, free disk
-#   PATHS      resolved dev and atlas roots from the machine's environment
-#   REPO       clone (or submodule with linked worktrees), with branch/stash counts
-#   WT         worktree of the REPO above; `primary` is the clone itself
-#   ORPHAN     checkout whose owning repo is gone
-#   XDG        kind, resolved root, coverage (ok, empty, missing or partial)
-#   USAGE      kind, KiB, top-level path within that root (not a removal verdict)
-#   TMP        own entries in a temp dir, and how many are older than 7 days
-#   PROC       own process running for over a day: pid, parent pid, age, executable name
+if [ "$#" -eq 1 ] && [ "$1" = --help ]; then
+  cat <<'HELP'
+Usage: bash survey.sh [--help]
+       ssh <host> bash -s < survey.sh
+
+With no arguments, run a read-only survey and print tab-separated rows.
+Exit 0 for help or a completed survey, including partial coverage.
+Check XDG status and stderr for gaps. Invalid arguments exit 2.
+
+Line kinds:
+  MACHINE    host, OS, uptime, free disk
+  PATHS      resolved dev and atlas roots from the machine's environment
+  REPO       clone (or submodule with linked worktrees), with branch/stash counts
+  WT         worktree of the REPO above; `primary` is the clone itself
+  ORPHAN     checkout whose owning repo is gone
+  XDG        kind, resolved root, coverage (ok, empty, missing or partial)
+  USAGE      kind, KiB, top-level path within that root (not a removal verdict)
+  TMP        own entries in a temp dir, and how many are older than 7 days
+  PROC       own process running for over a day: pid, parent pid, age, executable name
+HELP
+  exit 0
+elif [ "$#" -ne 0 ]; then
+  printf '%s\n' 'Usage: bash survey.sh [--help]' >&2
+  exit 2
+fi
+
 # Keep `git status` from rewriting the index: the survey must leave no trace,
 # and index mtime is half of idle_days.
 export GIT_OPTIONAL_LOCKS=0
