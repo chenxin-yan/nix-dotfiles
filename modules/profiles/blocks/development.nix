@@ -17,6 +17,7 @@
     markdown
     nix
     python
+    rust
     terraform
     typescript
     web
