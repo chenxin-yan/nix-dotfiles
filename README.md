@@ -75,6 +75,8 @@ Finish with `just doctor`.
 
 ## Daily use
 
+On `framework`, choose **Umbriel** at the Noctalia greeter to try it, or **Niri** to return to the existing session. In Umbriel, Alt+Shift+Space switches the current workspace between scrolling and Dwindle. Hold G or H for Hyper: Hyper+Space opens a new Ghostty window and Hyper+B opens a new Helium window. Super+Tab switches windows; Alt+Tab returns to the previous workspace.
+
 Run `just` for all recipes. Core ones:
 
 - `just switch [target]` — pull, check `flake.nix` + secrets, rebuild, activate (`target` once if hostname differs; Macs run Homebrew `cleanup = "zap"`, deleting undeclared casks/data)

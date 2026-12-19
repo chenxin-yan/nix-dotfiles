@@ -22,6 +22,7 @@
     features = with config.features; [
       workstation
       desktop
+      umbriel # Optional second session; desktop still provides niri.
     ];
 
     nixos =

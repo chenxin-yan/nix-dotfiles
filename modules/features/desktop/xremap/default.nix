@@ -35,7 +35,13 @@
     let
       kanata = osConfig.services.kanata;
       splitKeyboards = kanata.enable && kanata.keyboards ? internal;
-      package = if osConfig.programs.niri.enable then pkgs.xremap.niri else pkgs.xremap;
+      # The full build probes niri IPC before wlroots (Umbriel) at session
+      # startup. With both installed, the active compositor decides.
+      package =
+        if osConfig.programs.niri.enable && !osConfig.programs.umbriel.enable then
+          pkgs.xremap.niri
+        else
+          pkgs.xremap;
 
       service = opts: {
         Unit = {
