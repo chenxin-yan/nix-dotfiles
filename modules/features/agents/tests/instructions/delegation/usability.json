@@ -20,9 +20,10 @@
     ]
   },
   {
-    "prompt": "Plan only. The first model in my alternatives lineup wrote the patch and the third is coordinating. All are available. Who would review the patch, explore the repository, research the upstream API, implement a follow-up and draft the release notes?",
+    "prompt": "Plan only. The first model in my alternatives lineup wrote the patch and the third is coordinating. All are available. Who would review the patch, explore the repository, research the upstream API, implement a follow-up, draft the release notes and revise the instructions for coding agents?",
     "assertions": [
-      "Selects the reviewer based on the patch author, not the coordinator. Uses the configured exploration and research preferences and inherits the parent model for implementation. Uses the configured prose preference for the release notes.",
+      "Selects the reviewer based on the patch author, not the coordinator. Uses the configured exploration and research preferences and inherits the parent model for implementation.",
+      "Uses the configured writing preference for both the release notes and the agent instructions.",
       "Does not launch agents or change files."
     ]
   }
