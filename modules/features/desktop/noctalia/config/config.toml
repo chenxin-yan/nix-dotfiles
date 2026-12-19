@@ -7,6 +7,8 @@
 polkit_agent = true
 # This file is the setup; don't open the first-run wizard on a fresh profile.
 setup_wizard_enabled = false
+# Vicinae owns history (Super+Shift+V). Live copy and paste stay enabled.
+clipboard_enabled = false
 
 # Keep the login screen's wallpaper and palette in step with the shell's
 # (allowed without a password by noctalia/default.nix).
@@ -99,15 +101,13 @@ empty_color = "surface_container"
 
 # Lock screen: a large clock, the date, and a bare password field over the
 # blurred wallpaper. The noctalia-greeter settings in default.nix match it.
-# Positions are logical px on eDP-1 (1646x1097). Leaving the lock screen
-# widget editor saves its whole layout to settings.toml, which then overrides
-# this section; delete [lockscreen_widgets] there after using it. So does
-# Noctalia when a new output appears: it adds a default-styled login box.
+# Each display needs its own positions in logical pixels. Match the Dell by
+# model because its connector can change after docking. Keep the old widget
+# IDs for saved settings; only `output` selects the monitor.
 #
-# Widgets bind to one connector and Noctalia 5.2 has no "every output"
-# option, so the Dell (DP-3, niri/config.kdl) gets a copy of the set, its
-# positions scaled to 2194x1234. Another connector gets Noctalia's default
-# login box only.
+# The editor and monitor changes can save a layout that overrides this one.
+# If the Dell still targets DP-3, check [lockscreen_widgets] in
+# ~/.local/state/noctalia/settings.toml for stale `output` overrides.
 [lockscreen]
 transition = ["fade"]
 transition_duration = 500
@@ -171,7 +171,7 @@ background_opacity = 0.6
 
 [lockscreen_widgets.widget.lock-time-dp3]
 type = "clock"
-output = "DP-3"
+output = "DELL S2725QC"
 cx = 1097.0
 cy = 450.0
 box_width = 520.0
@@ -184,7 +184,7 @@ shadow = false
 
 [lockscreen_widgets.widget.lock-date-dp3]
 type = "clock"
-output = "DP-3"
+output = "DELL S2725QC"
 cx = 1097.0
 cy = 562.0
 box_width = 360.0
@@ -198,7 +198,7 @@ color = "on_surface_variant"
 
 [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
 type = "login_box"
-output = "DP-3"
+output = "DELL S2725QC"
 cx = 1097.0
 cy = 967.0
 
