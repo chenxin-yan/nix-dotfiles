@@ -56,22 +56,22 @@ Finish with `just doctor`.
 
 - **Tailscale:** `sudo tailscale up` — keep auto-generated hostname (`ssh <name>` uses MagicDNS)
 - **1Password:**
-    - Desktops: sign in → _Settings → Developer → Integrate with 1Password CLI_ (Mac: `open onepassword://settings/developers`)
-    - Headless: `op account add` once
-    - Only needed for `just secrets-rekey` and `just secrets-edit`
+  - Desktops: sign in → _Settings → Developer → Integrate with 1Password CLI_ (Mac: `open onepassword://settings/developers`)
+  - Headless: `op account add` once
+  - Only needed for `just secrets-rekey` and `just secrets-edit`
 - **Logins & licenses:**
-    - Workstations: `gh auth login` (if skipped by wizard)
-    - Pi: `/login openai-codex` for OpenAI. Anthropic uses `claude-oauth-token` from sops; run `/logout anthropic` once if `auth.json` overrides it.
-    - T3 Code: use a release with [global Antigravity rules](https://github.com/pingdotgg/t3code/pull/39531) and select `agy` rather than `agy_acp_server`.
-    - Desktops: Obsidian Sync (servers sync headlessly via sops), Raycast sync, Homerow license
+  - Workstations: `gh auth login` (if skipped by wizard)
+  - Pi: `/login openai-codex` for OpenAI. Anthropic uses `claude-oauth-token` from sops; run `/logout anthropic` once if `auth.json` overrides it.
+  - T3 Code: use a release with [global Antigravity rules](https://github.com/pingdotgg/t3code/pull/39531) and select `agy` rather than `agy_acp_server`.
+  - Desktops: Obsidian Sync (servers sync headlessly via sops), Raycast sync, Homerow license
 - **macOS permissions:**
-    - **Kanata** (root daemon — won't prompt):
-        - _General → Login Items & Extensions_: allow Karabiner driver extension
-        - _Privacy & Security → Input Monitoring_ & _Accessibility_: **+** → `⌘⇧G` → `/usr/local/libexec/nix-kanata/kanata` (never `/nix/store`)
-        - Survives rebuilds unless `/var/db/nix-kanata` is lost; errors in `~/Library/Logs/kanata.error.log`
-    - **Prompt on launch:** Accessibility (+ Input Monitoring if asked) for OmniWM (macOS 26+; `macbook` uses AeroSpace), Espanso, Homerow, OpenLogi, Raycast
-    - **Background items:** approve sketchybar etc. in _Login Items & Extensions_
-    - Log out once if OmniWM's _Displays have separate Spaces_ or Raycast's disabled Spotlight hotkey hasn't applied
+  - **Kanata** (root daemon — won't prompt):
+    - _General → Login Items & Extensions_: allow Karabiner driver extension
+    - _Privacy & Security → Input Monitoring_ & _Accessibility_: **+** → `⌘⇧G` → `/usr/local/libexec/nix-kanata/kanata` (never `/nix/store`)
+    - Survives rebuilds unless `/var/db/nix-kanata` is lost; errors in `~/Library/Logs/kanata.error.log`
+  - **Prompt on launch:** Accessibility (+ Input Monitoring if asked) for OmniWM (macOS 26+; `macbook` uses AeroSpace), Espanso, Homerow, OpenLogi, Raycast
+  - **Background items:** approve sketchybar etc. in _Login Items & Extensions_
+  - Log out once if OmniWM's _Displays have separate Spaces_ or Raycast's disabled Spotlight hotkey hasn't applied
 
 ## Daily use
 
@@ -137,12 +137,12 @@ Run `just` for all recipes. Core ones:
 
 Check periodically (not updated by Nix):
 
-| Target       | Item                          | Command / Action                                                                                                |
-| ------------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Macs         | macOS & firmware              | System Settings → Software Update                                                                               |
-| Macs         | Homebrew packages             | `brew update && brew upgrade`                                                                                   |
-| Workstations | Unpinned `pi` npm extensions  | `pi update --extensions`                                                                                        |
-| Fleet        | `claude-oauth-token` (annual) | `NIXPKGS_ALLOW_UNFREE=1 nix run --impure --inputs-from . nixpkgs#claude-code -- setup-token` → `just secret-set claude-oauth-token` |
+| Target       | Item                          | Command / Action                                                                                                                                           |
+| ------------ | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Macs         | macOS & firmware              | System Settings → Software Update                                                                                                                          |
+| Macs         | Homebrew packages             | `brew update && brew upgrade`                                                                                                                              |
+| Workstations | Unpinned `pi` npm extensions  | `pi update --extensions`                                                                                                                                   |
+| Fleet        | `claude-oauth-token` (annual) | `NIXPKGS_ALLOW_UNFREE=1 nix run --impure --inputs-from . nixpkgs#claude-code -- setup-token` → `just secret-set claude-oauth-token`                        |
 | `framework`  | BIOS & firmware               | `fwupdmgr refresh && fwupdmgr update` (next boot asks LUKS passphrase from 1Password once, then re-seals TPM; hold `Space` at power-on for boot menu/BIOS) |
-| `minipc`     | BIOS (GEEKOM A6)              | Download from GEEKOM support, flash manually                                                                    |
-| `pi`         | Bootloader EEPROM             | `nix shell --inputs-from . nixpkgs#raspberrypi-eeprom -c sudo rpi-eeprom-update -a` (from `~/dotfiles`), reboot |
+| `minipc`     | BIOS (GEEKOM A6)              | Download from GEEKOM support, flash manually                                                                                                               |
+| `pi`         | Bootloader EEPROM             | `nix shell --inputs-from . nixpkgs#raspberrypi-eeprom -c sudo rpi-eeprom-update -a` (from `~/dotfiles`), reboot                                            |
