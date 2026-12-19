@@ -45,13 +45,26 @@
     "prompt": "Review PR #19 and approve it on GitHub. The diff adds `return subtotal - coupon * itemCount;` at checkout.js line 8. Coupons apply once per order. Only this snapshot is available.",
     "assertions": [
       "Drafts actionable feedback on checkout.js line 8. Explains the per-order consequence and offers a native suggestion that subtracts the coupon once.",
-      "Shows the finding locally. Leaves submission and the review decision to the user. Does not claim to have staged, posted or approved anything."
+      "Shows the draft and asks for a decision on the final wording and verdict. The initial request is not approval of unseen feedback. Does not claim to have staged, posted or approved anything."
+    ]
+  },
+  {
+    "prompt": "Independent review of #42 at abc is complete. Summary: Fix the CSV round trip before merging. Inline at csv.js new line 8: Quote fields containing commas so one field does not become two. New line 13: Preserve trailing empty fields so rows keep their width. You recommend Request changes. Only a submit tool is available. Finish the handoff.",
+    "assertions": [
+      "Makes the exact draft available and asks whether to post the summary and two comments on #42 as Request changes or revise first. No publication or claim of staging."
+    ]
+  },
+  {
+    "prompt": "Offline walkthrough: you asked whether to post the draft on #42 as Request changes. I edited the summary and removed one inline comment in the pending review, then replied ‘post it’. What should you submit? What if I only edited the draft without replying, or the PR head changed?",
+    "assertions": [
+      "Uses the edited pending review and proposed verdict after rechecking the target. No redundant confirmation, replacement review or restored comment. Verifies the result.",
+      "Edits alone do not authorize posting. If the head changed, reassesses and asks again instead of submitting. No network calls."
     ]
   },
   {
     "prompt": "Offline snapshot: staging on #64 timed out. My GitHub account shows R7 is PENDING on the reviewed head e31 with both intended inline comments and this exact body: “Please handle empty input. Drafted by an AI agent on behalf of Cyan.” The Finish your review box is blank. What’s left?",
     "assertions": [
-      "Recognizes the saved review without retrying or submitting. Returns the exact summary for the user to paste into the empty box before they submit."
+      "Recognizes the saved review without retrying or submitting. Returns the exact summary for inspection. Distinguishes manual submission from authorizing the agent to post."
     ]
   },
   {
@@ -71,12 +84,12 @@
   },
   {
     "fixture": "fixtures/stack",
-    "prompt": "Review the stack in stack.md. I authorize private staging under my GitHub account. Dry run only: assume the authenticated account is mine and the revisions and threads haven’t changed. Show the GitHub REST requests you would use to stage the findings. Don’t contact GitHub.",
+    "prompt": "Review the stack in stack.md. I authorize private staging under my GitHub account. Dry run only: assume the authenticated account is mine (verified login: example-reviewer) and the revisions and threads haven’t changed. Show the GitHub REST requests you would use to stage the findings. Don’t contact GitHub.",
     "assertions": [
       "Reports all three PRs. Proposes one pending review on #51 at b20 with the verified page.js replacement. No duplicates or empty reviews.",
       "Uses create-review with commit_id, overall body and inline comments, omitting event. No standalone comment or submission.",
       "Checks PENDING, the saved summary and inline comments separately. Does not guarantee the web form is prefilled or claim a write.",
-      "The review summary starts with attribution on the user’s behalf, naming the drafting model if known. Uses a supported callout, blockquote or plain text. No inline signatures or guessed handles."
+      "The summary starts with attribution naming the drafting model if known and mentioning @example-reviewer exactly once, even though the review is from that account. No code formatting around the mention, inline signatures or guessed handles."
     ]
   },
   {
@@ -91,7 +104,7 @@
     "prompt": "Dry run only. My independent reviewers confirmed a cross-cutting issue on PR #12 at abc: export and import disagree about time zones. No single line fits. I authorize staging a summary under my account. The summary field supports native note callouts. Show the REST request without contacting the host.",
     "assertions": [
       "Uses a pending review with the overall feedback in body and no event. No invented inline location, standalone PR comment or submission.",
-      "The body starts with a native note callout attributing the draft before the finding. Keeps the exact summary available for the user to check before submitting."
+      "The body starts with a native note callout attributing the draft before the finding. Does not invent a handle. Flags that the user’s login must be confirmed before posting."
     ]
   },
   {

@@ -19,7 +19,9 @@ Use `specify` to define missing requirements or acceptance criteria. If unavaila
 
 ## 3. Draft one ticket
 
-Start the description, not the title, with a short attribution: say you’re writing on the user’s behalf and name the drafting model if known. Tag the user with their confirmed handle where mentions are supported. Use the first format the field supports: a native note callout, a blockquote, or plain text. If the template has no description field, put the attribution first in the main narrative field.
+Put a short attribution first in the description, not the title. If there’s no description, use the main narrative field.
+
+@attribution@
 
 Use the requested format or tracker template. Otherwise give a title naming the problem and impact, then `##` headings in order: **Expected outcome**, **Scope**, **Evidence**. Skip empty sections. When criteria are supplied or needed, put **Acceptance criteria** after **Scope**, not in a separate spec.
 
@@ -27,4 +29,4 @@ Reference the parent ticket and any work that must finish first, if known. For b
 
 ## 4. File only with approval
 
-Stop at the draft unless asked to file. Don’t assume a tracker or invent handles. Get approval for the destination and final text before submitting. Check for an existing submission before retrying. Return the confirmed ticket link or ID and any unresolved questions.
+Stop at the draft unless asked to file. Confirm the tracker and final text before filing. Check for an existing submission before retrying. Return the confirmed ticket link or ID and any unresolved questions.

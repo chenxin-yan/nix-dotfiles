@@ -15,7 +15,9 @@ Use a stack when requested or when one PR would be hard to review. Honor explici
 
 ## Draft each description
 
-Start each PR description with a short attribution before the first heading: say you’re writing on the user’s behalf and name the drafting model if known. Tag the user with their confirmed handle where mentions are supported. Use the first format the field supports: a native note callout, a blockquote, or plain text.
+Start each PR description with a short attribution before the first heading.
+
+@attribution@
 
 Use the diff against the PR’s own base or the supplied summary. For stacks, show review order and describe only this layer’s changes and evidence. Follow the requested format or project template. Otherwise use these `##` headings, omitting them for trivial changes without separate evidence:
 

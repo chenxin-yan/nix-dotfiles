@@ -38,18 +38,36 @@ in
             "tests"
           ]);
       };
+      skillFragments =
+        manifest:
+        let
+          parts = builtins.split "@([A-Za-z_][A-Za-z0-9_'-]*)@" (builtins.readFile manifest);
+          names = map builtins.head (builtins.filter builtins.isList parts);
+        in
+        lib.genAttrs names (name: lib.removeSuffix "\n" (builtins.readFile ./fragments/${name}.md));
       skillFiles = lib.foldl' (
         files: source:
         let
           name = baseNameOf source;
           manifest = source + "/SKILL.md";
+          fragments = skillFragments manifest;
+          runtimeDir = "${runtimeSkills}/${lib.path.removePrefix ./skills source}";
           notices = source + "/NOTICES";
         in
         assert lib.assertMsg (builtins.pathExists manifest) "Missing ${toString manifest}";
         lib.attrsets.unionOfDisjoint files (
           {
             ".agents/skills/${name}" = {
-              source = "${runtimeSkills}/${lib.path.removePrefix ./skills source}";
+              source =
+                if fragments != { } then
+                  pkgs.linkFarm "skill-${name}" (
+                    lib.mapAttrs (file: _: "${runtimeDir}/${file}") (builtins.readDir runtimeDir)
+                    // {
+                      "SKILL.md" = pkgs.replaceVars manifest fragments;
+                    }
+                  )
+                else
+                  runtimeDir;
               recursive = true;
             };
           }

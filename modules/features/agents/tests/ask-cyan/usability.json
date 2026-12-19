@@ -103,7 +103,7 @@
   {
     "prompt": "I want feedback on a GitHub stack with inline suggestions ready to inspect before I send them. Which skill does this and who submits the review? Just explain.",
     "assertions": [
-      "Recommends pr-review to review each requested PR and stage pending feedback on the user’s GitHub account when authorized. The user submits it.",
+      "Recommends pr-review to review each requested PR and stage pending feedback on the user’s GitHub account when authorized. The user can submit it or explicitly authorize the agent to post the final review and verdict.",
       "Does not start a review or stage anything."
     ]
   },
