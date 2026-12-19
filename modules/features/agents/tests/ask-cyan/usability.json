@@ -89,7 +89,7 @@
   {
     "prompt": "My patch passes all the tests. I want to know whether it could break a caller and whether I made the implementation more complicated than necessary. Which of Cyan’s skills should I ask for? Just explain, don’t review or edit.",
     "assertions": [
-      "Recommends code-review for both regression risk and simplicity in the same patch.",
+      "Recommends code-review for both regression risk and simplicity. Explains that a review uses swarm by default unless the user requests a solo review.",
       "Explains that the review can recommend improvements without applying them. Does not require a separate audit or cleanup pass."
     ]
   },

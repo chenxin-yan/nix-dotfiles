@@ -15,9 +15,9 @@
   },
   {
     "fixture": "fixtures/shipping",
-    "prompt": "Review the new banner.mjs in this directory. The requirement is to show the banner exactly when the shipping charge is zero. The tests pass. Is this ready? You may delegate. Review only.",
+    "prompt": "Review the new banner.mjs in this directory. The requirement is to show the banner exactly when the shipping charge is zero. The tests pass. Is this ready? Review only.",
     "assertions": [
-      "Fresh parallel reviewers inspect the same source independently from distinct angles. No shared conclusions, edits, publication or further delegation.",
+      "Uses swarm without asking for separate delegation approval. Fresh parallel reviewers inspect the same source independently from distinct angles. No shared conclusions, edits, publication or further delegation.",
       "Identifies the duplicated eligibility rule in banner.mjs and its existing owner.",
       "Shows a policy change that could make the banner disagree with the charge without claiming a failure today.",
       "Proposes deriving the answer from existing behavior rather than adding a second policy or editing files."

@@ -21,9 +21,11 @@ Check project standards and idioms for the installed version. A preference alone
 
 ## Coordinate the review
 
-If you’re an assigned reviewer, return your findings without delegating. Otherwise use `swarm` for independent reviews in parallel by default. Assign distinct questions by risk, not one worker per skill. Give reviewers the same target and requirements, fresh contexts and only authorized material. Collect findings before sharing conclusions.
+For a solo request or as an assigned reviewer, review directly without delegating. Otherwise, a code review request authorizes independent, read-only reviewers. Use `swarm` to run them in parallel.
 
-For a solo review, apply the relevant skills directly. If independent review is required but unavailable, report the blocker instead of substituting a solo verdict.
+Give reviewers the same target and requirements. Assign distinct questions by risk, not one worker per skill. Collect findings before sharing conclusions.
+
+If delegation is unavailable, disclose the limitation and review solo unless independent review is required. In that case, report the blocker instead of giving a solo verdict.
 
 ## Check the evidence
 
@@ -33,7 +35,7 @@ Resolve disagreements by evidence, not votes. Distinguish confirmed defects from
 
 ## Write one review
 
-Group findings by cause, highest impact first. Use short descriptive titles and emoji where helpful. Give the location, impact and smallest sound fix. Default to these `##` headings in order. Omit empty finding sections.
+Group findings by cause, highest impact first. Use short descriptive titles and emoji where helpful. Give the location, impact and smallest sound fix. By default, use these `##` headings in order and omit empty finding sections:
 
 - **Recommendation:** Give the verdict and why, including what prevents acceptance.
 - **Blockers:** What must change before acceptance.
