@@ -1,0 +1,137 @@
+# Umbriel 1.1: https://docs.noctalia.dev/umbriel/
+# Noctalia already starts as a systemd user service in both sessions.
+[general]
+mod_key = "Alt"
+
+# Match niri's logical arrangement: the laptop centred below the 4K Dell.
+[output.eDP-1]
+mode = "2880x1920"
+scale = 1.75
+position = [274, 1234]
+vrr = "always"
+
+[output."Dell Inc. DELL S2725QC 9GSKS84"]
+mode = "3840x2160@120"
+scale = 1.75
+position = [0, 0]
+focus_at_startup = true
+
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+[input.touchpad]
+tap = true
+disable_while_typing = true
+natural_scroll = true
+click_method = "clickfinger"
+sensitivity = 0.4
+scroll_factor = 0.7
+
+[input.mouse]
+natural_scroll = true
+
+[input.touch]
+map_to_output = "eDP-1"
+
+# Match the packaged Wayland app ID and older 1Password window classes.
+[[window_rule]]
+match.app_id = "^(com[.]onepassword[.]OnePassword|1[Pp]assword)$"
+block_capture = true
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.](Noctalia|UmbrielSharePicker|UmbrielShortcuts)$"
+default_floating = true
+
+# With a config file, Umbriel uses the bindings here instead of its built-ins.
+[keybinds]
+# Hold G or H for Hyper. Create a window here, even if the app is running.
+"Mod+Super+Ctrl+Shift+Space" = { action = "spawn ghostty", repeat = false }
+"Mod+Super+Ctrl+Shift+B" = { action = "spawn helium --new-window", repeat = false }
+"Super+Space" = { action = "spawn vicinae toggle", repeat = false }
+"Super+Shift+V" = { action = "spawn vicinae deeplink vicinae://launch/clipboard/history", repeat = false }
+"Super+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Super+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+"Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Shift+H" = "window-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "window-move-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+"Mod+Ctrl+Shift+H" = "window-move-to-output-left"
+"Mod+Ctrl+Shift+J" = "window-move-to-output-down"
+"Mod+Ctrl+Shift+K" = "window-move-to-output-up"
+"Mod+Ctrl+Shift+L" = "window-move-to-output-right"
+
+# Keep dynamic workspaces. Change the layout only on the active workspace.
+"Mod+Shift+Space" = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+"Mod+N" = "workspace-next"
+"Mod+P" = "workspace-previous"
+"Mod+Shift+N" = "window-move-to-workspace-next"
+"Mod+Shift+P" = "window-move-to-workspace-previous"
+"Mod+Tab" = { action = "workspace-focus-last", repeat = false }
+"Mod+Shift+Tab" = "workspace-move-to-output-next"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+W" = "column-toggle-tabbed"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+"Mod+C" = "column-center"
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+M" = "window-toggle-maximize-to-edges"
+"Mod+V" = "window-toggle-floating"
+"Mod+Shift+V" = "window-focus-switch-floating"
+
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Super+Shift+X" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media pause", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
