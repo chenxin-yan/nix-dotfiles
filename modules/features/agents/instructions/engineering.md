@@ -51,4 +51,4 @@ I want the next person to be able to guess how to use the system and where to ch
 - **Regressions.** Identify affected callers and what must stay the same. Review the full diff for unintended changes. Verify the requested outcome and the behavior most likely to break.
 - **Observable behavior.** Test through the interface people use, including the shipped artifact when packaging matters.
 - **Verification.** Run the relevant project checks. For risky changes, show that a check can detect the failure. Report what passed, what failed and what remains unverified.
-- **Test lifetime.** Keep tests for lasting behavior and distinct failures. Remove probes that protect neither.
+- **Test lifetime.** Keep one-off probes in the task workspace. Before adding a permanent check, name the lasting behavior it protects or the distinct failure it catches. Extend a suitable check before creating another.
