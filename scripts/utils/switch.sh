@@ -19,10 +19,14 @@ die() {
 
 # switch-all has already updated the checkout. Never pull past its pinned commit.
 revision=''
-if [ "$#" -eq 2 ] && [ "$1" = --revision ]; then
-  revision=$2
+action=switch
+if [ "${1:-}" = --revision ]; then
+  revision=${2:-}
   [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || die "invalid fleet revision"
-  shift 2
+  action=${3-switch}
+  case "$action" in build|switch) ;; *) die "invalid fleet action" ;; esac
+  [ "$#" -le 3 ] || die "usage: switch.sh --revision REV [build|switch]"
+  shift "$#"
 fi
 [ $# -le 1 ] || die "usage: switch.sh [TARGET]"
 
@@ -116,7 +120,7 @@ EOF
 [ "$uid" = "$want_uid" ] || die "target $target expects uid $want_uid but you are $uid"
 [ "$root" = "$want_dotfiles" ] || die "checkout $root is not the target's dotfiles path $want_dotfiles"
 
-printf 'switch: %s -> %s (%s) as %s from %s\n' "$selection" "$target" "$system" "$login" "$root"
+printf '%s: %s -> %s (%s) as %s from %s\n' "$action" "$selection" "$target" "$system" "$login" "$root"
 
 if [ -n "$revision" ]; then
   changes=$(git -C "$root" status --porcelain --untracked-files=normal)
@@ -124,8 +128,9 @@ if [ -n "$revision" ]; then
     || die "checkout changed; refusing to activate anything other than clean $revision"
 fi
 
-# Local activation only; the lock file is never touched by a switch.
+# Both phases use the same installable so Nix can reuse the build at switch time.
 case "$os" in
-  darwin) exec nh darwin switch --hostname "$target" --no-update-lock-file --no-write-lock-file "$flake" ;;
-  nixos) exec nh os switch --hostname "$target" --no-update-lock-file --no-write-lock-file "$flake" ;;
+  darwin) kind=darwin ;;
+  nixos) kind=os ;;
 esac
+exec nh "$kind" "$action" --hostname "$target" --no-update-lock-file --no-write-lock-file "$flake"

@@ -9,7 +9,7 @@ default:
 switch TARGET='':
     {{ quote(justfile_directory() / "scripts/utils/switch.sh") }} {{ if TARGET == '' { '' } else { quote(TARGET) } }}
 
-# Switch this workstation and reachable fleet machines to the same pushed main revision
+# Build the fleet in parallel, then activate one host at a time for sudo
 switch-all:
     {{ quote(justfile_directory() / "scripts/utils/switch-all.sh") }}
 
