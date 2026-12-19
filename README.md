@@ -26,7 +26,7 @@ Everything lives under `modules/`:
 
 - **All:** [Nix](https://nixos.org/download/) (flakes enabled), Git
 - **macOS:** Apple Silicon, Xcode CLT (`xcode-select --install`), no manual Homebrew (`nix-homebrew` manages it)
-- **NixOS:** onboard as a normal user after installation. Blank drive? See [replacement disks](#replacement-disks-minipc-framework) or [Raspberry Pi](#raspberry-pi-pi).
+- **NixOS:** onboard as a normal user after installation. Blank drive? See [fresh NixOS install](#fresh-nixos-install-minipc-framework) or [Raspberry Pi](#raspberry-pi-pi).
 - **Secrets:** 1Password credentials to rekey for the new host
 
 ### Onboard
@@ -45,22 +45,33 @@ Interactive; confirms every write, build, and activation:
 - Defaults: Macs → `workstation desktop`; NixOS → `workstation`
 - **After:** add extra roles if needed → commit host file + `.sops.yaml` + `secrets/` → push → `just switch` other hosts (to accept the new key)
 
-### Replacement disks (`minipc`, `framework`)
+### Fresh NixOS install (`minipc`, `framework`)
 
-For routine rebuilds, use `just switch`. **A fresh install erases the target drive.**
+Use one machine per host name. For an additional machine, install NixOS normally and [onboard](#onboard) under a new name.
 
-1. Verify backups and recovery access. The installer won't restore your data, login key or `cyan` password. For SOPS, have the verified SSH host key pair ready or [rekey](#operations).
-2. **Framework:** keep the LUKS passphrase off-device. [Secure Boot provisioning](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md) and TPM enrollment are separate steps.
-3. Disconnect the old drive: the replacement reuses its GPT partition UUIDs. Boot a trusted NixOS installer in UEFI mode.
-4. Run `lsblk -o NAME,MODEL,SIZE,PARTUUID,MOUNTPOINTS`. Set `disk` below to the **whole drive**, not a partition.
+- **minipc:** root and swap are unencrypted. Anyone with the drive can read the data and SSH keys.
+- **framework:** keep the LUKS passphrase off-device. First boot is unsigned; follow [Secure Boot provisioning](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md) in a trusted environment.
 
-**Preview** from this checkout with Bash and `jq`. This builds the system without writing to the target.
+**Prepare.** Boot a trusted NixOS USB in UEFI mode. Open this checkout in a root Bash shell with Git, `jq` and flakes enabled.
+
+1. Check `modules/hosts/<host>/` against `nixos-generate-config --show-hardware-config --no-filesystems`.
+2. Put the SSH host key pair in `/run/ssh_host_ed25519_key{,.pub}` (root-owned, private key mode `600`), never in Git. For a new pair, update `hostKey` in the host config, [rekey SOPS](#operations) and refresh this checkout first.
+
+**Preview.** Select a blank **whole drive** by ID. Disconnect disks with the same partition UUIDs. The preview builds the system but does not validate the drive.
 
 ```bash
+lsblk -o NAME,MODEL,SERIAL,SIZE,PARTUUID,MOUNTPOINTS
 host=minipc  # or framework
 disk=/dev/disk/by-id/REPLACE-ME
-src=$(nix flake prefetch --json . | jq -er .storePath)
-args=(--flake "$src#$host" --disk system "$disk" --write-efi-boot-entries)
+key=/run/ssh_host_ed25519_key
+src=$(nix flake prefetch --json . | jq -er .storePath) || exit 1
+pub=$(ssh-keygen -y -P '' -f "$key" | cut -d' ' -f1,2)
+[[ -n $pub && $pub == "$(cut -d' ' -f1,2 "$key.pub")" &&
+   $pub == "$(nix eval --raw "$src#hosts.$host.hostKey")" ]] || exit 1
+target=$(mktemp -d /run/disko.XXXXXXXX) || exit 1
+args=(--flake "$src#$host" --disk system "$disk" --mount-point "$target" --write-efi-boot-entries
+      --extra-files "$key" /etc/ssh/ssh_host_ed25519_key
+      --extra-files "$key.pub" /etc/ssh/ssh_host_ed25519_key.pub)
 if [[ $host == framework ]]; then
   # Keep hibernation off until we measure the new swapfile.
   args+=(--system-config '{"boot":{"kernelParams":["noresume"]},"systemd":{"sleep":{"settings":{"Sleep":{"AllowHibernation":false}}}}}')
@@ -68,15 +79,24 @@ fi
 nix run --inputs-from . disko#disko-install -- --dry-run "${args[@]}"
 ```
 
-**Install:** double-check the host and drive. If restoring host keys, use `--extra-files SOURCE DEST` for each file. Keep private keys out of the Nix store. Rerun the last command as root without `--dry-run`.
+**Install. This erases the drive.** Check `$host` and `lsblk "$disk"`. If the preview succeeded, rerun the `nix run` command without `--dry-run`.
 
-#### Framework after reinstall
+**Set the password before rebooting.** Disko unmounts the system without setting a password for local login or sudo. In the same shell, remount the installed root:
 
-1. Verify passphrase boot before enabling TPM unlock.
-2. Confirm `/var/lib/swapfile` is active with `swapon --show`. Run `sudo filefrag -v -b4096 /var/lib/swapfile`. For logical page 0, copy the first **physical** page number to `resume_offset` in [`_disko.nix`](modules/hosts/framework/_disko.nix).
-3. Rebuild without the installer overrides and reboot. Before hibernating, check that `/sys/power/resume_offset` matches that number and `/sys/power/resume` matches `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`.
+```bash
+root=$(nix eval --raw "$src#nixosConfigurations.$host.config.fileSystems.\"/\".device")
+mount --mkdir "$root" "$target" &&
+  nixos-enter --root "$target" -c 'passwd cyan' &&
+  umount "$target"
+```
 
-Repeat steps 2–3 whenever you recreate the swapfile.
+Reboot only after the password change and unmount succeed. Log in as `cyan` and [onboard](#onboard) under the same host name. On Framework, measure the swap offset before activation.
+
+#### Framework first boot
+
+1. Before `onboard.sh`, check `swapon --show` and run `sudo filefrag -v -b4096 /var/lib/swapfile`. Set [`resume_offset`](modules/hosts/framework/_disko.nix) to the first **physical** page for logical page 0. Remeasure if you recreate the swapfile.
+2. Reboot after activation. Before hibernating, check that `/sys/power/resume_offset` matches that page and `/sys/power/resume` matches `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`.
+3. Verify passphrase boot and Secure Boot before [TPM enrollment](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md). Keep the PCR 15 binding in [`default.nix`](modules/hosts/framework/default.nix).
 
 ### Raspberry Pi (`pi`)
 
