@@ -117,7 +117,6 @@ in
           defaultThinkingLevel = "high";
           enabledModels = [
             "openai-codex/${models.astra.id}"
-            "anthropic/${models.opus.id}"
             "google-vertex/${models.neon.id}"
           ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
