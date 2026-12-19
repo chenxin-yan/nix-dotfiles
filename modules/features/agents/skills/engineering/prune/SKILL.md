@@ -9,10 +9,12 @@ Preserve behavior and public contracts. For review only, return findings without
 
 ## What to prune
 
-Within the requested scope, check all three areas unless the user names a subset. What would break or become harder to understand if you removed something?
+Review the entire requested scope unless the user asks for a sample. Track what you examined and report any gaps. Don’t stop at a quota of findings or claim complete coverage from a sample.
+
+Check all three areas unless the user names a subset. What would break or become harder to understand if you removed something?
 
 - **Complexity:** Look for dead code, needless layers, unused options and repeated decisions. Check public exports, configuration, dynamic references and external consumers. Keep independent rules separate even when they look alike. Don’t shift complexity to callers or lose error handling and safeguards.
-- **Tests:** What regression would each test catch? Keep distinct failure cases and environments. Remove genuine duplicates and checks that protect nothing. If a test mirrors the implementation or checks internals, preserve useful coverage by asserting an independently known outcome through the caller’s interface.
+- **Tests:** For each test and assertion, ask what plausible regression would go undetected without it. Remove one-off probes, tautologies and checks that only verify the setup or mirror the implementation. If that would leave a meaningful behavior untested, replace the check with an independently derived expectation through the caller’s interface. Consolidate overlapping cases without losing distinct failure modes, boundaries, environments or public contracts. Remove helpers and fixtures left unused.
 - **Comments:** Remove restatements. Correct or remove stale explanations. Keep non-obvious constraints, trade-offs and reasons for workarounds that still apply.
 
 Before proposing removal of a patch or workaround, confirm the current version works without it. Use `verify` for missing proof. Once approved, remove it with its `TODO:`.
