@@ -34,9 +34,9 @@ natural_scroll = true
 [input.touch]
 map_to_output = "eDP-1"
 
-# Like niri's block-out-from "screen-capture".
+# Match the packaged Wayland app ID and older 1Password window classes.
 [[window_rule]]
-match.app_id = "^1[Pp]assword$"
+match.app_id = "^(com[.]onepassword[.]OnePassword|1[Pp]assword)$"
 block_capture = true
 
 [[window_rule]]
