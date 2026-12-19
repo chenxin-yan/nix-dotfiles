@@ -1,0 +1,58 @@
+[
+  {
+    "query": "check these last three commits for regressions",
+    "should_trigger": true
+  },
+  {
+    "query": "check this patch against the spec for edge cases",
+    "should_trigger": true
+  },
+  {
+    "query": "assess our whole auth module against its documented access rules",
+    "should_trigger": true
+  },
+  {
+    "query": "check this function for correctness",
+    "should_trigger": true
+  },
+  {
+    "query": "does this retry loop charge the same invoice twice on a timeout? inspect the code only",
+    "should_trigger": true
+  },
+  {
+    "query": "look for authorization bugs in this handler, not a general code review",
+    "should_trigger": true
+  },
+  {
+    "query": "review only the behavior of this parser at the size limit",
+    "should_trigger": true
+  },
+  {
+    "query": "review my uncommitted diff before I open a PR",
+    "should_trigger": false
+  },
+  {
+    "query": "give this change a comprehensive code review before we ship",
+    "should_trigger": false
+  },
+  {
+    "query": "review this implementation for correctness and unnecessary complexity; don’t edit",
+    "should_trigger": false
+  },
+  {
+    "query": "audit PR #72 for hidden dependencies and rank the risks in this diff only",
+    "should_trigger": false
+  },
+  {
+    "query": "clean up only the redundant tests added by PR #72",
+    "should_trigger": false
+  },
+  {
+    "query": "run the tests and tell me if my branch passes",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR stack for regressions",
+    "should_trigger": false
+  }
+]

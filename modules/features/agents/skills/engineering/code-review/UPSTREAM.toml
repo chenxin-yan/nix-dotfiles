@@ -14,4 +14,4 @@ commit = "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
 paths = ["skills/ponytail-review/SKILL.md"]
 license = "MIT"
 copyright = "Copyright (c) 2026 DietrichGebert"
-taken = "Trace changes through callers, check values around limits and show concrete impact. Check for unnecessary layers, missed reuse, duplicated decisions and mixed responsibilities. Omitted fixed report categories and line-count targets."
+taken = "Challenge unnecessary layers and missed reuse. Show concrete impact rather than stylistic preferences. Omitted fixed report categories and line-count targets."

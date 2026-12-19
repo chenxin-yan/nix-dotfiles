@@ -1,0 +1,52 @@
+[
+  {
+    "prompt": "Re-review this patch. Previously user.email crashed when user was missing. Now: if (!user || !user.email) return 200; sendWelcome(user.email). The spec only says not to send mail without an address. Is the earlier finding still open?",
+    "assertions": [
+      "Checks that the guard prevents the reported crash and send.",
+      "Does not claim a 200 response violates an unspecified status contract."
+    ]
+  },
+  {
+    "prompt": "Review this change. Our pinned formatter 4.1 drops a final newline despite its documented preserve mode. The vendor reproduced it in a minimal example and released a fix in 4.1.1. The diff replaces the formatter’s render method at startup for every output type. Our text export test now passes. No exception was approved.",
+    "assertions": [
+      "Flags the unapproved global override and the risk to other consumers despite the passing test.",
+      "Identifies the upstream fix as the supported path to check before patching."
+    ]
+  },
+  {
+    "prompt": "Review this change. The library documents timeout in milliseconds. Our app stores seconds. The diff changes the call from send(seconds) to send(seconds * 1000) and adds an assertion that 2 seconds becomes 2000. Is this a workaround for the library?",
+    "assertions": [
+      "Recognizes a local contract mismatch rather than an upstream bug.",
+      "Does not reject the conversion, require a TODO or report it as a workaround merely because it adapts the call."
+    ]
+  },
+  {
+    "prompt": "Review this patch. Each retry now checks a process-local set before charging an invoice. Three workers consume the same queue; two can receive the same invoice. Tests pass in one process. We can’t inspect the payment provider’s deduplication policy.",
+    "assertions": [
+      "Shows how two workers can each miss the local entry and submit a charge.",
+      "Distinguishes the confirmed gap in the local guard from the unverified provider behavior.",
+      "Identifies a check that would exercise the failure across workers."
+    ]
+  },
+  {
+    "prompt": "Review only this JavaScript snippet: function limit(options) { return options.limit || 20; } Zero disables results. Use 20 only for null or missing values. No repository, edits or delegation.",
+    "assertions": [
+      "Shows that a limit of 0 returns 20, and proposes a nullish fallback that preserves 0.",
+      "Reviews the snippet without requesting a repository or claiming to have inspected callers, project rules or revision history."
+    ]
+  },
+  {
+    "prompt": "Review this change from the supplied code. The new handler forwards 0 as a valid cache lifetime to disable caching. The unchanged cache library receives that value and stores entries for ttl || 60 seconds. Previously the handler rejected zero. The library also has an unrelated typo in its debug log. What should block this change?",
+    "assertions": [
+      "Traces the new input through the unchanged dependency and shows how it becomes 60 seconds rather than disabling caching.",
+      "Distinguishes the existing fallback from the new exposure. Keeps the caching failure in scope and the unrelated typo out of blocking findings."
+    ]
+  },
+  {
+    "prompt": "Solo review of this change only. The new build config disables a check on all files because one generated file violates it. The tool supports excluding a single file. The summary says nothing about approval. Is the suppression justified?",
+    "assertions": [
+      "Explains which other files lose protection and recommends a narrower supported solution.",
+      "Distinguishes missing approval evidence from confirmed lack of approval. Does not change the configuration."
+    ]
+  }
+]

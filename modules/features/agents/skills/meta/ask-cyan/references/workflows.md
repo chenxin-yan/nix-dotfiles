@@ -42,7 +42,9 @@ Start with the result you still need. **→** means one result can inform the ne
 
 Choose the question and scope separately. Each of these can cover a function, a PR or a whole codebase.
 
-- **Is the code correct and simple?** `code-review` checks behavior and design, with or without a diff.
+- **Is this ready?** `code-review` weighs correctness, design and simplicity in one read-only assessment. It reuses current evidence and calls `verify` when fresh proof could change the verdict.
+- **Does this work as promised?** `review` checks correctness and safety directly, without launching other reviewers.
+- **Can you demonstrate it?** `verify` tests a specific claim through the real interface.
 - **Which risks matter most?** `audit` looks for gaps, patterns and underlying causes.
 - **What can we simplify?** `prune` proposes cleanup and separates optional refactors. It applies only approved changes and checks that behavior stays the same.
 - **Recurring mistake:** `guardrails` to remove the cause or catch it automatically.

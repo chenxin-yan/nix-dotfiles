@@ -15,7 +15,7 @@ Respect narrower limits. Clarify ambiguous targets. Get separate approval for sc
 Resume at the first unfinished step. Reuse current evidence and recheck what changed.
 
 1. **Implement.** Use `implement` for unfinished work and `verify` for gaps in behavioral evidence, including likely regressions.
-2. **Review.** Use `code-review` for independent review before publishing. Validate findings, fix in-scope issues with `implement` and recheck affected behavior and new risks.
+2. **Review.** Use `code-review` for independent review before publishing. Use `implement` for confirmed in-scope fixes and recheck affected behavior and new risks. Leave optional refactors for separate approval.
 3. **Publish.** Give `open-pr` the reviewed changes, evidence, destination and approvals. Have it prepare and publish one PR or a linear stack and confirm each result.
 4. **Follow through.** Use `babysit-pr` to handle CI and bot reviews until each PR is ready for human review or blocked. Leave human feedback to the user.
 

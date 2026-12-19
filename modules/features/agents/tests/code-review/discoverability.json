@@ -4,12 +4,20 @@
     "should_trigger": true
   },
   {
-    "query": "check these last three commits for regressions",
+    "query": "give this change a comprehensive code review before we ship",
     "should_trigger": true
   },
   {
+    "query": "check these last three commits for regressions",
+    "should_trigger": false
+  },
+  {
     "query": "check this patch against the spec for edge cases",
-    "should_trigger": true
+    "should_trigger": false
+  },
+  {
+    "query": "check this function for correctness",
+    "should_trigger": false
   },
   {
     "query": "assess our whole auth module against its documented access rules",

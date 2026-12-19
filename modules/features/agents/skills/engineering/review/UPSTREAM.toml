@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/DietrichGebert/ponytail"
+relation = "inspired"
+commit = "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+paths = ["skills/ponytail-review/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 DietrichGebert"
+taken = "Trace behavior through callers, test values around limits and show concrete impact. Omitted cleanup and review coordination."

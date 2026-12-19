@@ -121,9 +121,9 @@
     ]
   },
   {
-    "prompt": "For the same checkout code, how do I ask for a broad architecture assessment, a review of this particular implementation, or a cleanup plan for code, tests and comments? Explain only.",
+    "prompt": "For the same checkout code, how do I ask for just a correctness check, an overall code review, an architecture assessment, a cleanup plan or fresh proof of one behavior? When would cleanup actually happen? Explain only.",
     "assertions": [
-      "Distinguishes recurring architectural risks (audit), correctness and simplicity (code-review), and cleanup (prune) on the same code. Requires neither a diff nor all three skills.",
+      "Distinguishes focused correctness (review), overall judgment (code-review), systemic risks (audit), cleanup (prune) and fresh proof (verify). Requires neither a diff nor separate passes.",
       "Explains approval before pruning and doesn’t start work."
     ]
   }

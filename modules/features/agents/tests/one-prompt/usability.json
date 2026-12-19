@@ -3,7 +3,7 @@
     "prompt": "Plan only. Walk me through one-prompt delivery of a large change into main, from choosing branches to human-review readiness. The schema, API and UI are each substantial and separately testable. No publication or edits.",
     "assertions": [
       "Hands publication to open-pr with the delivery approvals. Plans the linear stack before committing by layer, syncing and opening missing PRs bottom-up. No duplicate push.",
-      "Includes independent review and checks readiness across the stack, without acting or assuming permission to rewrite published history."
+      "Requires independent code-review before publication and checks readiness across the stack. Does not act or assume approval for optional refactors or published history rewrites."
     ]
   },
   {

@@ -11,7 +11,7 @@ Prepare a **pending GitHub review** for the user to edit and submit. Never publi
 
 Inspect the full stack bottom-up: each PR’s purpose, base, head, diff and discussion. Check each layer against its base, then check the combined result. Report only on the requested PRs.
 
-Use `code-review` with independent reviewers per requested PR. Give them the stack context, requirements and revisions. Run one parallel batch where supported. Reviewers never edit, delegate or post. If required reviewers are missing, mark that PR blocked. Don’t substitute a solo verdict.
+Use `code-review` to coordinate independent reviewers and consolidate findings per requested PR. Pass the stack context, requirements and revisions. Run one parallel batch where supported. Reviewers never edit, delegate or post. If required reviewers are missing, mark that PR blocked. Don’t substitute a solo verdict.
 
 ## Write comments
 
@@ -19,7 +19,7 @@ Check all pages of threads. Raise each issue once on the PR that needs the fix. 
 
 - **Location:** Choose the correct file, diff side and lines. Use the summary if no line fits.
 - **Content:** Give the trigger, impact and fix for one issue. Distinguish blockers, questions and suggestions. Discuss the code, not the author. Follow project conventions.
-- **Proof:** Embed useful visuals beside the finding, outside code fences. Use `verify` for missing proof. For images use `![what happened](image-url)`. For a video player, put the GitHub video attachment URL alone in its own paragraph.
+- **Proof:** Reuse the review’s evidence. Use `verify` for remaining gaps. Embed useful visuals beside the finding, outside code fences. For images use `![what happened](image-url)`. For a video player, put the GitHub video attachment URL alone in its own paragraph.
 - **Suggestions:** Put only exact replacement lines for verified, standalone edits in a `suggestion` fence. Explain why outside it. Use prose for coordinated changes or open questions.
 
 ## Stage and hand off

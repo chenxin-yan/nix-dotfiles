@@ -45,7 +45,8 @@ Choose `grill` when you want help thinking, `evaluate` when you want a recommend
 | Let agents try their edits in the installed CLI.      | `setup-dev-loop`     | A repeatable way to build, run, observe and reset the CLI.                  |
 | Does the shipped command time out after five seconds? | `verify`             | A fresh check of the shipped command with proof you can inspect.            |
 | Is the new version faster under the same load?        | `benchmark`          | Comparable measurements and how much they vary.                             |
-| Is this implementation correct, safe and simple?      | `code-review`        | An assessment of behavior, design quality and ways to simplify the code.    |
+| Does this function honor its contract?                | `review`             | A focused answer with evidence of defects and the smallest fixes.           |
+| Is this implementation correct, safe and simple?      | `code-review`        | One verdict covering behavior, design and worthwhile simplifications.       |
 | Where could this system be improved?                  | `audit`              | Prioritized risks, recurring problems and architectural improvements.       |
 
 Use `audit` to revisit every TODO or local workaround in scope against what you run today. Use `upgrade` to assess a newer version, or `prune` to remove what you’ve already confirmed is redundant.

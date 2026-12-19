@@ -5,7 +5,7 @@ description: Use when the user wants to audit for risks, recurring problems, arc
 
 # Audit
 
-Find and prioritize risks within the scope the user sets. An audit alone doesn’t authorize changes.
+Find the underlying causes of risk within the requested scope. Prioritize by impact. An audit alone doesn’t authorize changes.
 
 ## Investigate
 
@@ -14,7 +14,7 @@ Check the user’s concerns against requirements and actual use. Start where a f
 - For design or architecture concerns, read [Architecture](references/architecture.md).
 - For an inventory of technical debt or a review of TODOs, FIXMEs, patches or workarounds, read [Deferred work](references/deferred-work.md).
 
-Trace the behavior, decisions and dependencies relevant to the question. Look for failure cases, gaps in test coverage and counterexamples to your conclusions.
+Trace behavior and dependencies across the affected code. Where do multiple failures share a cause? Which risks escape the current checks? Look for evidence against your conclusion.
 
 ## Report
 

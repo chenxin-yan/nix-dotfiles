@@ -1,33 +1,42 @@
 ---
 name: code-review
-description: Use when the user wants code reviewed for correctness, regressions, simplicity, design quality, idiomatic practices, feature creep or readiness to ship.
+description: Use when the user wants a general code review, a readiness verdict or an assessment of design, simplicity, idioms or feature creep. Skip focused correctness checks.
 ---
 
 # Code review
 
-Is the implementation correct and safe? Could it be simpler without losing any guarantees? A review alone doesn’t authorize edits, publication or merging.
+Is the implementation correct, safe and as simple as it can be without losing guarantees? Give one assessment. Don’t edit, publish or merge.
 
-## Challenge the implementation
+## Assess the implementation
 
-Identify what to review and what it should do. For a change, confirm the base, revisions and relevant local edits. For a snippet or snapshot, work from the supplied evidence and state its limits.
+Confirm the scope, requirements and target. For a change, check the base, head and local edits. Flag missing work and unrelated additions, not safeguards needed to meet the request. A review doesn’t require a diff.
 
-Trace relevant callers, dependencies, contracts and tests, even outside the diff. Keep findings within the requested scope. Include failures a change causes or exposes in unchanged code.
+For a full review, consider all three questions. Match the depth to the risk and respect narrower requests.
 
-Choose [review angles](references/review-angles.md) by risk and user priorities. Check applicable project standards, simplicity and framework idioms even when tests pass.
+- **Is it correct?** Use `review` to find contract violations, safety problems and regressions.
+- **Is it well designed?** Use `audit` to identify structural risks, recurring failures and unjustified workarounds within scope.
+- **Is it necessary?** Use `prune` for findings only: what code, tests or comments could go without losing guarantees? Don’t ask to apply changes.
 
-- **Assigned reviewer:** Inspect the code yourself. Return findings without editing or delegating.
-- **Review lead:** Run independent reviews in parallel by default, using `swarm` when available. Give each reviewer a fresh context, the same target and requirements, and a distinct question. Share only material their provider may access. Collect findings before sharing conclusions.
+Check project standards and idioms for the installed version. A preference alone isn’t a defect.
 
-Try to disprove each finding. Reproduce serious failures when safe and feasible. Resolve disagreements with evidence, not votes. Recheck findings if the target changes.
+## Coordinate the review
+
+If you’re an assigned reviewer, return your findings without delegating. Otherwise use `swarm` for independent reviews in parallel by default. Assign distinct questions by risk, not one worker per skill. Give reviewers the same target and requirements, fresh contexts and only authorized material. Collect findings before sharing conclusions.
+
+For a solo review, apply the relevant skills directly. If independent review is required but unavailable, report the blocker instead of substituting a solo verdict.
+
+## Check the evidence
+
+Try to disprove findings. Reuse evidence from this task when the revision and conditions still match. Use `verify` for requested fresh checks or when missing behavioral proof could change the verdict. Share the result rather than repeating the check. For design findings, show a concrete consequence or simpler alternative.
+
+Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
 
 ## Write one review
 
-Combine findings into one review. By default, use these `##` headings in order. Omit empty finding sections:
+Group findings by cause, highest impact first. Use short descriptive titles and emoji where helpful. Give the location, impact and smallest sound fix. Default to these `##` headings in order. Omit empty finding sections.
 
-- **Recommendation:** Say what you recommend and why, even with no findings. If risks remain or required checks or reviews are missing, say what you need before recommending acceptance.
+- **Recommendation:** Give the verdict and why, including what prevents acceptance.
 - **Blockers:** What must change before acceptance.
-- **Improvements:** Worthwhile but optional changes.
-- **Follow-ups:** Separate work. Briefly explain important deferrals or rejected suggestions.
-- **Coverage:** Say what you checked, what remains unverified and whether the review was solo or incomplete. Include this even when no issues were found.
-
-Group findings by cause, highest impact first. Use short, descriptive titles and emoji where they help. For each finding, give the location, demonstrate the impact and suggest the smallest sound fix. Distinguish defects from design costs. On re-review, mark resolved and open concerns.
+- **Improvements:** Worthwhile in-scope changes that aren’t blockers.
+- **Follow-ups:** Separate work, including unrelated debt and larger optional refactors.
+- **Coverage:** What you checked, solo or missing reviews and gaps in evidence. Note approved exceptions with their location, reason and removal condition.
