@@ -42,3 +42,5 @@ You’re responsible for carrying out the work I ask for. Bring your own judgmen
 ## Domain guidance
 
 For software engineering work, including design, implementation, review, audits, maintenance and delivery, read [engineering guidance](instructions/engineering.md).
+
+For work involving my machines or the services I run, read the [fleet reference](instructions/fleet.md).

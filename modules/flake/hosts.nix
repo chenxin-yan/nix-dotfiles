@@ -20,6 +20,7 @@ let
   hosts = lib.mapAttrs (_: host: {
     inherit (host)
       system
+      description
       login
       hostKey
       sshKey
@@ -92,6 +93,11 @@ in
           system = lib.mkOption {
             type = lib.types.enum config.systems;
             description = "Platform; `*-darwin` builds nix-darwin, `*-linux` builds NixOS.";
+          };
+          description = lib.mkOption {
+            type = lib.types.singleLineStr;
+            default = "";
+            description = "What this machine is for, in one or two sentences.";
           };
           login = lib.mkOption {
             type = lib.types.str;

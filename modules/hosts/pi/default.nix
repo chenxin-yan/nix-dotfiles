@@ -10,6 +10,7 @@
 
   hosts.pi = {
     system = "aarch64-linux";
+    description = "Raspberry Pi 5 for self hosting and background services.";
     login = "cyan";
     hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHm8SvG4OTv4OSe8pwQszgVjleRzX/IatItU/IPpDK+X";
 

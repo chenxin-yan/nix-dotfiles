@@ -2,6 +2,7 @@
 {
   hosts.work-macbook = {
     system = "aarch64-darwin";
+    description = "MacBook for work projects and day-to-day development.";
     login = "chenxin-yan";
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFrj7Yn9lgp1XFiyasJrIp07vjUGPcm2HX+/IN+JRTXI";
     hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJW8vNTWNJVEcWtJ/qbTNVJYemgy6KCD9F9vmomdxsCa";

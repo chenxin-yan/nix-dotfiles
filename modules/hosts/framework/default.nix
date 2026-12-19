@@ -14,6 +14,7 @@
 
   hosts.framework = {
     system = "x86_64-linux";
+    description = "Personal Linux laptop for development and desktop use.";
     login = "cyan";
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtENOoPD6tqhI8inPtsB32iEscu6SF/UmYA840DYRX2";
     hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB9QRSkoFawCBrPaG9FE9R3ZXGi0FIRotcVM7GXIbWkH";

@@ -2,9 +2,13 @@
 let
   claudeToken = import ./_claude-token.nix;
   models = import ./_models.nix;
+  inherit (config) hosts;
 in
 {
-  features.agents.includes = with config.features; [ pi ];
+  features.agents.includes = with config.features; [
+    pi
+    paths
+  ];
   features.agents.darwin = claudeToken.declareSecret;
   features.agents.nixos = claudeToken.declareSecret;
 
@@ -66,7 +70,19 @@ in
         ".agents/AGENTS.md".text =
           builtins.replaceStrings [ "](instructions/" ] [ "](${agentsDir}/instructions/" ]
             (builtins.readFile ./AGENTS.md + "\n" + models.delegation);
-        ".agents/instructions".source = ./instructions;
+        ".agents/instructions".source = pkgs.linkFarm "agent-instructions" (
+          lib.mapAttrs (name: _: ./instructions + "/${name}") (builtins.readDir ./instructions)
+          // {
+            "fleet.md" = pkgs.replaceVars ./instructions/fleet.md {
+              inherit (config) dotfiles;
+              hosts = lib.concatMapAttrsStringSep "\n" (
+                name: host:
+                "- `${name}` (${host.system})"
+                + lib.optionalString (host.description != "") " — ${host.description}"
+              ) hosts;
+            };
+          }
+        );
 
         ".pi/agent/AGENTS.md".source = instructions;
 

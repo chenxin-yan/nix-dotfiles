@@ -2,6 +2,7 @@
 {
   hosts.minipc = {
     system = "x86_64-linux";
+    description = "Linux machine used primarily as a remote development workstation.";
     login = "cyan";
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFajA/D3AwQhbTCg+41FNno/28KYAjAKJd57R3n+dPD+";
     hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN0lvr15HsbGYQSUDgbpcifRpW0jPbjW8TYVdtJP2Eok";

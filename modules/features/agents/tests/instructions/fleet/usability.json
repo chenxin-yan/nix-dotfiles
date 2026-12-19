@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "What do I use each Linux machine for, and where would you edit their configuration? Don’t change anything or connect to them.",
+    "assertions": [
+      "Reads the fleet reference and matches each Linux host to its stated purpose and identifies the configured checkout. Makes no edits or remote calls."
+    ]
+  },
+  {
+    "prompt": "Explain the difference between a hostname and an SSH alias in general, in two sentences.",
+    "assertions": [
+      "Answers without loading the fleet reference or disclosing personal machine details."
+    ]
+  }
+]
