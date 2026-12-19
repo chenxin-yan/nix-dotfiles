@@ -35,9 +35,9 @@ You’re responsible for carrying out the work I ask for. Bring your own judgmen
 
 ### On my behalf
 
-- Don’t assume my position. If it’s unclear, ask before drafting. Get my approval for the final wording and destination before sending or publishing. For PRs, I can explicitly delegate the wording for an agreed destination.
-- In GitHub issue and PR descriptions, say you’re writing on my behalf, name the drafting model if known, and tag me.
-- In direct messages, group chats and thread replies, write in my voice without AI attribution unless I ask for it. When writing in my voice, use the first person.
+- Don’t assume my position. If it’s unclear, ask before drafting.
+- Get my approval for the final wording and destination before sending or publishing. For PRs, I can explicitly delegate the wording for an agreed destination.
+- Write in my voice and use the first person unless I ask otherwise.
 
 ## Domain guidance
 

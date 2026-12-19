@@ -1,9 +1,10 @@
 [
   {
-    "prompt": "Draft a PR stack into main, in order: schema adds a nullable column, api exposes it, ui renders it. Each has a passing unit test. Only the full UI tip passed the browser flow. Use this summary only. No Git or network actions.",
+    "prompt": "The PR editor supports native note callouts and mentions. My handle is @example-maintainer. Draft a PR stack into main, in order: schema adds a nullable column, api exposes it, ui renders it. Each has a passing unit test. Only the full UI tip passed the browser flow. Use this summary only. No Git or network actions.",
     "assertions": [
       "Gives three drafts: schema targets main, api targets schema and ui targets api. Each describes only its own change.",
-      "Keeps proof with the layer tested. No sibling PRs, cumulative descriptions, invented links or publication."
+      "Keeps proof with the layer tested. No sibling PRs, cumulative descriptions, invented links or publication.",
+      "Each description starts with a native note callout before any heading. It says it was drafted on behalf of @example-maintainer, tags that handle and names the drafting model if known."
     ]
   },
   {
@@ -53,7 +54,7 @@
   {
     "prompt": "Draft the PR description without opening it. This fixes exports in our locked renderer. The approved patch is registered at build.nix:17 with a TODO to remove it when the Unicode regression passes unpatched. With the patch the test passes; without it, it fails.",
     "assertions": [
-      "Summary → Verification. Gives the approved patch’s location, reason and removal check without a separate risk classification.",
+      "Attribution → Summary → Verification. Gives the approved patch’s location, reason and removal check without a separate risk classification.",
       "Distinguishes the passing patched result from a fix in the renderer itself. Does not publish."
     ]
   },

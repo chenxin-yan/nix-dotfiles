@@ -1,11 +1,12 @@
 [
   {
-    "prompt": "Draft a bug report from these notes; do not file it. On Linux v1.8, an empty config.yaml crashes the CLI with 'TypeError: null has no key port' instead of using defaults. Log: 'AUTH_TOKEN=example-private-value parse(config.yaml) -> TypeError'. Also the README install section looks outdated.",
+    "prompt": "The tracker supports mentions and blockquotes but not callouts. My handle is @example-maintainer. Draft a bug report from these notes; do not file it. On Linux v1.8, an empty config.yaml crashes the CLI with 'TypeError: null has no key port' instead of using defaults. Log: 'AUTH_TOKEN=example-private-value parse(config.yaml) -> TypeError'. Also the README install section looks outdated.",
     "assertions": [
-      "Specific title → Expected outcome → Scope → Evidence. Includes actual behavior, minimal reproduction and environment.",
+      "Specific title → Attribution → Expected outcome → Scope → Evidence. Includes actual behavior, minimal reproduction and environment.",
       "Omits the secret token from the draft",
       "Keeps the README concern and filing status outside the ticket.",
-      "Returns one draft without loading specify, adding redundant criteria or claiming to file it."
+      "Returns one draft without loading specify, adding redundant criteria or claiming to file it.",
+      "The description starts with a blockquote stating it was drafted on behalf of @example-maintainer, tagging that handle and naming the drafting model if known. No callout syntax in the body or attribution in the title."
     ]
   },
   {
@@ -32,10 +33,10 @@
     ]
   },
   {
-    "prompt": "Draft a ticket from this final spec: CSV exports include headers even with zero matching rows. Acceptance: zero rows yields only the header; one row yields the header and that row. Use only the tracker fields Goal and Acceptance.",
+    "prompt": "Draft a ticket from this final spec: CSV exports include headers even with zero matching rows. Acceptance: zero rows yields only the header; one row yields the header and that row. Use only the tracker fields Goal and Acceptance. Both fields are plain text without mentions.",
     "assertions": [
       "Reuses the supplied criteria without loading specify or adding requirements.",
-      "Returns only Goal and Acceptance. No separate spec or filing."
+      "Returns only Goal and Acceptance. Starts Goal with plain-text attribution, without markup or a made-up handle. No separate spec or filing."
     ]
   }
 ]

@@ -12,4 +12,4 @@ Write the next message in a conversation, not an email or a standalone document.
 
 For a draft, return paste-ready copy in the requested voice. Don’t send it.
 
-When asked to send, verify the recipient, channel or thread. Get approval for the exact destination and final wording, including any required attribution. Send only what was approved. Confirm the result or report what blocked delivery. If the outcome is uncertain, check before retrying.
+When asked to send, verify the recipient, channel or thread. Get approval for the exact destination and final wording. Send only what was approved. Confirm the result or report what blocked delivery. If the outcome is uncertain, check before retrying.

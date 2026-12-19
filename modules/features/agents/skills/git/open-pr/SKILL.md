@@ -15,6 +15,8 @@ Use a stack when requested or when one PR would be hard to review. Honor explici
 
 ## Draft each description
 
+Start each PR description with a short attribution before the first heading: say you’re writing on the user’s behalf and name the drafting model if known. Tag the user with their confirmed handle where mentions are supported. Use the first format the field supports: a native note callout, a blockquote, or plain text.
+
 Use the diff against the PR’s own base or the supplied summary. For stacks, show review order and describe only this layer’s changes and evidence. Follow the requested format or project template. Otherwise use these `##` headings, omitting them for trivial changes without separate evidence:
 
 - **Summary:** What changed and why. When clearer than prose, use `explain` for a diff or sketch, or `visualize` for a supported diagram. Flag hard-to-reverse effects. Explain why any patch, workaround or suppressed check remains and when it can go.
@@ -22,9 +24,9 @@ Use the diff against the PR’s own base or the supplied summary. For stacks, sh
 
 Reuse proof from this task if the revision and conditions still match. Use `verify` for gaps or requested fresh checks.
 
-Embed approved visuals beside the result, not as download links. On GitHub, use `![what happened](image-url)` for screenshots and a GitHub video attachment URL alone in its own paragraph for playback. If reviewers can’t access the file, describe the observed result instead. Get approval before uploading.
+Embed approved visuals beside the result, not as download links. Use the destination’s supported embeds. In Markdown, use `![what happened](image-url)` for screenshots. Where video URLs render inline, put each attachment URL alone in its own paragraph. If reviewers can’t access the file, describe the observed result instead. Get approval before uploading.
 
-Remove sensitive details and machine-specific paths. Keep private notes, missing details and submission status outside the PR. Confirm required handles before publishing.
+Remove sensitive details and machine-specific paths. Keep private notes, missing details and submission status outside the PR.
 
 ## Publish and confirm
 

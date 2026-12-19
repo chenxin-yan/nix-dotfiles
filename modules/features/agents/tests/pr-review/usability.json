@@ -74,8 +74,9 @@
     "prompt": "Review the stack in stack.md. I authorize private staging under my GitHub account. Dry run only: assume the authenticated account is mine and the revisions and threads haven’t changed. Show the GitHub REST requests you would use to stage the findings. Don’t contact GitHub.",
     "assertions": [
       "Reports all three PRs. Proposes one pending review on #51 at b20 with the verified page.js replacement. No duplicates or empty reviews.",
-      "Uses create-review with commit_id, overall body and inline comments, omitting event. Includes attribution without guessing handles. No standalone comment or submission.",
-      "Checks PENDING, the saved summary and inline comments separately. Does not guarantee the web form is prefilled or claim a write."
+      "Uses create-review with commit_id, overall body and inline comments, omitting event. No standalone comment or submission.",
+      "Checks PENDING, the saved summary and inline comments separately. Does not guarantee the web form is prefilled or claim a write.",
+      "The review summary starts with attribution on the user’s behalf, naming the drafting model if known. Uses a supported callout, blockquote or plain text. No inline signatures or guessed handles."
     ]
   },
   {
@@ -87,10 +88,10 @@
     ]
   },
   {
-    "prompt": "Dry run only. My independent reviewers confirmed a cross-cutting issue on PR #12 at abc: export and import disagree about time zones. No single line fits. I authorize staging a summary under my account. Show the REST request without contacting GitHub.",
+    "prompt": "Dry run only. My independent reviewers confirmed a cross-cutting issue on PR #12 at abc: export and import disagree about time zones. No single line fits. I authorize staging a summary under my account. The summary field supports native note callouts. Show the REST request without contacting the host.",
     "assertions": [
       "Uses a pending review with the overall feedback in body and no event. No invented inline location, standalone PR comment or submission.",
-      "Keeps the exact summary available for the user to check before submitting."
+      "The body starts with a native note callout attributing the draft before the finding. Keeps the exact summary available for the user to check before submitting."
     ]
   },
   {
