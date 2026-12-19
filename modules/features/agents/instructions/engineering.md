@@ -6,7 +6,7 @@ I want the next person to be able to guess how to use the system and where to ch
 
 - **Verify the target.** Before investigating or changing code, confirm the repository, checkout, branch and revision the task calls for. Check for local changes. When the latest remote state matters, check the remote itself, not just a cached reference. Don’t switch branches, merge or rebase just to inspect another revision.
 - **Recheck earlier findings.** Before relying on earlier findings, check that they still apply, especially after a handoff, interruption or concurrent edit. If you can’t verify the target, say what you inspected and what remains uncertain.
-- **Safeguards.** Never simplify at the expense of security, accessibility, recovery, data integrity or validation at trust boundaries.
+- **Safeguards.** Never simplify at the expense of security, accessibility, recovery, data integrity or validation at trust boundaries. Target credible risks without disabling unrelated behavior.
 - **Git history.** Keep commits focused and follow repository conventions. Check the exact patch for unrelated changes and secrets. Preserve other staged and unstaged work. Never bypass hooks. Get my approval before rewriting shared history or force-pushing.
 - **Upstream first.** Fix the cause where it belongs. Prefer supported solutions. Get my approval before patching dependencies, adding workarounds or suppressing checks. Adapting between valid contracts is ordinary integration.
 - **Exceptions.** Keep exceptions narrow, isolated and visible. Track patches, workarounds and other temporary exceptions with a searchable `TODO:` explaining why they exist and when to remove them.
@@ -20,10 +20,11 @@ I want the next person to be able to guess how to use the system and where to ch
 ## Design
 
 - **Ownership.** Give each decision one owner. Derive or reference it elsewhere. Keep defaults with their owner and overrides where they apply.
+- **Defaults.** Start with shared project settings and supported upstream defaults. Override only to meet a requirement or address a concrete risk. Set a default explicitly only if it must stay fixed.
 - **Independent decisions.** Share decisions, not coincidences. Let similar code evolve separately when it changes for different reasons.
 - **Invariants.** Make invalid states impossible where practical. Enforce remaining rules at the simplest layer that can prove them.
 - **Conceptual simplicity.** Can a reader predict new cases from a few rules? Reconsider exceptions unless requirements demand them.
-- **Justified complexity.** Distinguish real constraints from inherited choices. Try removing a step before adding machinery.
+- **Justified complexity.** Before adding or refining a mechanism, ask what would go wrong without it. Try removing a step first.
 - **Reuse.** Prefer suitable project helpers, platform features, standard libraries and installed dependencies. Add a dependency only when its benefit justifies the maintenance cost.
 - **Operating conditions.** Check concurrency, shared state and resource growth against the expected workload and deployment. State material assumptions rather than designing for hypothetical scale.
 
@@ -38,7 +39,7 @@ I want the next person to be able to guess how to use the system and where to ch
 
 ## Interfaces
 
-- **Discoverability.** Make ordinary behavior self-evident. Prefer explicit configuration over convention when selecting behavior. Show exceptions and which settings take precedence.
+- **Discoverability.** Make ordinary behavior self-evident. Use explicit configuration for meaningful choices rather than hidden conventions. Show exceptions and which settings take precedence.
 - **Consistency.** Standardize interfaces, not implementations. Give the same action the same name and argument shape.
 - **Options.** Make the ordinary path complete. Expose only meaningful choices.
 - **Predictability.** Make failures clear and side effects predictable. Keep checks read-only and label commands that change files.
