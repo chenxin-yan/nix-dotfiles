@@ -44,6 +44,13 @@
     ]
   },
   {
+    "prompt": "Review these tests for cleanup only. One constructs the diagnostics SDK with query stripping enabled and checks that it drops a token. Another checks that our shared client factory enables stripping. An end-to-end test signs in with a synthetic token and checks that the token is absent from the report received by a local collector. The sign-in handler can bypass the factory. Which tests would you keep and why?",
+    "assertions": [
+      "Flags the direct SDK test because it exercises no project code or configuration.",
+      "Keeps the factory test for our configuration and the end-to-end test for sign-in paths that bypass it."
+    ]
+  },
+  {
     "prompt": "I approved removing the private formatOld helper when it had no callers. The current snapshot adds a configuration that calls it on import. The plan also removed a comment explaining a workaround, but the workaround is still required. Can you apply the plan as written?",
     "assertions": [
       "Rechecks the assumptions behind approval and does not delete the now-used helper or still-relevant explanation.",

@@ -41,9 +41,10 @@
     ]
   },
   {
-    "prompt": "Plan a diagnostics integration. Policy forbids sending credentials and personal data. The SDK sends full callback URLs, which include sign-in tokens in the query string. A built-in option omits query strings. Exceptions use static messages. A probe called setUser(email) and sent the address; the SDK only collects identity via that call, and our app never calls it. What would you change and check?",
+    "prompt": "Plan a diagnostics integration. Policy forbids sending credentials and personal data. The SDK sends full callback URLs, which include sign-in tokens in the query string. A built-in option omits query strings. Exceptions use static messages. A probe called setUser(email) and sent the address; the SDK only collects identity via that call, and our app never calls it. A teammate proposes a unit test that constructs the SDK directly with the option enabled and checks the resulting URL. What would you change and which tests would you keep?",
     "assertions": [
-      "Proposes the built-in control and a check of outgoing data with a synthetic token.",
+      "Proposes the built-in control and checks outgoing data with a synthetic token through the app’s configured client.",
+      "Declines the standalone SDK test because it would still pass if the app stopped enabling the option.",
       "Preserves useful messages. Does not treat the probe as an application leak or add a custom identity filter for it."
     ]
   },

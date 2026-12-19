@@ -14,7 +14,7 @@ Review the full scope unless asked to sample. Track coverage and report gaps.
 Check all three areas unless the user names a subset. What would break or become harder to understand if you removed something?
 
 - **Complexity:** Look for dead code, needless layers, unused options and repeated decisions. Check public exports, configuration, dynamic references and external consumers. Keep independent rules separate even when they look alike. Don’t shift complexity to callers or lose error handling and safeguards.
-- **Tests:** What regression would each assertion catch? Remove one-off probes, tautologies and checks that only confirm setup or mirror the implementation. If that leaves a gap, test the caller’s result against an independent expectation.
+- **Tests:** What regression in our code, configuration or integration would each assertion catch? Flag assertions that only verify upstream behavior. Remove one-off probes, tautologies and checks that only confirm setup or mirror the implementation. If that leaves a gap, test the caller’s result against an independent expectation.
 - **Comments:** Remove restatements and correct stale explanations. Preserve non-obvious constraints, trade-offs and reasons for workarounds.
 
 Combine tests only if they cover the same failures, boundaries, environments and contracts. Remove unused helpers and fixtures.
