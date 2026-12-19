@@ -50,7 +50,7 @@ Interactive; confirms every write, build, and activation:
 Use one machine per host name. For an additional machine, install NixOS normally and [onboard](#onboard) under a new name.
 
 - **minipc:** root and swap are unencrypted. Anyone with the drive can read the data and SSH keys.
-- **framework:** keep the LUKS passphrase off-device. First boot is unsigned; follow [Secure Boot provisioning](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md) in a trusted environment.
+- **framework:** keep the LUKS passphrase off-device. For the trusted installer and [unsigned first boot](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md), temporarily turn off **Enforce Secure Boot** in firmware. This alone doesn't put the firmware in Setup Mode.
 
 **Prepare.** Boot a trusted NixOS USB in UEFI mode. Open this checkout in a root Bash shell with Git, `jq` and flakes enabled.
 
@@ -90,13 +90,15 @@ mount --mkdir "$root" "$target" &&
   umount "$target"
 ```
 
-Reboot only after the password change and unmount succeed. Log in as `cyan` and [onboard](#onboard) under the same host name. On Framework, measure the swap offset before activation.
+Reboot only after the password change and unmount succeed. On Framework, unlock with the LUKS passphrase. Log in as `cyan` and check `sudo -v`. On `minipc`, [onboard](#onboard) under the same host name.
 
 #### Framework first boot
 
-1. Before `onboard.sh`, check `swapon --show` and run `sudo filefrag -v -b4096 /var/lib/swapfile`. Set [`resume_offset`](modules/hosts/framework/_disko.nix) to the first **physical** page for logical page 0. Remeasure if you recreate the swapfile.
-2. Reboot after activation. Before hibernating, check that `/sys/power/resume_offset` matches that page and `/sys/power/resume` matches `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`.
-3. Verify passphrase boot and Secure Boot before [TPM enrollment](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md). Keep the PCR 15 binding in [`default.nix`](modules/hosts/framework/default.nix).
+1. Lanzaboote generates keys and signs the boot files. Confirm `systemctl status prepare-sb-auto-enroll.service` shows a successful run.
+2. Reboot into firmware. **Do not select “Erase all Secure Boot Settings”.** Follow [Framework’s manual Setup Mode steps](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/getting-started/enable-secure-boot.md#framework-devices-enter-setup-mode), save and boot the installed drive. `systemd-boot` enrolls the keys automatically.
+3. Enable **Enforce Secure Boot** if needed. Confirm `bootctl status` shows `Secure Boot: enabled (user)` before [TPM enrollment](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md). Keep the PCR 15 binding in [`default.nix`](modules/hosts/framework/default.nix).
+4. Before [onboarding](#onboard), check `swapon --show` and run `sudo filefrag -v -b4096 /var/lib/swapfile`. Set [`resume_offset`](modules/hosts/framework/_disko.nix) to the first **physical** page for logical page 0. Remeasure if you recreate the swapfile.
+5. Reboot after activation. Before hibernating, check that `/sys/power/resume_offset` matches that page and `/sys/power/resume` matches `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`.
 
 ### Raspberry Pi (`pi`)
 
