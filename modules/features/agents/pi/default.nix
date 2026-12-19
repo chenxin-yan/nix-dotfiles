@@ -77,6 +77,9 @@ in
     in
     {
       home.packages = with pkgs; [
+        # Signs in Pi's google-vertex provider (Application Default Credentials).
+        google-cloud-sdk
+
         # The agents feature declares the secret. Pi prefers a credential in
         # its auth.json, so `/logout anthropic` once to use this one.
         ((import ../_claude-token.nix).wrap {
@@ -115,6 +118,7 @@ in
           enabledModels = [
             "openai-codex/${models.astra.id}"
             "anthropic/${models.opus.id}"
+            "google-vertex/${models.neon.id}"
           ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.

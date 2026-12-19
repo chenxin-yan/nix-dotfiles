@@ -7,11 +7,14 @@ let
     id = "claude-opus-5-5";
     name = "Claude Opus 5.5";
   };
-  neon = "Gemini 4 Neon";
+  neon = {
+    id = "gemini-4-neon";
+    name = "Gemini 4 Neon";
+  };
   fable = "Claude Fable 5.2";
 in
 {
-  inherit astra opus;
+  inherit astra opus neon;
 
   delegation = ''
     ## Delegation preferences
@@ -19,8 +22,8 @@ in
     These are my model choices when delegating, not permission to delegate. My current request takes precedence. Check live availability and ask before substituting a model.
 
     - Inherit the parent model for ordinary work. Prefer ${opus.name} for exploration and research.
-    - For independent code reviews, prefer ${neon} for work by ${astra.name} and ${astra.name} otherwise.
-    - For a second opinion, use ${neon} unless you are ${neon}. Then use ${astra.name}.
-    - For independent alternatives, use ${astra.name}, ${neon} and ${fable}.
+    - For independent code reviews, prefer ${neon.name} for work by ${astra.name} and ${astra.name} otherwise.
+    - For a second opinion, use ${neon.name} unless you are ${neon.name}. Then use ${astra.name}.
+    - For independent alternatives, use ${astra.name}, ${neon.name} and ${fable}.
   '';
 }

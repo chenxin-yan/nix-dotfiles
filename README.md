@@ -62,7 +62,7 @@ Finish with `just doctor`.
 - **Logins & licenses:**
   - Workstations: `gh auth login` (if skipped by wizard)
   - Pi: `/login openai-codex` for OpenAI. Anthropic uses `claude-oauth-token` from sops; run `/logout anthropic` once if `auth.json` overrides it.
-  - T3 Code: use a release with [global Antigravity rules](https://github.com/pingdotgg/t3code/pull/39531) and select `agy` rather than `agy_acp_server`.
+  - Pi Gemini (Vertex; needs `roles/aiplatform.user` on the work GCP project): `gcloud auth application-default login --project=<project>` (`--no-launch-browser` over SSH), then `/login google-vertex` → _Application Default Credentials_ → project and `global`. Until then, Ctrl+P skips Neon.
   - Desktops: Obsidian Sync (servers sync headlessly via sops), Raycast sync, Homerow license
 - **macOS permissions:**
   - **Kanata** (root daemon — won't prompt):

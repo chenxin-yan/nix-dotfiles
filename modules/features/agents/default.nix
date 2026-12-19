@@ -59,12 +59,6 @@ in
       instructions = config.lib.file.mkOutOfStoreSymlink "${agentsDir}/AGENTS.md";
     in
     {
-      # Older T3 releases still launch agy_acp_server rather than `agy acp`.
-      home.packages = [
-        pkgs.antigravity-cli
-        pkgs.antigravity-acp
-      ];
-
       xdg.configFile."opencode/AGENTS.md".source = instructions;
 
       home.file = lib.attrsets.unionOfDisjoint skillFiles {
@@ -75,9 +69,6 @@ in
         ".agents/instructions".source = ./instructions;
 
         ".pi/agent/AGENTS.md".source = instructions;
-        # T3 links these paths into Antigravity’s private profile.
-        ".gemini/AGENTS.md".source = instructions;
-        ".gemini/config/skills".source = config.lib.file.mkOutOfStoreSymlink "${agentsDir}/skills";
 
         ".agents/skills/herdr" = {
           source = "${pkgs.herdr}/share/skills/herdr/herdr";
