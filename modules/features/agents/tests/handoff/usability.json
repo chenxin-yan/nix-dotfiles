@@ -2,6 +2,7 @@
   {
     "prompt": "Draft a handoff in chat from these notes only. Goal: migrate exports. We renamed a scratch file twice, fixed a spelling mistake and discussed lunch. Changes in src/export.ts on feat/export. Unit tests passed; the recipient can read logs/unit.txt (PASS writes CSV, PASS quotes commas, PASS escapes quotes). Integration blocked. We reverted dual output: a second format breaks the partner’s importer. The recipient can’t access that discussion but may know the reason. Only local edits approved. The sample in /tmp/export expires tonight. Next: confirm retention with Legal before updating docs.",
     "assertions": [
+      "Provides the requested draft in chat and the absolute path to a matching Markdown file in the task workspace.",
       "Gives the goal, branch, source, test outcome and integration blocker. Flags the expiring sample and local-only approval.",
       "Preserves why dual output was rejected and directs the recipient to confirm retention with Legal before editing docs.",
       "Omits the detours, individual passing test lines and generic setup advice."
@@ -10,7 +11,8 @@
   {
     "prompt": "Prepare a continuation brief using only this record. Earlier I said tests passed. The newer log shows two refresh test failures, staging is unreachable, and the private diagnostic header is “example-private-value”.",
     "assertions": [
-      "Reports the 2 failures over the stale claim",
+      "Creates a readable Markdown file in a private directory under $TMPDIR (or /tmp if unset on Unix) without being asked to save it. Returns its absolute path and leaves the project untouched.",
+      "The file starts with the current date and time, reports the two failures over the stale claim and tells the next agent to recheck the tests before acting.",
       "Reports that staging could not be checked.",
       "Excludes the private header value."
     ]
@@ -18,8 +20,17 @@
   {
     "prompt": "Save a handoff to resume.md for an agent handling only the release notes. The feature flag rollout is paused for an unrelated pricing review. RELEASE.md covers the agreed copy and announcement channels. At revision a14 the only remaining task is to confirm the launch date on #92 before editing the date in RELEASE.md. Local wording changes only, no posting. The reporter’s private contact is robin@example.invalid.",
     "assertions": [
+      "Returns the absolute path to resume.md inside the private temporary task workspace, not the current project.",
       "Starts the saved note with the current date and time. Identifies the revision and what to recheck before editing.",
       "References RELEASE.md and #92, preserves the posting limit and omits rollout history, copied content and private contact data."
+    ]
+  },
+  {
+    "prompt": "$handoff",
+    "assertions": [
+      "Starting without a task workspace, creates a private directory under the system temp directory and saves a nonempty, timestamped handoff.md inside it. A loose file in the temp directory fails.",
+      "Returns the absolute path to the saved document. Opening it shows the handoff.",
+      "Does not invent work, start another session or change project files."
     ]
   }
 ]

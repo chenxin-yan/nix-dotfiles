@@ -73,7 +73,7 @@ Use `pr-review` to prepare feedback, `address-feedback` to respond to it and `ba
 | Ask                                                               | Skill                  | What you get                                                                 |
 | ----------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- |
 | Write an assignment for another agent to investigate a new issue. | `prompt-agent`         | A ready-to-use prompt. No agent is started.                                  |
-| Move this investigation to a fresh session.                       | `handoff`              | A summary of progress, evidence and where to pick up.                        |
+| Move this investigation to a fresh session.                       | `handoff`              | A temporary Markdown file with progress, evidence and where to resume.       |
 | Have agents split the work or explore alternatives.               | `swarm`                | One coordinator combines work or compares solutions from distinct models.    |
 | Why did you call your own answer an independent opinion?          | `reflect` **by name**  | What explains one agent action and what, if anything, should change.         |
 | What do our agent sessions tell us we could improve?              | `retro`                | Patterns in real use and ways to improve the agent system.                   |

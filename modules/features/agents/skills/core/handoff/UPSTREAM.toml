@@ -1,8 +1,8 @@
 [[upstreams]]
 repo = "https://github.com/mattpocock/skills"
 relation = "inspired"
-commit = "295a2de07ad67c3a37665d2784377a030dcffac4"
+commit = "349eb107553f051004ac8fb48323ba4e0e804193"
 paths = ["skills/productivity/handoff/SKILL.md"]
 license = "MIT"
 copyright = "Copyright (c) 2026 Matt Pocock"
-taken = "Tailor the handoff to the next task, reference existing artifacts, redact sensitive details and timestamp saved notes. Recheck changing state. Omitted prescribed storage and skill lists."
+taken = "Save a dated handoff in system temp, tailor it to the next task, reference existing artifacts, redact sensitive details and flag changing state. Use a private task directory and verify the returned path. Keep automatic discovery and omit the mandatory skills list."
