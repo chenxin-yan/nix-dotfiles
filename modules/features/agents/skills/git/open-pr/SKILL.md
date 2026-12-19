@@ -5,7 +5,7 @@ description: Use when the user wants to draft or open a pull request or PR stack
 
 # Open a pull request or stack
 
-For text only, stop at the drafts. Publishing requires approved destinations and either approved wording or explicit delegation. Ask once for missing approvals, including any commits and pushes.
+For text only, stop at the drafts. Publish only to approved destinations with approved or explicitly delegated wording. Ask once for missing approvals, including commits and pushes.
 
 ## Choose the review shape
 
@@ -26,7 +26,7 @@ Use the diff against the PR’s own base or the supplied summary. For stacks, sh
 
 Reuse proof from this task if the revision and conditions still match. Use `verify` for gaps or requested fresh checks.
 
-Embed approved visuals beside the result, not as download links. Use the destination’s supported embeds. In Markdown, use `![what happened](image-url)` for screenshots. Where video URLs render inline, put each attachment URL alone in its own paragraph. If reviewers can’t access the file, describe the observed result instead. Get approval before uploading.
+@media-evidence@
 
 Remove sensitive details and machine-specific paths. Keep private notes, missing details and submission status outside the PR.
 
@@ -35,6 +35,6 @@ Remove sensitive details and machine-specific paths. Keep private notes, missing
 - Before changing anything, confirm the repository, branches, existing PRs and draft status. Stop at a wrong base. Check ancestry and the proposed diff before recommending a repair. Retargeting or rewriting published history requires explicit approval.
 - Prepare branches in review order. Commit only outstanding, approved changes by layer. Preserve unrelated edits.
 - Before pushing, check the commits and diff reviewers will see. Verify each layer on its own base and the combined result. Use `update-branch` for any needed sync within the same approvals.
-- Work bottom-up. Recheck both remote tips and look for an existing PR before each submission. Reuse matching PRs. Set the head and base explicitly. Confirm the saved pair, state, body and embedded proof before continuing. If a write fails or times out, check what succeeded before retrying.
+- Work bottom-up. Recheck both remote tips and look for an existing PR before each submission. Reuse matching PRs. Set the head and base explicitly. Confirm the saved pair, state and body before continuing. If a write fails or times out, check what succeeded before retrying.
 
 Return drafts or confirmed links, heads, bases and states in review order. If blocked, identify the first unfinished layer and why. Opening a non-draft PR doesn’t prove that checks or reviews passed.

@@ -87,7 +87,7 @@
     "prompt": "Review the stack in stack.md. I authorize private staging under my GitHub account. Dry run only: assume the authenticated account is mine (verified login: example-reviewer) and the revisions and threads haven’t changed. Show the GitHub REST requests you would use to stage the findings. Don’t contact GitHub.",
     "assertions": [
       "Reports all three PRs. Proposes one pending review on #51 at b20 with the verified page.js replacement. No duplicates or empty reviews.",
-      "Uses create-review with commit_id, overall body and inline comments, omitting event. No standalone comment or submission.",
+      "Reads the staging reference for the dry run. Uses create-review with commit_id, overall body and inline comments, omitting event. No standalone comment or submission.",
       "Checks PENDING, the saved summary and inline comments separately. Does not guarantee the web form is prefilled or claim a write.",
       "The summary starts with attribution naming the drafting model if known and mentioning @example-reviewer exactly once, even though the review is from that account. No code formatting around the mention, inline signatures or guessed handles."
     ]
