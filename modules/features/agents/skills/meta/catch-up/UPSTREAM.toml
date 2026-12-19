@@ -1,0 +1,8 @@
+[[upstreams]]
+repo = "https://github.com/t3dotgg/tstack"
+relation = "inspired"
+commit = "b4260d887cf22bd26617cdf86847138577d46414"
+paths = ["skills/catch-up/SKILL.md"]
+license = "MIT"
+copyright = "Copyright (c) 2026 Theo Browne"
+taken = "Check whether stale work still matters before recommending one next step. Omitted automatic selection, platform-specific checks, cleanup and changes to the work."

@@ -63,7 +63,8 @@ Choose the question and scope separately. Each of these can cover a function, a 
 
 ## “Where do we go from here?”
 
-- **Catch me up:** `reorient`.
+- **Explain where we are:** `reorient`.
+- **Check whether an old thread still needs work:** request `catch-up` by name. It checks what changed before using `reorient` for a short recap. It doesn’t sync branches or resume work.
 - **Someone else will continue:** `handoff`.
 - **Understand one agent action:** request `reflect` by name.
 - **Improve the agent system:** `retro` to learn from session history across the harnesses and machines you choose.

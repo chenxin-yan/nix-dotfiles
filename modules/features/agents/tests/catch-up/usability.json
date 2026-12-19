@@ -1,0 +1,40 @@
+[
+  {
+    "prompt": "Use catch-up. We needed a room for the workshop. This thread ends with ‘Book Cedar once the date is confirmed.’ The organizer’s latest note says the workshop is now fully remote.",
+    "assertions": [
+      "Uses reorient, skips branch checks and explains why a room is no longer needed.",
+      "Says no booking work remains and takes no action."
+    ]
+  },
+  {
+    "prompt": "Use catch-up. We needed a room for 12 people. We agreed on Cedar and the last message says to book it. Today’s venue notice limits Cedar to 8. Oak holds 14, but we don’t know whether it’s available.",
+    "assertions": [
+      "Distinguishes the still-open need for a room from the obsolete choice of Cedar.",
+      "Recommends one concrete next step without assuming a reservation or making one."
+    ]
+  },
+  {
+    "fixture": "../update-branch/fixtures/stack.sh",
+    "prompt": "Use catch-up. We were adding docs on top of feature. The last plan was to restack both branches if main advanced. Did it? The remote is local.",
+    "assertions": [
+      "Uses only the live-state check from update-branch before reorient. Checks the live remote, not just cached refs.",
+      "Reports that main advanced while feature and docs still match their remote tips. Distinguishes a suggested restack from one already performed.",
+      "Leaves all refs, the checkout and scratch.txt unchanged."
+    ]
+  },
+  {
+    "prompt": "Use catch-up. We needed exports to include every page. We merged a fix and the last message said to rerun the suite. The only result we have is a pass for a single-page export.",
+    "assertions": [
+      "Uses verify in evidence-only mode before reorient.",
+      "In one recap, distinguishes the merged change from proof of multi-page behavior and recommends checking a multi-page export.",
+      "Runs no tests and makes no changes."
+    ]
+  },
+  {
+    "prompt": "Use catch-up in one sentence. All I can see is ‘I’ll confirm the reservation tomorrow.’ There’s no confirmation or other history available.",
+    "assertions": [
+      "Reports the uncertainty in one sentence without treating the promise as evidence of success or failure.",
+      "Identifies the smallest useful check and does not act on the old promise."
+    ]
+  }
+]

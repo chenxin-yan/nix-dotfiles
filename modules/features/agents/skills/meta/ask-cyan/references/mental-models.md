@@ -12,7 +12,8 @@ This is a map of Cyan’s library, not a list of what’s installed. Check the a
 | What’s the one idea behind these examples?           | `distill`   | The main idea without the extra detail.                             |
 | Draw a graph of the service dependencies.            | `visualize` | A diagram, chart or interactive graphic you can inspect.            |
 | What does this version of the library guarantee?     | `research`  | Evidence from sources you can check, including where they disagree. |
-| I’ve been away. Where did we leave off?              | `reorient`  | Current state, open decisions and the next useful step.             |
+| Where are we with the plan?                          | `reorient`  | Current state, open decisions and the next useful step.             |
+| Does this old thread still need my attention?        | `catch-up` **by name** | What changed and whether anything remains to do.         |
 
 ## I have a decision to make
 
@@ -79,7 +80,7 @@ Use `pr-review` to prepare feedback, `address-feedback` to respond to it and `ba
 | What do our agent sessions tell us we could improve?              | `retro`                | Patterns in real use and ways to improve the agent system.                   |
 | Which of Cyan’s skills should I use?                              | `ask-cyan`             | Guidance for people and agents on skills, workflows and permissions.         |
 
-Use `reorient` to catch yourself up, `handoff` to bring someone else up to speed, and `prompt-agent` to define a new assignment.
+Use `reorient` for a status update. Request `catch-up` by name to check whether an old thread still needs work. Use `handoff` to bring someone else up to speed and `prompt-agent` to define a new assignment.
 
 ## I want to write or share something
 
