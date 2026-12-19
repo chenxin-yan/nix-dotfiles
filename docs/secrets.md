@@ -1,13 +1,6 @@
-# Fleet operations
+# Secrets and keys
 
-Run from `~/dotfiles`. See [setup](../README.md#setup) for new machines.
-
-## App sign-ins
-
-- **1Password CLI** (for `just secrets-rekey` and `just secrets-edit`): sign in and enable _Settings → Developer → Integrate with 1Password CLI_ (Mac: `open onepassword://settings/developers`). On headless hosts, use `op account add`.
-- **Desktop:** enable Obsidian Sync and, on Macs, Raycast sync and the Homerow license. Servers sync Obsidian headlessly via SOPS.
-- **Pi coding agent:** run `/login openai-codex`. Anthropic uses `claude-oauth-token` from SOPS; run `/logout anthropic` if `auth.json` overrides it.
-- **Gemini in Pi:** get `roles/aiplatform.user` on the work GCP project. Run `gcloud auth application-default login --project=<project>` (add `--no-launch-browser` over SSH), then `/login google-vertex` → _Application Default Credentials_ → project → `global`. Until then, Ctrl+P skips Neon.
+Run these commands from `~/dotfiles`. Keep private keys and plaintext secrets out of Git and the Nix store.
 
 ## SSH and SOPS
 
@@ -20,19 +13,31 @@ SSH accepts only the personal and workstation login keys. No root or password lo
 | Host | `/etc/ssh/ssh_host_ed25519_key`, root only; `hostKey` | Pinned in `known_hosts`; decrypts this host's secrets |
 | SOPS admin | 1Password document `sops-admin`; [`admin`](../modules/flake/sops.nix) | Decrypts all secrets and changes readers |
 
-Only workstations declare `sshKey`. It permits pushes to `main` (deployed nightly), not SOPS admin access.
+Only workstations declare `sshKey`. Treat access to a workstation’s login key as access to the fleet: it allows GitHub pushes, and servers deploy `main` nightly.
+
+| Capability | SOPS admin key | Host key | Workstation login key |
+| --- | --- | --- | --- |
+| Decrypt secrets | All | Only this host’s | No |
+| Rekey the entire fleet | Yes | No | No |
+| SSH to other hosts or push to GitHub | No | No | Yes |
+
+A workstation has both a host key and a login key. A server without the `workstation` role has only a host key and pulls over HTTPS.
 
 ### Set or rotate a secret
 
-Nix generates `.sops.yaml` from `sops.secrets.<name>` declarations. `just switch` and `just doctor` check that each `secrets/<name>.yaml` is encrypted for the admin and exactly those hosts.
+Nix [generates `.sops.yaml`](../modules/flake/sops.nix) from `sops.secrets.<name>` declarations. `just switch` and `just doctor` check that each `secrets/<name>.yaml` is encrypted for the admin and exactly those hosts.
 
-1. Include the `secrets` feature. For a user-owned secret, declare `sops.secrets.<name>.owner = host.login;`. Read `osConfig.sops.secrets.<name>.path` at runtime, never during evaluation.
+1. For a new secret, include the `secrets` feature. For a user-owned secret, declare `sops.secrets.<name>.owner = host.login;`. Stage new modules so the flake sees them. Use `osConfig.sops.secrets.<name>.path` to read the value at runtime, never during Nix evaluation.
 2. Use `just secret-set <name>` (hidden prompt or stdin, no 1Password) or `just secrets-edit <name>` (`$EDITOR`, requires 1Password).
 3. Commit, push and `just switch` the hosts listed by `just secrets-status`.
 
 ### Change secret readers
 
-Edit the features or `hostKey`, then run `just secrets-rekey` with [1Password](#app-sign-ins). Commit and push the host changes, `.sops.yaml` and encrypted secrets together.
+1. Edit the feature selection or set `hostKey` in [the host config](../modules/hosts/) to the public SSH host key (type and key, no comment).
+2. Run `just secrets-rekey` with [1Password](post-install.md#1password-cli). It updates recipients and rotates the SOPS data key for files whose readers changed.
+3. Commit and push the host changes, `.sops.yaml` and encrypted secrets together. Run `just switch` on the affected hosts. If preparing a fresh install, refresh the installer checkout before continuing.
+
+Rekeying changes who can decrypt the current files. It does **not** revoke credentials a previous reader already saw.
 
 ### Rotate SSH keys
 
@@ -44,7 +49,7 @@ Edit the features or `hostKey`, then run `just secrets-rekey` with [1Password](#
 ### Lost or compromised host
 
 1. Record the affected secrets with `just secrets-status <host>` **before** removing the host.
-2. Remove the host config and [rekey](#change-secret-readers). Run `just switch` on the remaining hosts.
+2. Remove the host config and [rekey](#change-secret-readers). Switch all remaining hosts to remove the old SSH key.
 3. Remove the machine from Tailscale. For a workstation, revoke its GitHub key with `gh ssh-key list` and `gh ssh-key delete <id>`.
 4. Rotate the affected credentials with their providers. Old ciphertext remains in Git history.
 
@@ -66,14 +71,3 @@ unset key
 ```
 
 Reset secrets with no surviving reader. If the admin key was stolen, also run `sops rotate --in-place` on every secret file. Collect the updated files and verify with `just doctor`.
-
-## Outside Nix
-
-Check these periodically:
-
-- **Macs:** System Settings → Software Update; `brew update && brew upgrade` for Homebrew.
-- **Workstations:** `pi update --extensions` for unpinned npm extensions.
-- **Claude token (annual):** `NIXPKGS_ALLOW_UNFREE=1 nix run --impure --inputs-from . nixpkgs#claude-code -- setup-token`, then `just secret-set claude-oauth-token`.
-- **Framework:** have the LUKS passphrase from 1Password ready. Run `fwupdmgr refresh && fwupdmgr update`. The next boot asks for the passphrase and reseals the TPM. Hold Space at power-on for the boot menu or BIOS.
-- **Mini PC (GEEKOM A6):** download the BIOS from GEEKOM support and flash manually.
-- **Raspberry Pi:** `nix shell --inputs-from . nixpkgs#raspberrypi-eeprom -c sudo rpi-eeprom-update -a`, then reboot.

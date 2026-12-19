@@ -1,66 +1,58 @@
 # dotfiles
 
-One Nix flake for NixOS and Apple Silicon Macs, with Home Manager and nix-darwin.
+One Nix flake for NixOS and Apple Silicon Macs. Home Manager configures the user account; NixOS or nix-darwin configures the system.
 
-## Setup
+## Getting started
 
-| Machine | Start here |
+| Starting point | What to do |
 | --- | --- |
-| Apple Silicon Mac | Install Xcode tools (`xcode-select --install`), then [onboard](#onboard). |
-| Blank drive for `minipc` or `framework` | [Install with Disko](docs/disko.md). **This erases the drive.** Set the password before rebooting. |
-| Raspberry Pi 5 | [Flash the Pi image](#raspberry-pi-5). Skip the wizard. |
-| Other NixOS machines | Install NixOS if needed, then [onboard](#onboard) with a unique host name. |
+| Mac or installed NixOS | [Run the onboarding wizard](docs/installation.md#onboard-an-installed-system) as your normal user. No `just` required. |
+| Blank drive for `minipc` or `framework` | [Install with Disko](docs/installation.md#install-with-disko). **This erases the drive.** Set the login password before rebooting. |
+| Raspberry Pi 5 | [Flash the Pi image](docs/installation.md#raspberry-pi-5). Skip the wizard. |
+| Additional NixOS machine | Install NixOS normally, then [onboard](docs/installation.md#onboard-an-installed-system) under a unique host name. |
 
-### Onboard
+After activation, follow the [post-install checklist](docs/post-install.md) for your machine, including [macOS permissions](docs/post-install.md#macos-permissions) where applicable. Finish with `just doctor`.
 
-Use your normal account with [Nix](https://nixos.org/download/) and Git. On NixOS without Git, start `nix-shell -p git` first. No `just` required.
+## Architecture
 
-**Mac:** let nix-homebrew manage Homebrew. Activation removes undeclared packages and may delete cask data.
+The flake uses [flake-parts](https://flake.parts) and the [dendritic pattern](https://github.com/mightyiam/dendritic). Each feature keeps its system and user settings together.
+
+| Layer | What belongs here |
+| --- | --- |
+| [Hosts](modules/hosts/) | One machine’s `system`, `login`, public keys, feature selection and hardware settings. The host name is the flake target. |
+| [Profiles](modules/profiles/) | Platform defaults, roles (`workstation`, `desktop`, `server`) and shared groups of features. |
+| [Features](modules/features/) | One tool or service, with `nixos`, `darwin` and `homeManager` settings as needed. |
+| [Flake](modules/flake/) | Host construction, feature selection, secret recipients and generated flake inputs. |
+
+A host selects features directly or through a profile. `system` selects the platform. The [resolver](modules/flake/features.nix) follows `includes`, removes duplicates and honors `exclude` even for indirect selections. No separate enable flags.
+
+For example, [`minipc`](modules/hosts/minipc/default.nix) selects both [`server`](modules/profiles/roles/server.nix) and [`workstation`](modules/profiles/roles/workstation.nix). To see everything it gets:
 
 ```sh
-git clone https://github.com/chenxin-yan/nix-dotfiles ~/dotfiles &&
-  cd ~/dotfiles &&
-  bash scripts/onboard.sh
+nix eval .#hosts.minipc.features --json
 ```
 
-The wizard asks before making changes. Rekey secrets here with [1Password](docs/operations.md#app-sign-ins) or on another workstation. New hosts default to `workstation`, plus `desktop` on Macs. On NixOS, keep `/etc/nixos` for recovery.
+### Add a feature
 
-### Finish setup
+1. Define `features.<name>` under `modules/features/<group>/`. See [Todoist](modules/features/gui/todoist.nix) for a Mac cask and a Linux package in one file.
+2. Select it on a host or add it to a profile’s `includes`. Stage new files so Git-backed flakes see them.
+3. If it needs a flake input, declare `flake-file.inputs` alongside the feature and run `just write-flake`. **Don’t edit `flake.nix` by hand.**
 
-1. Open a new login shell, `cd ~/dotfiles` and run `sudo tailscale up`. Keep the default hostname for MagicDNS.
-2. On workstations, run `gh auth login -p ssh` if you skipped GitHub setup. Check [app sign-ins](docs/operations.md#app-sign-ins) and [macOS permissions](#macos-permissions) as needed.
-3. Run `just doctor` to check SSH keys, secrets and workstation GitHub access.
-4. Review, commit and push any changes to `modules/hosts/`, `.sops.yaml` and `secrets/` together. Run `just switch` on other hosts to trust the new keys.
-
-### Raspberry Pi 5
-
-Use the image, not the NixOS installer, for NVMe boot. On `aarch64-linux`, trust `nixos-raspberrypi.cachix.org` to avoid compiling the vendor kernel. Run `nix build .#nixosConfigurations.pi.config.system.build.sdImage` and flash the image to NVMe.
-
-**Before first boot**, copy the registered host key pair to `/etc/ssh/ssh_host_ed25519_key{,.pub}` on `NIXOS_SD`. Boot, clone this repo to `~/dotfiles` and [finish setup](#finish-setup).
-
-### macOS permissions
-
-Kanata runs as root and won't prompt:
-
-1. Allow the Karabiner driver in _General → Login Items & Extensions_.
-2. In _Privacy & Security_, add `/usr/local/libexec/nix-kanata/kanata` to **Input Monitoring** and **Accessibility** using **+** then ⌘⇧G. Never use `/nix/store`. Repeat only if `/var/db/nix-kanata` is lost. Log: `~/Library/Logs/kanata.error.log`.
-
-Approve background items and permission prompts for SketchyBar, OmniWM (AeroSpace on `macbook`), Espanso, Homerow, OpenLogi and Raycast. Log out and back in if the Spaces or Spotlight settings haven't changed.
+Shared settings: [theme](modules/features/theme.nix) and [paths](modules/features/paths.nix).
 
 ## Daily use
 
 Run `just` in `~/dotfiles` for the full [recipe list](justfile).
 
-- `just switch` pulls, checks, builds and activates this host. Pass a target once if the hostname differs.
-- `just switch-all` builds `origin/main` in parallel from a workstation and activates successful builds one at a time. Requires clean `main` checkouts that can fast-forward. Skips unreachable hosts.
-- Servers rebuild from `main` at 04:40. This reverts unpushed switches. Run now with `sudo systemctl start nixos-upgrade`.
+- `just switch [target]` pulls, checks, builds and activates this host. Pass a target once if the hostname differs. On Macs, activation removes undeclared Homebrew packages and may delete cask data.
+- `just switch-all` deploys `origin/main` from a workstation. Hosts need clean `main` checkouts that can fast-forward. Unreachable hosts are skipped.
+- `just update [input…]` regenerates the flake and updates the lockfile.
 
-## Configuration
+Servers [rebuild from `main`](docs/maintenance.md#nix-updates) at 04:40. This reverts unpushed switches.
 
-[Hosts](modules/hosts/) select [features](modules/features/) directly or through [profiles](modules/profiles/), without enable flags. Inspect one with `nix eval .#hosts.minipc.features --json`. Never copy another host’s `_hardware-configuration.nix`.
+## Guides
 
-The [flake](modules/flake/) uses [flake-parts](https://flake.parts) and the [dendritic pattern](https://github.com/mightyiam/dendritic). Shared settings: [theme](modules/features/theme.nix) and [paths](modules/features/paths.nix).
-
-**Don't edit `flake.nix`.** Change `flake-file.inputs` in the owning module and run `just write-flake`. Use `just update [input…]` to update the lockfile.
-
-[SSH and SOPS](docs/operations.md#ssh-and-sops) · [Recovery](docs/operations.md#recovery) · [Manual updates](docs/operations.md#outside-nix)
+- [Installation](docs/installation.md) — provision a blank drive or adopt an installed system.
+- [After onboarding](docs/post-install.md) — sign in, grant permissions and verify the machine.
+- [Secrets and keys](docs/secrets.md) — manage access, rotate keys and [recover from loss](docs/secrets.md#recovery).
+- [Maintenance](docs/maintenance.md) — update firmware, apps and expiring credentials outside Nix.
