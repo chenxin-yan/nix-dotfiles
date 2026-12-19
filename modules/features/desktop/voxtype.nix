@@ -10,6 +10,8 @@
     { host, ... }:
     {
       sops.secrets.openai-api-key.owner = host.login;
+      # The push-to-talk listener reads /dev/input as the login user.
+      users.users.${host.login}.extraGroups = [ "input" ];
     };
 
   features.voxtype.homeManager =
@@ -70,8 +72,7 @@
           engine = "parakeet";
           parakeet.model = model;
           # Voxtype's own evdev listener, not a niri bind: niri can't act on
-          # key release or on a lone modifier. It reads /dev/input, so it
-          # needs the input group (xremap's feature adds it).
+          # key release or on a lone modifier.
           hotkey = {
             key = "RIGHTMETA";
           };

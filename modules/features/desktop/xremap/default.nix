@@ -1,9 +1,7 @@
 # xremap translates Mac shortcut habits into Linux ones (Super+C → Ctrl+C,
-# skipping terminals), following the focused app through niri's IPC. It sits
-# above kanata: kanata's virtual keyboard and every external keyboard pass
-# through it. Linux only.
+# skipping terminals) on Linux. By default one instance handles all keyboards.
 #
-# Two instances, because xremap's virtual keyboard copies the bus of the first
+# With Kanata, split the keyboards: xremap copies the bus of the first
 # keyboard it grabs, and libinput takes a PS/2-bus keyboard for the built-in
 # one. Any key from a "built-in" keyboard while the lid is closed makes
 # libinput report the lid open, so with one instance typing on the Voyager
@@ -30,10 +28,15 @@
     {
       config,
       lib,
+      osConfig,
       pkgs,
       ...
     }:
     let
+      kanata = osConfig.services.kanata;
+      splitKeyboards = kanata.enable && kanata.keyboards ? internal;
+      package = if osConfig.programs.niri.enable then pkgs.xremap.niri else pkgs.xremap;
+
       service = opts: {
         Unit = {
           Description = "xremap: Mac-style shortcuts in Linux apps (${opts.description})";
@@ -43,7 +46,7 @@
         Service = {
           ExecStart = lib.escapeShellArgs (
             [
-              (lib.getExe pkgs.xremap.niri)
+              (lib.getExe package)
               "--watch=config${lib.optionalString opts.watchDevices ",device"}"
             ]
             ++ opts.devices
@@ -62,13 +65,13 @@
     in
     lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       systemd.user.services.xremap = service {
-        description = "built-in keyboard";
-        devices = [ "--device=kanata" ];
+        description = if splitKeyboards then "built-in keyboard" else "all keyboards";
+        devices = lib.optional splitKeyboards "--device=kanata";
         # With device watching, xremap starts without Kanata and keeps a USB
         # output even after Kanata appears. Let systemd retry instead.
-        watchDevices = false;
+        watchDevices = !splitKeyboards;
       };
-      systemd.user.services.xremap-external = service {
+      systemd.user.services.xremap-external = lib.mkIf splitKeyboards (service {
         description = "external keyboards";
         watchDevices = true;
         devices = [
@@ -79,6 +82,6 @@
           # The other instance's virtual keyboard (names contain "xremap").
           "--ignore=xremap"
         ];
-      };
+      });
     };
 }
