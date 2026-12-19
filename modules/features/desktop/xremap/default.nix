@@ -7,10 +7,8 @@
 # keyboard it grabs, and libinput takes a PS/2-bus keyboard for the built-in
 # one. Any key from a "built-in" keyboard while the lid is closed makes
 # libinput report the lid open, so with one instance typing on the Voyager
-# woke the closed laptop panel. Kanata (PS/2, like the real keyboard) keeps
-# its own instance, which keeps the touchpad's disable-while-typing; the
-# external one comes out as USB. One instance will do if xremap gains a way
-# to set the output bus.
+# woke the closed laptop panel. Keep Kanata on PS/2 for disable-while-typing.
+# TODO: use one instance if xremap can preserve the bus per input keyboard.
 { config, ... }:
 {
   features.xremap.includes = with config.features; [ paths ];
@@ -36,9 +34,9 @@
       ...
     }:
     let
-      service = description: devices: {
+      service = opts: {
         Unit = {
-          Description = "xremap: Mac-style shortcuts in Linux apps (${description})";
+          Description = "xremap: Mac-style shortcuts in Linux apps (${opts.description})";
           PartOf = [ "graphical-session.target" ];
           After = [ "graphical-session.target" ];
         };
@@ -46,9 +44,9 @@
           ExecStart = lib.escapeShellArgs (
             [
               (lib.getExe pkgs.xremap.niri)
-              "--watch=config,device"
+              "--watch=config${lib.optionalString opts.watchDevices ",device"}"
             ]
-            ++ devices
+            ++ opts.devices
             ++ [
               # The checkout file itself, not a ~/.config symlink: xremap watches
               # the file's directory, and editors replace the file on save.
@@ -56,19 +54,31 @@
             ]
           );
           Restart = "on-failure";
+          # Stay below systemd's start limit while waiting for Kanata.
+          RestartSec = lib.mkIf (!opts.watchDevices) 3;
         };
         Install.WantedBy = [ "graphical-session.target" ];
       };
     in
     lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      systemd.user.services.xremap = service "built-in keyboard" [ "--device=kanata" ];
-      systemd.user.services.xremap-external = service "external keyboards" [
-        # kanata owns the built-in keyboard (kanata feature); xremap only
-        # skips it while kanata holds the grab, so make that permanent.
-        "--ignore=AT Translated Set 2 keyboard"
-        "--ignore=kanata"
-        # The other instance's virtual keyboard (names contain "xremap").
-        "--ignore=xremap"
-      ];
+      systemd.user.services.xremap = service {
+        description = "built-in keyboard";
+        devices = [ "--device=kanata" ];
+        # With device watching, xremap starts without Kanata and keeps a USB
+        # output even after Kanata appears. Let systemd retry instead.
+        watchDevices = false;
+      };
+      systemd.user.services.xremap-external = service {
+        description = "external keyboards";
+        watchDevices = true;
+        devices = [
+          # kanata owns the built-in keyboard (kanata feature); xremap only
+          # skips it while kanata holds the grab, so make that permanent.
+          "--ignore=AT Translated Set 2 keyboard"
+          "--ignore=kanata"
+          # The other instance's virtual keyboard (names contain "xremap").
+          "--ignore=xremap"
+        ];
+      };
     };
 }
