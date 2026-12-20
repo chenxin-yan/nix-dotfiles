@@ -29,7 +29,7 @@ Once activation succeeds, [finish setup](post-install.md).
 
 **Installing erases the drive.** First declare the host’s hardware and [Disko](https://github.com/nix-community/disko) layout: separate EFI partition, LUKS2 root and a swapfile inside it. Use unique partition IDs and SSH keys. Keep the recovery passphrase off-device.
 
-The commands below target [`framework`](../modules/hosts/framework/_disko.nix). **Do not use [the plaintext `minipc` layout](../modules/hosts/minipc/_disko.nix) for a fresh install.**
+The example targets [`framework`](../modules/hosts/framework/_disko.nix). For [`minipc`](../modules/hosts/minipc/_disko.nix), set `host=minipc` and prepare the separate [LAN unlock key](#minipc-lan-unlock) first. Both hosts need a way to reach the firmware and recover if the network fails.
 
 ### Prepare
 
@@ -46,6 +46,16 @@ cd dotfiles || exit 1
 1. Compare `nixos-generate-config --show-hardware-config --no-filesystems` with [the host config](../modules/hosts/). `_disko.nix` and the [shared EFI layout](../modules/features/system/disko.nix) own the mounts.
 2. Put the registered SSH host key pair in `/run/ssh_host_ed25519_key{,.pub}` (root-owned, private key mode `600`). If you need a new pair, run `ssh-keygen -t ed25519 -N '' -C '' -f /run/ssh_host_ed25519_key`. In that case, register **only the public key** as `hostKey`, [rekey SOPS](secrets.md#change-secret-readers) and refresh this checkout before proceeding.
 3. Disconnect disks with matching partition UUIDs. The layout reuses the IDs declared for this host.
+
+### Minipc LAN unlock
+
+For a **fresh install only**, create a separate Ed25519 key in the installer's RAM:
+
+```bash
+ssh-keygen -t ed25519 -N '' -C minipc-unlock -f /run/minipc-ssh-ed25519
+```
+
+Pin the public key on the personal Mac over a trusted connection **before rebooting**. Save a line of the form `minipc-unlock ssh-ed25519 <public-key>` in `~/.ssh/minipc-unlock.known_hosts`. Never use the normal SSH host key: the initrd is on the unencrypted EFI partition. Keep the dedicated private key at `/etc/secrets/initrd/minipc-ssh-ed25519` on the installed system for future builds.
 
 ### Preview and install
 
@@ -69,8 +79,12 @@ target=$(mktemp -d /run/disko.XXXXXXXX) || exit 1
 args=(--flake "$src#$host" --disk system "$disk" --mount-point "$target" --write-efi-boot-entries
       --extra-files "$key" /etc/ssh/ssh_host_ed25519_key
       --extra-files "$key.pub" /etc/ssh/ssh_host_ed25519_key.pub)
-# Keep hibernation off until we measure the new swapfile.
-args+=(--system-config '{"boot":{"kernelParams":["noresume"]},"systemd":{"sleep":{"settings":{"Sleep":{"AllowHibernation":false}}}}}')
+if [[ $host == minipc ]]; then
+  args+=(--extra-files /run/minipc-ssh-ed25519 /etc/secrets/initrd/minipc-ssh-ed25519)
+else
+  # Keep hibernation off until we measure Framework's new swapfile.
+  args+=(--system-config '{"boot":{"kernelParams":["noresume"]},"systemd":{"sleep":{"settings":{"Sleep":{"AllowHibernation":false}}}}}')
+fi
 nix run --inputs-from . disko#disko-install -- --dry-run "${args[@]}"
 ```
 
@@ -88,13 +102,17 @@ mount --mkdir "$root" "$target" &&
 
 Reboot only after the password change and unmount succeed. Unlock with the LUKS passphrase. Log in as `cyan` and check `sudo -v`.
 
+### Minipc first boot
+
+Unlock [over Ethernet](maintenance.md#unlock-minipc-over-ethernet). Confirm that `prepare-sb-auto-enroll.service` succeeded. **Do not enable Secure Boot with only the factory keys**: the firmware may reject the newly signed loader. At a local console or KVM, use the A6 firmware's Setup Mode procedure. Disabling Secure Boot alone does not enter Setup Mode. Keep the vendor and Microsoft keys. After systemd-boot enrolls the prepared keys, verify enforcement and [check the effective TPM policy](#before-tpm-enrollment). Keep LAN unlock available for recovery.
+
 ### Framework first boot
 
 1. Lanzaboote generates keys and signs the boot files. Confirm `systemctl status prepare-sb-auto-enroll.service` shows a successful run.
 2. Reboot into firmware. **Do not select “Erase all Secure Boot Settings”.** Follow [Framework’s manual Setup Mode steps](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/getting-started/enable-secure-boot.md#framework-devices-enter-setup-mode), save and boot the installed drive. `systemd-boot` enrolls the keys automatically.
 3. Enable **Enforce Secure Boot** if needed, then reboot.
 
-#### Before TPM enrollment
+### Before TPM enrollment
 
 Test the recovery passphrase first. Confirm `bootctl status` shows `Secure Boot: enabled (user)` and a measured UKI. Run `sudo /run/current-system/systemd/lib/systemd/systemd-pcrlock is-supported` and require `yes`.
 
@@ -106,9 +124,9 @@ sudo cat /var/lib/systemd/pcrlock.json | jq -e '[.pcrValues[].pcr] | unique == [
 
 If any check fails or the command doesn't print `true`, **keep passphrase unlock**. Inspect `journalctl -b -u systemd-pcrlock-make-policy.service`.
 
-[Lanzaboote recommends a PIN](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md) for attended workstations. Without one, a stolen machine can still boot to the login screen. When enrolling, keep the PCR 15 binding in [`default.nix`](../modules/hosts/framework/default.nix). Never put an unlock key on the EFI partition or in the Nix store.
+[Lanzaboote recommends a PIN](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md) for attended workstations. Without one, a stolen machine can still boot to the login screen. For either host, bind the TPM token to the PCRLock policy **and** SHA-256 PCR 15 at zero, as in the [Framework example](../modules/hosts/framework/default.nix). Use the actual LUKS device. Never put the disk unlock key on the EFI partition or in the Nix store.
 
-#### Hibernation
+### Hibernation
 
 The installer disables hibernation until you measure the swapfile. As `cyan`:
 

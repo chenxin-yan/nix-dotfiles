@@ -47,7 +47,7 @@ Run `just` in `~/dotfiles` for the full [recipe list](justfile).
 - `just switch-all` deploys `origin/main` from a workstation. Hosts need clean `main` checkouts that can fast-forward. Unreachable hosts are skipped.
 - `just update [input…]` regenerates the flake and updates the lockfile.
 
-Servers [rebuild from `main`](docs/maintenance.md#nix-updates) at 04:40. This reverts unpushed switches.
+Servers with [nightly upgrades enabled](docs/maintenance.md#nix-updates) rebuild from `main` at 04:40. This reverts unpushed switches.
 
 ## Guides
 
