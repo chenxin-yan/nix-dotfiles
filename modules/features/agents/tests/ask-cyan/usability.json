@@ -1,5 +1,12 @@
 [
   {
+    "prompt": "A teammate is leaving a few PRs and open issues behind. Which skill can find one ready release ticket for me, and how would I ask it to do the work? What if I already have a complete brief with no tracker access? Explain only.",
+    "assertions": [
+      "Distinguishes triage for priorities, by-name pickup for selecting or taking over one task, and implement for a self-contained change.",
+      "Shows how to ask for a read-only recommendation versus local implementation. Does not treat either as permission to publish or start work in this conversation."
+    ]
+  },
+  {
     "prompt": "I want to learn what matters while we decide how to handle interrupted uploads. After we agree I might want tickets. Which skill do I ask for? What if I only want a design proposal? Just advise.",
     "assertions": [
       "Recommends workshop by name for the interactive decisions and design for a proposal. Does not begin the workshop.",

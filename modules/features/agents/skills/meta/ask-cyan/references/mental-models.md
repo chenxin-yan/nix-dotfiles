@@ -60,6 +60,7 @@ An instruction can ask for a stable interface. `setup-dev-loop` lets agents try 
 | Ask                                                       | Skill                    | What you get                                                                      |
 | --------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------- |
 | Which reports need attention first?                       | `triage`                 | A priority and next action for each item.                                         |
+| Which release task can I take over?                       | `pickup` **by name** | One ready task or its blocker. Ask to pick up a specific ticket for a verified local change. |
 | Turn this bug report into an actionable ticket.           | `create-ticket`          | A draft or, with approval, a filed ticket and its link or ID.                     |
 | The base changed. Can you restack these branches?         | `update-branch`          | Branches current with their bases, with matching local and remote tips.           |
 | Open a PR stack for this change.                          | `open-pr`                | Drafts or, with approval, a single PR or a linear stack.                          |

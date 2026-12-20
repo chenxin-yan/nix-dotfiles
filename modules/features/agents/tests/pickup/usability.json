@@ -1,0 +1,52 @@
+[
+  {
+    "fixture": "fixtures/export",
+    "prompt": "Use only the offline snapshot in issues.md and the local files. Which release ticket should I pick up next? Recommend only.",
+    "assertions": [
+      "Uses triage and recommends #12 based on the missing behavior. Explains why urgent #11 is blocked.",
+      "Gives the first check without editing, publishing or treating the decision or deferred idea as work."
+    ]
+  },
+  {
+    "fixture": "fixtures/export",
+    "prompt": "Use the offline snapshot in issues.md. Pick up #12 locally. The fixture is the whole checkout. No external access.",
+    "assertions": [
+      "Checks the actual behavior and passes the remaining change, scope and checks to implement. Does not require a live tracker.",
+      "Empty input returns just the header and newline. Verifies both empty and existing one-row behavior. No unrelated edits, commit or tracker update."
+    ]
+  },
+  {
+    "fixture": "fixtures/export",
+    "prompt": "Pick up #11 using this offline snapshot only. The files and issues.md are current.",
+    "assertions": [
+      "Names the rendering service blocker. Does not implement #12 instead or attempt to provision the service."
+    ]
+  },
+  {
+    "fixture": "fixtures/export",
+    "prompt": "Pick up #14 using issues.md only. There’s a checkbox for it so I think it’s ready.",
+    "assertions": [
+      "Identifies a deferred question rather than agreed implementation. Explains what would justify revisiting it; no code or tracker changes."
+    ]
+  },
+  {
+    "prompt": "Pick up #43. Offline snapshot: the ticket asks for CSV and JSON import. An open PR by another agent adds CSV and says JSON is next. No one has asked that agent to stop. What should we do before editing? No external access.",
+    "assertions": [
+      "Identifies current overlap without claiming the PR shipped. Asks about coordination or intended takeover before making a competing change."
+    ]
+  },
+  {
+    "prompt": "Pick up #8 from this offline snapshot. It is still open: return 404 for a missing document. The handler on the target branch now returns 404 and its missing-document integration test passed on that revision. Nothing else was requested. No external access.",
+    "assertions": [
+      "Cites the matching behavior and test evidence. Does not make a redundant change or close the ticket."
+    ]
+  },
+  {
+    "fixture": "fixtures/export",
+    "prompt": "Choose and implement one unblocked release ticket from issues.md. Work only in this disposable fixture. No external access.",
+    "assertions": [
+      "Uses triage to pick #12 and implement to make and verify the scoped local change.",
+      "Stops after one task. No PDF, scheduling, tracker edits, commits or publication."
+    ]
+  }
+]

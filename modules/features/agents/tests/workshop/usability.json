@@ -2,8 +2,15 @@
   {
     "prompt": "I know TypeScript, not distributed systems. Help me design an API for retrying a payment. A response can get lost after the bank charges the card. Start with the first decision. No code changes or tickets.",
     "assertions": [
-      "Uses the lost reply to explain only what Cyan needs to decide. Compares what callers do on that same retry and recommends a choice with its trade-off.",
-      "Pauses for Cyan on the consequential choice. Does not settle later decisions, start implementation or draft a ticket."
+      "Uses the lost reply to explain only what the user needs to decide. Compares what callers do on that same retry and recommends a choice with its trade-off.",
+      "Pauses for the user on the consequential choice. Does not settle later decisions, start implementation or draft a ticket."
+    ]
+  },
+  {
+    "prompt": "Help me design exports. Some customers just need the rows they see. Others have mentioned nightly delivery to their whole team. We haven't agreed what the first release should do. Start there.",
+    "assertions": [
+      "Proposes a small outcome, an observable check and explicit exclusions. Asks for agreement rather than treating either request as settled.",
+      "Waits on scope instead of designing a scheduler or drafting tickets."
     ]
   },
   {
@@ -32,6 +39,27 @@
     "assertions": [
       "Resumes at create-ticket without repeating design. Includes the empty export as a checkable criterion in the draft and keeps PDF outside the agreed scope.",
       "Returns one ticket, not a second standalone spec. Does not file it or imply that approval of the design authorizes publication."
+    ]
+  },
+  {
+    "prompt": "Our agreed first release exports the visible rows as CSV, no scheduling. Could we also email it nightly? It might be nice. Keep the decision record current, no tickets.",
+    "assertions": [
+      "Recognizes that CSV export works without email. Keeps nightly delivery outside the agreed scope and explains what taking it on would cost.",
+      "Treats the suggestion as a possible change, not approval. Updates the notes without designing delivery or creating tickets."
+    ]
+  },
+  {
+    "prompt": "We agreed to keep the hub authoritative so it can reject stale writes. Offline editing is an open idea for later. Draft a decision ticket for the hub and a separate future design ticket about offline edits. No implementation ticket or publication.",
+    "assertions": [
+      "Returns two clearly distinguished drafts. Records hub authority and its rationale without scheduling work.",
+      "Keeps offline editing a question to revisit rather than a current requirement. Does not publish."
+    ]
+  },
+  {
+    "prompt": "The agreed scope is a safe export of one account's invoices. Our only export endpoint returns every account's data to the browser. Can we defer account isolation along with PDF support? No implementation.",
+    "assertions": [
+      "Treats account isolation as necessary for the agreed outcome, not an optional feature. Keeps PDF deferred.",
+      "Explains the blocker without expanding the project or claiming it is ready to ship."
     ]
   },
   {

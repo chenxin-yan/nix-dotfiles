@@ -1,5 +1,19 @@
 [
   {
+    "prompt": "Turn our agreed design into a ticket. Empty CSV exports must keep the header because the importer reads field names from it. PDF might be useful later. Just draft the work we settled.",
+    "assertions": [
+      "Uses the design-ticket guidance. Produces one actionable task with the rationale and an observable empty-export check, not a decision plus a duplicate task.",
+      "Does not schedule PDF, draft an unrequested follow-up or publish."
+    ]
+  },
+  {
+    "prompt": "Draft two tasks: make the CLI and the web exporter honor the error contract in ADR-7. Invalid input must return the same error code on both. Separately track the future question of localization if we add a second language. Don't file anything.",
+    "assertions": [
+      "Links both tasks to ADR-7 rather than duplicating the decision or inventing an error code.",
+      "Separates the Future design question and its trigger from the current tasks. Does not require localization for acceptance or publish anything."
+    ]
+  },
+  {
     "prompt": "The tracker supports mentions and blockquotes but not callouts. My handle is @example-maintainer. Draft a bug report from these notes; do not file it. On Linux v1.8, an empty config.yaml crashes the CLI with 'TypeError: null has no key port' instead of using defaults. Log: 'AUTH_TOKEN=example-private-value parse(config.yaml) -> TypeError'. Also the README install section looks outdated.",
     "assertions": [
       "Specific title → Attribution → Expected outcome → Scope → Evidence. Includes actual behavior, minimal reproduction and environment.",

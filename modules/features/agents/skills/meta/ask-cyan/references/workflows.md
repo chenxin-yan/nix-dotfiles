@@ -34,6 +34,12 @@ Start with the result you still need. **→** means one result can inform the ne
 - **Mixed issues and PRs:** `triage` groups related work by urgency and recommends a next action for each item. A proposed fix doesn’t close an incident.
 - **New ticket:** `create-ticket` reuses your spec. When requirements need defining, it uses `specify` and returns one ticket. Approve the destination and wording before filing.
 
+## “Take over a ticket.”
+
+- **Choose:** Request `pickup` by name: “Use pickup to recommend the next unblocked v1 task.” It uses `triage` for priority and checks what’s ready. No edits.
+- **Build:** “Use pickup to take over #12” or “Use pickup to choose and implement one v1 task.” It checks current work and gives `implement` a self-contained brief for one local change. No commit or publication.
+- **Already have a clear brief?** Go straight to `implement`. It doesn’t need a ticket.
+
 ## “Get this ready for review.”
 
 - **Review the implementation:** `code-review` for regressions, unnecessary complexity and idiomatic use of the framework.

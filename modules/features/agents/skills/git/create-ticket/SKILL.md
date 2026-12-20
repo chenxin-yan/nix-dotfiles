@@ -11,6 +11,8 @@ Make the ticket understandable without this conversation. Drafting doesn’t aut
 
 Reuse drafts, specifications and agreed decisions. Keep unrelated concerns separate. If asked to file, search the destination for existing reports or fixes first. If there’s a match, suggest what to add there instead. If you can’t check, draft only.
 
+When recording a design or turning it into work, use [Tickets from a design](references/design-tickets.md) to decide what belongs together and what to defer.
+
 ## 2. Define missing requirements
 
 Skip this step if the supplied spec is sufficient or the user only wants to record a bug or idea.
