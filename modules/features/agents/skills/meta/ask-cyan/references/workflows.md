@@ -10,6 +10,12 @@ Start with the result you still need. **→** means one result can inform the ne
 - **Graphical overview:** `visualize` the connections in a diagram.
 - **Set up local development:** `setup-dev-loop` lets agents run their changes, observe the result and try again. For proof of one change, use `verify`.
 
+## “Help me design this as I learn.”
+
+- **Decide together:** Request `workshop` by name: “Use workshop to design the retry API with me. I know TypeScript but not delivery guarantees.” For a proposal alone, ask for `design`.
+- **Resume:** Bring the decision record. Start with the first open choice that could change what you build.
+- **Turn decisions into tickets:** Ask for drafts during the workshop or give settled decisions directly to `create-ticket`. Agreeing on the design doesn't approve publication.
+
 ## “Build this feature.”
 
 - **Unclear requirements:** `grill` → `specify` the agreed behavior.

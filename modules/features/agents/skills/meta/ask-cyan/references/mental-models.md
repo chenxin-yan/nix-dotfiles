@@ -24,9 +24,10 @@ This is a map of Cyan’s library, not a list of what’s installed. Check the a
 | Ask two models to judge the same plan independently.            | `second-opinion` | Each model’s view and the agent’s own recommendation after checking the facts.            |
 | What must be true before we call recovery complete?             | `specify`        | Scope and acceptance criteria.                                                            |
 | Which part of the system should own recovery?                   | `design`         | Proposed responsibilities, interfaces and failure behavior.                               |
+| Walk me through the trade-offs and help me settle the design one choice at a time. | `workshop` **by name** | A record of decisions and reasons, what can wait and where implementation can start. |
 | Can we restore a snapshot without write access to the original? | `prototype`      | A throwaway experiment that tests the assumption before you commit to a design.           |
 
-Choose `grill` when you want help thinking, `evaluate` when you want a recommendation, and `second-opinion` when another model’s independent judgment could change the decision. A design proposes how something could work. A prototype shows what happened when you tried it.
+Choose `grill` when you want help thinking, `evaluate` when you want a recommendation, and `second-opinion` when another model’s independent judgment could change the decision. Use `design` for a proposal and request `workshop` by name to work through the choices together. A prototype shows what happened when you tried it.
 
 ## I want to change software
 

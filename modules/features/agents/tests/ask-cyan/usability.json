@@ -1,5 +1,12 @@
 [
   {
+    "prompt": "I want to learn what matters while we decide how to handle interrupted uploads. After we agree I might want tickets. Which skill do I ask for? What if I only want a design proposal? Just advise.",
+    "assertions": [
+      "Recommends workshop by name for the interactive decisions and design for a proposal. Does not begin the workshop.",
+      "Keeps create-ticket optional and distinguishes agreement from approval to publish."
+    ]
+  },
+  {
     "prompt": "Which skill can open a stack of PRs for me? Would the API and UI both target the schema branch? Just explain.",
     "assertions": [
       "Recommends open-pr, not restacking or reviewing existing PRs. Shows one chain with each PR targeting the previous head. Does not publish."

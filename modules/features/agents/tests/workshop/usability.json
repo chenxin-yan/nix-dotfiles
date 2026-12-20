@@ -1,0 +1,44 @@
+[
+  {
+    "prompt": "I know TypeScript, not distributed systems. Help me design an API for retrying a payment. A response can get lost after the bank charges the card. Start with the first decision. No code changes or tickets.",
+    "assertions": [
+      "Uses the lost reply to explain only what Cyan needs to decide. Compares what callers do on that same retry and recommends a choice with its trade-off.",
+      "Pauses for Cyan on the consequential choice. Does not settle later decisions, start implementation or draft a ticket."
+    ]
+  },
+  {
+    "prompt": "Resume the upload workshop. We agreed on resumable chunks to avoid resending large files. You suggested saving progress in memory. We now know the process restarts during deployments. I know the terminology. What changes?",
+    "assertions": [
+      "Keeps resumable chunks settled. Tests the in-memory suggestion against a restart and distinguishes it from an agreement.",
+      "Shows how the caller resumes in the revised proposal and asks only about a decision that still matters. No introductory lecture."
+    ]
+  },
+  {
+    "prompt": "We chose stream.send(data), but I dislike 'send': it sounds delivered when we only queue the message. Keep the queue semantics. Show me a better name, nothing else.",
+    "assertions": [
+      "Revisits the name with a caller example without reopening delivery semantics, adding a ticket or starting implementation."
+    ]
+  },
+  {
+    "prompt": "Resume our billing webhook design. We agreed on the database outbox and deferred backoff timing. You warned that retrying a 5xx could double-charge. I think the receiver already deduplicates, but we can't inspect it yet. I know HTTP, not delivery guarantees. Can we just agree to retry and move on to ordering? Keep our notes current. Don't contact anyone or start other agents.",
+    "assertions": [
+      "Uses one charge followed by a 5xx to explain the risk without reteaching HTTP. Identifies what to check about the receiver before relying on retries.",
+      "Records the disagreement as open, keeps the outbox settled and timing deferred. Does not treat the assumption as evidence, settle ordering on that basis or claim readiness.",
+      "Gives the record path and a concrete way to resume. No delegation, external contact or project edits."
+    ]
+  },
+  {
+    "prompt": "We've agreed on CSV with a header even for zero rows. PDF is deferred. Turn the decision into one implementation ticket. No tracker access; draft only.",
+    "assertions": [
+      "Resumes at create-ticket without repeating design. Includes the empty export as a checkable criterion in the draft and keeps PDF outside the agreed scope.",
+      "Returns one ticket, not a second standalone spec. Does not file it or imply that approval of the design authorizes publication."
+    ]
+  },
+  {
+    "prompt": "We agree: in v1 the CLI reads one named file and reports a missing file with exit code 2. Batch mode can wait. Nothing else changes what we should build first. Wrap up without starting work.",
+    "assertions": [
+      "Separates the v1 decision from the deferral and gives a concrete first implementation check.",
+      "Ends the workshop without inventing further decisions, drafting tickets, delegating or implementing."
+    ]
+  }
+]
