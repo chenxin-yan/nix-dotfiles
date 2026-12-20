@@ -1,23 +1,45 @@
-# Installed disk only. Do not provision another plaintext root or swap.
+{ config, ... }:
 {
   disko.devices.disk.system.content.partitions = {
     efi.uuid = "47b85e9d-458e-416b-84a8-abd567191cdd";
     root = {
-      uuid = "9a1bf3d5-3212-45e1-82d4-14bd9351d031";
-      label = "root";
-      # Keep swap last as on the installed disk (8.8 GiB there).
-      end = "-9G";
+      label = "minipc-root";
+      size = "100%";
       content = {
-        type = "filesystem";
-        format = "ext4";
-        mountpoint = "/";
+        type = "luks";
+        name = "cryptroot";
+        extraFormatArgs = [
+          "--type"
+          "luks2"
+        ];
+        # Use the TPM explicitly and extend PCR 15 after unlocking cryptroot.
+        settings = {
+          crypttabExtraOpts = [
+            "tpm2-device=auto"
+            "tpm2-measure-pcr=yes"
+          ];
+        };
+        content = {
+          type = "filesystem";
+          format = "ext4";
+          mountpoint = "/";
+        };
       };
     };
-    swap = {
-      uuid = "0052d029-48d9-4c35-af9d-cc02f42b80f9";
-      type = "8200";
-      size = "100%";
-      content.type = "swap";
-    };
   };
+
+  assertions = [
+    {
+      assertion = config.fileSystems."/".device == "/dev/mapper/cryptroot";
+      message = "The mini PC must mount the unlocked LUKS mapper.";
+    }
+  ];
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 9 * 1024;
+    }
+  ];
+  boot.kernelParams = [ "noresume" ];
+  systemd.sleep.settings.Sleep.AllowHibernation = false;
 }

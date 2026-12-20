@@ -4,7 +4,7 @@ Run these commands from `~/dotfiles`. Keep private keys and plaintext secrets ou
 
 ## SSH and SOPS
 
-SSH accepts only the personal and workstation login keys. No root or password logins. Hosts ignore `~/.ssh/authorized_keys`.
+Normal SSH accepts only the personal and workstation login keys. No root or password logins. Hosts ignore `~/.ssh/authorized_keys`. The separate [minipc initrd SSH service](maintenance.md#unlock-minipc-over-ethernet) accepts only the designated workstation key and only runs the disk unlock prompt.
 
 | Key | Where it lives | What it does |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ SSH accepts only the personal and workstation login keys. No root or password lo
 | Host | `/etc/ssh/ssh_host_ed25519_key`, root only; `hostKey` | Pinned in `known_hosts`; decrypts this host's secrets |
 | SOPS admin | 1Password document `sops-admin`; [`admin`](../modules/flake/sops.nix) | Decrypts all secrets and changes readers |
 
-Only workstations declare `sshKey`. Treat access to a workstation’s login key as access to the fleet: it allows GitHub pushes, and servers deploy `main` nightly.
+Only workstations declare `sshKey`. Treat access to a workstation’s login key as access to the fleet: it allows GitHub pushes, and servers with automatic upgrades deploy `main` nightly.
 
 | Capability | SOPS admin key | Host key | Workstation login key |
 | --- | --- | --- | --- |
@@ -49,9 +49,12 @@ Rekeying changes who can decrypt the current files. It does **not** revoke crede
 ### Lost or compromised host
 
 1. Record the affected secrets with `just secrets-status <host>` **before** removing the host.
-2. Remove the host config and [rekey](#change-secret-readers). Switch all remaining hosts to remove the old SSH key.
-3. Remove the machine from Tailscale. For a workstation, revoke its GitHub key with `gh ssh-key list` and `gh ssh-key delete <id>`.
-4. Rotate the affected credentials with their providers. Old ciphertext remains in Git history.
+2. **Before removing `macbook`**, update [minipc’s imports](../modules/hosts/minipc/default.nix) so the configuration still evaluates:
+   - With a trusted replacement workstation, change `config.hosts.macbook.sshKey` to its `sshKey`. On the trusted, unlocked `minipc`, run `sudo ssh-keygen -y -f /etc/secrets/initrd/minipc-ssh-ed25519 | cut -d' ' -f1,2`. Transfer only the public output over a trusted channel. Save `minipc-unlock <output>` as one line in `~/.ssh/minipc-unlock.known_hosts` on the replacement for [LAN unlock](maintenance.md#unlock-minipc-over-ethernet).
+   - Without a replacement, arrange console access and remove the `_lan-unlock.nix` import instead.
+3. Remove the host config and [rekey](#change-secret-readers). Switch all remaining hosts to remove the old SSH key. For `minipc`, verify the replacement unlock path before relying on it. Older boot entries can still contain the previous authorized key.
+4. Remove the machine from Tailscale. For a workstation, revoke its GitHub key with `gh ssh-key list` and `gh ssh-key delete <id>`.
+5. Rotate the affected credentials with their providers. Old ciphertext remains in Git history.
 
 ### Lost admin key
 

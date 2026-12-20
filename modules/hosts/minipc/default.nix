@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
   hosts.minipc = {
     system = "x86_64-linux";
@@ -14,6 +14,10 @@
       t3-fast-sync
     ];
 
+    # TODO: Restore nightly upgrades once main boots this layout and unattended
+    # TPM unlock has survived a cold boot and a rebuild.
+    exclude = [ config.features.auto-upgrade ];
+
     nixos =
       {
         host,
@@ -25,11 +29,30 @@
         imports = [
           ./_hardware-configuration.nix
           ./_disko.nix
+          (import ./_lan-unlock.nix { clientKey = config.hosts.macbook.sshKey; })
+          inputs.lanzaboote.nixosModules.lanzaboote
         ];
 
-        # Bootloader.
-        boot.loader.systemd-boot.enable = true;
         boot.loader.efi.canTouchEfiVariables = true;
+        # Prepare signing keys on first boot. Enrollment requires UEFI Setup Mode.
+        boot.lanzaboote = {
+          enable = true;
+          pkiBundle = "/var/lib/sbctl";
+          configurationLimit = 4;
+          autoGenerateKeys.enable = true;
+          autoEnrollKeys = {
+            enable = true;
+            includeFirmwareBuiltinKeys = true;
+          };
+          measuredBoot = {
+            enable = true;
+            pcrs = [
+              0
+              4
+              7
+            ];
+          };
+        };
 
         # Enable networking
         networking.networkmanager.enable = true;
