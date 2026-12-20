@@ -118,7 +118,7 @@ in
           defaultThinkingLevel = "high";
           enabledModels = [
             "openai-codex/${models.astra.id}"
-            "google-vertex/${models.neon.id}"
+            "google/${models.neon.id}"
           ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.
@@ -199,9 +199,8 @@ in
         };
 
         ".pi/agent/models.json".text = builtins.toJSON {
-          # Pi prefers saved credentials. Run `/logout google-vertex` once
-          # when migrating from ADC so Pi reads this key at request time.
-          providers.google-vertex.apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.vertex-api-key.path}";
+          # The Gemini Developer API key is stored under its original SOPS name.
+          providers.google.apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.vertex-api-key.path}";
 
           # Use the Codex maximum instead of Pi's 272K default.
           providers.openai-codex.modelOverrides.${models.astra.id}.contextWindow = 872000;
