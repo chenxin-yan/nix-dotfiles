@@ -1,20 +1,19 @@
 # After onboarding
 
-Use this checklist after [installation](installation.md) or the onboarding wizard. Nix installs the tools. You still need to authorize devices, sign in to personal accounts and grant OS permissions. Skip anything you already completed in the wizard.
+Start with [every host](#every-host), follow each applicable checklist, then [verify and publish](#verify-and-publish). Skip tasks the wizard completed.
 
-Start with [every host](#every-host), follow the row for your machine, then [verify and publish](#verify-and-publish).
-
-| Machine | Additional checks |
+| Checklist | Applies to |
 | --- | --- |
-| `macbook`, `work-macbook` | [Workstation](#workstations), [desktop](#desktops), [macOS permissions](#macos-permissions) |
-| `framework` | [Boot and resume](#framework), [workstation](#workstations), [desktop](#desktops) |
-| `minipc` | [Workstation](#workstations) and [server](#servers) |
-| `pi` (Raspberry Pi) | [Server](#servers) only. No workstation login key or GitHub sign-in. |
+| [Workstations](#workstations) | Both Macs, `framework`, `minipc` |
+| [Desktops](#desktops) | Both Macs and `framework` |
+| [Servers](#servers) | `minipc` and `pi` |
+| [macOS permissions](#macos-permissions) | Both Macs |
+| [Boot and hibernation](#framework) | `framework` |
 
 ## Every host
 
 - [ ] Open a new login shell, run `cd ~/dotfiles` and check `hostname -s`. It should match [the host inventory](../modules/hosts/). Verify `just --list` works.
-- [ ] Run `tailscale status`. If signed out, run `sudo tailscale up` and open the sign-in URL on a trusted device. Check that the online device owns the exact inventory name in [MagicDNS](maintenance.md#tailscale-machine-names), not a suffixed name like `minipc-1`. Rebuilds and reboots normally preserve sign-in; [key expiry](maintenance.md#access-and-credentials) can require another login.
+- [ ] Run `tailscale status`. If signed out, run `sudo tailscale up` and open the URL on a trusted device. Verify the [MagicDNS name](maintenance.md#tailscale-machine-names) matches the inventory exactly (`minipc`, not `minipc-1`).
 
 ### 1Password CLI
 
@@ -56,7 +55,7 @@ Complete [first boot](installation.md#framework-first-boot) before these checks.
 
 - [ ] `bootctl status` shows `Secure Boot: enabled (user)`. After TPM enrollment, confirm a normal boot unlocks the disk automatically.
 - [ ] `findmnt -no SOURCE /` reports `/dev/mapper/cryptroot`. `swapon --show` lists `/var/lib/swapfile` (64 GiB).
-- [ ] Compare `/sys/power/resume` with `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`. Compare `/sys/power/resume_offset` with the first physical page from `sudo filefrag -v -b4096 /var/lib/swapfile`. **Don't hibernate if either differs.** [Update the offset](installation.md#framework-first-boot) if the file was recreated.
+- [ ] Compare `/sys/power/resume` with `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`. Compare `/sys/power/resume_offset` with the first physical page from `sudo filefrag -v -b4096 /var/lib/swapfile`. **Don't hibernate if either differs.** [Update the offset](installation.md#hibernation) if the file was recreated.
 - [ ] Save your work. At the laptop, run `systemctl hibernate`, power back on and confirm the same session returns.
 - [ ] Optional: enroll a fingerprint with `fprintd-enroll` and test with `fprintd-verify`. The login screen still uses your password to unlock the keyring.
 

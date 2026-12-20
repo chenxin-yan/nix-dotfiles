@@ -1,5 +1,4 @@
 # Installed disk only. Do not provision another plaintext root or swap.
-# See docs/maintenance.md#mini-pc-encryption before changing these boot targets.
 {
   disko.devices.disk.system.content.partitions = {
     efi.uuid = "47b85e9d-458e-416b-84a8-abd567191cdd";
