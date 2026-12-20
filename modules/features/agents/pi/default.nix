@@ -5,6 +5,7 @@ let
     { host, ... }:
     {
       sops.secrets.firecrawl.owner = host.login;
+      sops.secrets.vertex-api-key.owner = host.login;
       sops.secrets.slack-mcp-user-token.owner = host.login;
     };
 in
@@ -77,7 +78,7 @@ in
     in
     {
       home.packages = with pkgs; [
-        # Signs in Pi's google-vertex provider (Application Default Credentials).
+        # Keep gcloud available for Application Default Credentials.
         google-cloud-sdk
 
         # The agents feature declares the secret. Pi prefers a credential in
@@ -197,8 +198,12 @@ in
           };
         };
 
-        # Use the Codex maximum instead of Pi's 272K default.
         ".pi/agent/models.json".text = builtins.toJSON {
+          # Pi prefers saved credentials. Run `/logout google-vertex` once
+          # when migrating from ADC so Pi reads this key at request time.
+          providers.google-vertex.apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.vertex-api-key.path}";
+
+          # Use the Codex maximum instead of Pi's 272K default.
           providers.openai-codex.modelOverrides.${models.astra.id}.contextWindow = 872000;
         };
       };

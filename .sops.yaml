@@ -23,5 +23,7 @@ creation_rules:
     age: [*admin, *framework]
   - path_regex: ^secrets/slack-mcp-user-token\.yaml$
     age: [*admin, *framework, *macbook, *minipc, *work-macbook]
+  - path_regex: ^secrets/vertex-api-key\.yaml$
+    age: [*admin, *framework, *macbook, *minipc, *work-macbook]
   - path_regex: ^secrets/wakatime\.yaml$
     age: [*admin, *framework, *macbook, *minipc, *pi, *work-macbook]
