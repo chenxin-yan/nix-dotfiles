@@ -28,7 +28,7 @@ A workstation has both a host key and a login key. A server without the `worksta
 Nix [generates `.sops.yaml`](../modules/flake/sops.nix) from `sops.secrets.<name>` declarations. `just switch` and `just doctor` check that each `secrets/<name>.yaml` is encrypted for the admin and exactly those hosts.
 
 1. For a new secret, include the `secrets` feature. For a user-owned secret, declare `sops.secrets.<name>.owner = host.login;`. Stage new modules so the flake sees them. Use `osConfig.sops.secrets.<name>.path` to read the value at runtime, never during Nix evaluation.
-2. Use `just secret-set <name>` (hidden prompt or stdin, no 1Password) or `just secrets-edit <name>` (`$EDITOR`, requires 1Password).
+2. Create or replace the value with `just secret-set <name>` (hidden prompt or stdin, no 1Password). Only use `just secrets-edit <name>` for an **existing** file (`$EDITOR`, requires 1Password).
 3. Commit, push and `just switch` the hosts listed by `just secrets-status`.
 
 ### Change secret readers
@@ -55,7 +55,7 @@ Rekeying changes who can decrypt the current files. It does **not** revoke crede
 
 ### Lost admin key
 
-Create a new 1Password document and set [`admin`](../modules/flake/sops.nix) to the printed public key:
+On a trusted workstation, make sure no other 1Password item is named `sops-admin`. Create the new document and set [`admin`](../modules/flake/sops.nix) to the printed public key:
 
 ```sh
 nix shell nixpkgs#age -c sh -c 'age-keygen 2>/dev/null | op document create - --title sops-admin --file-name keys.txt >/dev/null && op document get sops-admin | age-keygen -y'
@@ -70,4 +70,12 @@ for name in $(just secrets-status "$(hostname -s)" | awk '{ print $2 }'); do SOP
 unset key
 ```
 
-Reset secrets with no surviving reader. If the admin key was stolen, also run `sops rotate --in-place` on every secret file. Collect the updated files and verify with `just doctor`.
+Collect the updated files on the trusted workstation. Reset secrets with no surviving reader. If the old key was stolen, sign in to 1Password and rotate each file’s data key **with the new admin key**:
+
+```sh
+for file in secrets/*.yaml; do
+  SOPS_AGE_KEY_CMD='op document get sops-admin' sops rotate --in-place "$file" || exit 1
+done
+```
+
+Rotate exposed credentials with their providers too: old ciphertext remains in Git history. Check `just doctor`, then commit and push the updated config and encrypted files together.

@@ -14,7 +14,7 @@ Start with [every host](#every-host), follow the row for your machine, then [ver
 ## Every host
 
 - [ ] Open a new login shell, run `cd ~/dotfiles` and check `hostname -s`. It should match [the host inventory](../modules/hosts/). Verify `just --list` works.
-- [ ] Run `tailscale status`. If signed out, run `sudo tailscale up` and open the sign-in URL on a trusted device. Keep the host name unchanged so MagicDNS works. Confirm the machine is online. Rebuilds and reboots normally preserve sign-in; [key expiry](maintenance.md#access-and-credentials) can require another login.
+- [ ] Run `tailscale status`. If signed out, run `sudo tailscale up` and open the sign-in URL on a trusted device. Check that the online device owns the exact inventory name in [MagicDNS](maintenance.md#tailscale-machine-names), not a suffixed name like `minipc-1`. Rebuilds and reboots normally preserve sign-in; [key expiry](maintenance.md#access-and-credentials) can require another login.
 
 ### 1Password CLI
 
@@ -68,5 +68,5 @@ Complete [first boot](installation.md#framework-first-boot) before these checks.
 ## Verify and publish
 
 - [ ] In `~/dotfiles`, run `just doctor`. It checks registration, host identity, secret recipients and local secret files. On workstations it also verifies the login key and GitHub SSH access. It doesn't test Tailscale, app sessions or firmware.
-- [ ] If the wizard made changes, review `git status`, `git diff` and `git diff --cached`. Commit and push the host config, `.sops.yaml` and encrypted secrets together. Never commit private keys. If you replaced a workstation key, revoke the old key on GitHub after verifying the new one.
+- [ ] Review `git status`, `git diff` and `git diff --cached` even if the wizard made no changes. Commit and push the verified host changes (including Framework’s `resume_offset`) with any changes to `.sops.yaml` and encrypted secrets. Never commit private keys. If you replaced a workstation key, revoke the old key on GitHub after verifying the new one.
 - [ ] Run `just switch` on the other machines so they trust the new keys. From a workstation, run `ssh <host> hostname -s` and check the returned name. If the host key changed unexpectedly, stop and check the [registered key](secrets.md#ssh-and-sops).
