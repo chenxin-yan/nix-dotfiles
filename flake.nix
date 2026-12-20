@@ -10,6 +10,10 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     eisvogel = {
       url = "github:Wandmalfarbe/pandoc-latex-template";
       flake = false;

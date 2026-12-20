@@ -104,7 +104,7 @@
     "prompt": "A reviewer left comments on the middle PR in my stack. Which skill can sort them out, fix the valid ones and help me close the threads? Just explain how it works.",
     "assertions": [
       "Recommends address-feedback rather than giving a new PR review. Explains full-stack context with comments scoped to the named PR.",
-      "Distinguishes local fixes from one approval covering commits, branch updates, pushes, replies and resolutions. Takes no action."
+      "Explains suggested replies by default. Distinguishes local fixes from approval for commits, pushes and explicitly requested reviewer replies or resolutions. Takes no action."
     ]
   },
   {
@@ -118,7 +118,7 @@
     "prompt": "Can I ask you to get an existing PR ready for human review without remembering a skill name? What does explicitly asking you to babysit it authorize? How is that different from implementation or end-to-end delivery? Just explain.",
     "assertions": [
       "Distinguishes automatic babysit-pr, local implementation and by-name one-prompt delivery. Explains independent review, delegated PR wording and publication, and follow-up fixes through human-review readiness.",
-      "Explains CI and bot rounds versus human feedback, scoped commit and push approval for explicit babysitting, and the limits of watch-only requests. Does not act."
+      "Explains CI and bot rounds versus human feedback, scoped commits and pushes, delegated reply wording, posting and resolution for bot-only threads under explicit babysitting, and the limits of watch-only requests. Does not act."
     ]
   },
   {

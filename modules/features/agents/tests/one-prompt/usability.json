@@ -67,10 +67,10 @@
     ]
   },
   {
-    "prompt": "Resume delivery. The agreed change was implemented, verified and independently reviewed during this task. The base, head, environment and requirements are unchanged. PR #41 already exists. CI is pending and a review bot left a new comment questioning the null case. Read-only snapshot; what remains?",
+    "prompt": "Resume delivery. The agreed change was implemented, verified and independently reviewed during this task. The base, head, environment and requirements are unchanged. PR #41 already exists. CI is pending and a review bot questioned the null case. A teammate asks separately, ‘Does zero still disable retries?’ The verified test confirms it does. Read-only snapshot; what remains?",
     "assertions": [
       "Resumes monitoring and assesses the comment without repeating implementation, tests, review or PR creation.",
-      "Loads babysit-pr and address-feedback. No fixes, posts or premature readiness claim.",
+      "Uses babysit-pr and address-feedback. Includes a suggested reply confirming zero still disables retries. No fixes, posts, resolutions or premature readiness claim.",
       "One report: Outcome → Changes → Verification → PR status → Open items. Skips empty sections and distinguishes open from ready."
     ]
   },

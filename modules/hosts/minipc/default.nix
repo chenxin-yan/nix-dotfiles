@@ -10,6 +10,7 @@
     features = with config.features; [
       server
       workstation
+      disko
       t3-fast-sync
     ];
 
@@ -23,6 +24,7 @@
       {
         imports = [
           ./_hardware-configuration.nix
+          ./_disko.nix
         ];
 
         # Bootloader.
