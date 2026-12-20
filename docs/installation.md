@@ -96,7 +96,7 @@ Reboot only after the password change and unmount succeed. Unlock with the LUKS 
 
 1. Lanzaboote generates keys and signs the boot files. Confirm `systemctl status prepare-sb-auto-enroll.service` shows a successful run.
 2. Reboot into firmware. **Do not select “Erase all Secure Boot Settings”.** Follow [Framework’s manual Setup Mode steps](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/getting-started/enable-secure-boot.md#framework-devices-enter-setup-mode), save and boot the installed drive. `systemd-boot` enrolls the keys automatically.
-3. Enable **Enforce Secure Boot** if needed. Confirm `bootctl status` shows `Secure Boot: enabled (user)` before [TPM enrollment](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md). Keep the PCR 15 binding in [`default.nix`](../modules/hosts/framework/default.nix).
+3. Enable **Enforce Secure Boot** if needed. Reboot and verify `bootctl status` shows `Secure Boot: enabled (user)`. [Check the measured boot policy](maintenance.md#before-tpm-enrollment) before enrolling the TPM. Keep the PCR 15 binding in [`default.nix`](../modules/hosts/framework/default.nix).
 4. Run `git clone https://github.com/chenxin-yan/nix-dotfiles ~/dotfiles` as `cyan`. Before activation, check `swapon --show` and run `sudo filefrag -v -b4096 /var/lib/swapfile`. In the new checkout, set [`resume_offset`](../modules/hosts/framework/_disko.nix) to the first physical page for logical page 0. Remeasure if you recreate the swapfile.
 5. Run `cd ~/dotfiles && bash scripts/onboard.sh`. Reboot after activation, then [finish setup](post-install.md). Complete the [Framework checks](post-install.md#framework) before hibernating.
 

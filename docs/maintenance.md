@@ -28,8 +28,20 @@ Plan an attended cutover:
 1. Test restoring a backup, including SSH identities and access to secrets. Have a local console, recovery media and an off-device LUKS passphrase. SSH won’t work while root is locked.
 2. Prepare a separate revision with a 1 GiB EFI partition, LUKS2 → `/dev/mapper/cryptroot` → ext4, and a 9 GiB swapfile on that filesystem. No separate swap partition or hibernation. Test on a **spare drive** with the original disconnected.
 3. Exclude `config.features.auto-upgrade` on the trial host. [Nightly upgrades](#nix-updates) follow `main`, not the checked-out branch. Don’t deploy the new boot target to the old installation.
-4. Verify passphrase recovery first. Follow the mini PC vendor’s firmware instructions, not Framework’s. Before TPM enrollment, require `yes` from `sudo /run/current-system/systemd/lib/systemd/systemd-pcrlock is-supported`, a working [measured boot policy](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md), and `bootctl status` showing `Secure Boot: enabled (user)` and a measured UKI. Otherwise keep passphrase unlock.
+4. Follow the mini PC vendor’s firmware instructions, not Framework’s. [Check the measured boot policy](#before-tpm-enrollment) on the actual hardware.
 5. Check the root mapper, swap, SSH, cold boot, reboot after a rebuild and passphrase fallback. Keep the original drive offline. Re-enable automatic upgrades only once the verified layout is on `main` and the new host uses it.
+
+### Before TPM enrollment
+
+Test the recovery passphrase and boot the signed system first. Require `yes` from `sudo /run/current-system/systemd/lib/systemd/systemd-pcrlock is-supported` and `bootctl status` showing `Secure Boot: enabled (user)` and a measured UKI.
+
+A successful service run alone isn't enough: systemd can drop PCRs it cannot predict. Verify that the effective policy covers firmware (0), boot code (4) and Secure Boot policy (7):
+
+```sh
+sudo cat /var/lib/systemd/pcrlock.json | jq -e '[.pcrValues[].pcr] | unique == [0,4,7]'
+```
+
+Only proceed with [TPM enrollment](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md) if the command prints `true`. Otherwise **keep passphrase unlock** and inspect `journalctl -b -u systemd-pcrlock-make-policy.service`.
 
 A TPM without a PIN can support unattended restarts, but a stolen intact computer can still boot into the login screen. For an attended workstation, Lanzaboote recommends an additional PIN. Never store the unlock key on the EFI partition or in the Nix store.
 
