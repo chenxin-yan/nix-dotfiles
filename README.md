@@ -1,15 +1,15 @@
 # dotfiles
 
-One Nix flake for NixOS and Apple Silicon Macs. Home Manager configures the user account; NixOS or nix-darwin configures the system.
+One Nix flake for NixOS and Apple Silicon Macs, with Home Manager and nix-darwin.
 
 ## Getting started
 
 | Starting point | What to do |
 | --- | --- |
 | Mac or installed NixOS | [Run the onboarding wizard](docs/installation.md#onboard-an-installed-system) as your normal user. No `just` required. |
-| Blank drive for `minipc` or `framework` | [Install with Disko](docs/installation.md#install-with-disko). **This erases the drive.** Set the login password before rebooting. |
+| Blank drive for `framework` | [Install with Disko](docs/installation.md#install-with-disko). **This erases the drive.** Set the login password before rebooting. |
 | Raspberry Pi 5 | [Flash the Pi image](docs/installation.md#raspberry-pi-5). Skip the wizard. |
-| Additional NixOS machine | Install NixOS normally, then [onboard](docs/installation.md#onboard-an-installed-system) under a unique host name. |
+| New x86 NixOS target or blank `minipc` | [Prepare encrypted storage](docs/installation.md#encryption-policy) before installing. Give each machine a unique name. |
 
 After activation, follow the [post-install checklist](docs/post-install.md) for your machine, including [macOS permissions](docs/post-install.md#macos-permissions) where applicable. Finish with `just doctor`.
 

@@ -1,10 +1,10 @@
 # Installation
 
 - **Mac or installed NixOS:** [onboard](#onboard-an-installed-system) without partitioning.
-- **Blank drive for `minipc` or `framework`:** [install with Disko](#install-with-disko).
+- **Blank x86 drive:** check the [encryption policy](#encryption-policy) before installing.
 - **Raspberry Pi 5:** [flash the image](#raspberry-pi-5).
 
-Use one host name per machine. For an additional machine, install NixOS normally and choose a new name in the wizard. Never copy another host’s `_hardware-configuration.nix`.
+Use one host name per machine. Never copy another host’s `_hardware-configuration.nix`.
 
 ## Onboard an installed system
 
@@ -25,12 +25,17 @@ The wizard asks before writes, builds and activation. To [rekey secrets](secrets
 
 Once activation succeeds, [finish setup](post-install.md).
 
+## Encryption policy
+
+For new x86 NixOS machines, declare a LUKS2 root in [Disko](https://github.com/nix-community/disko). Put the swapfile inside it. Keep the EFI partition separate and the recovery passphrase off-device. Secure Boot verifies boot files; it doesn't encrypt the disk.
+
+- **Framework** already uses this layout. Follow the instructions below.
+- **Mini PC:** [the installed layout](../modules/hosts/minipc/_disko.nix) describes the current unencrypted root and swap partition. **Do not use it for a fresh install.** A rebuild cannot encrypt an existing filesystem. See [the cutover prerequisites](maintenance.md#mini-pc-encryption).
+- **Raspberry Pi:** the [board image](#raspberry-pi-5) uses unencrypted storage. It needs its own boot and recovery plan; the x86 procedure doesn't apply.
+
 ## Install with Disko
 
-Use [Disko](https://github.com/nix-community/disko) only for a blank drive. **Installing erases the selected drive.**
-
-- **minipc:** root and swap are unencrypted. Anyone with the drive can read the data and SSH keys.
-- **framework:** keep the LUKS passphrase off-device. Temporarily turn off **Enforce Secure Boot** for the trusted installer and [unsigned first boot](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md). This alone doesn't put the firmware in Setup Mode.
+**Installing erases the selected drive.** This procedure targets Framework. Temporarily turn off **Enforce Secure Boot** for the trusted installer and [unsigned first boot](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md). This alone doesn't put the firmware in Setup Mode.
 
 ### Prepare
 
@@ -48,14 +53,19 @@ cd dotfiles || exit 1
 
 ### Preview and install
 
-Use `ls -l /dev/disk/by-id/` to identify the **whole drive**, not a partition. The preview builds the system but doesn’t validate the drive.
+Use `ls -l /dev/disk/by-id/` to identify the **whole drive**, not a partition. The preview below checks the declared layout, host key and build, not the physical drive. Don’t bypass it by running Disko directly: it will also accept the legacy plaintext layout.
 
 ```bash
 lsblk -o NAME,MODEL,SERIAL,SIZE,PARTUUID,MOUNTPOINTS
-host=minipc  # or framework
+host=framework
 disk=/dev/disk/by-id/REPLACE-ME
 key=/run/ssh_host_ed25519_key
 src=$(nix flake prefetch --json . | jq -er .storePath) || exit 1
+root=$(nix eval --raw "$src#nixosConfigurations.$host.config" --apply 'c:
+  assert c.disko.devices.disk.system.content.partitions.root.content.type == "luks";
+  assert builtins.all (s: s.device == "/var/lib/swapfile") c.swapDevices;
+  c.fileSystems."/".device') || exit 1
+[[ $root == /dev/mapper/cryptroot && ! -e $root ]] || exit 1
 pub=$(ssh-keygen -y -P '' -f "$key" | cut -d' ' -f1,2)
 [[ -n $pub && $pub == "$(cut -d' ' -f1,2 "$key.pub")" &&
    $pub == "$(nix eval --raw "$src#hosts.$host.hostKey")" ]] || exit 1
@@ -63,10 +73,8 @@ target=$(mktemp -d /run/disko.XXXXXXXX) || exit 1
 args=(--flake "$src#$host" --disk system "$disk" --mount-point "$target" --write-efi-boot-entries
       --extra-files "$key" /etc/ssh/ssh_host_ed25519_key
       --extra-files "$key.pub" /etc/ssh/ssh_host_ed25519_key.pub)
-if [[ $host == framework ]]; then
-  # Keep hibernation off until we measure the new swapfile.
-  args+=(--system-config '{"boot":{"kernelParams":["noresume"]},"systemd":{"sleep":{"settings":{"Sleep":{"AllowHibernation":false}}}}}')
-fi
+# Keep hibernation off until we measure the new swapfile.
+args+=(--system-config '{"boot":{"kernelParams":["noresume"]},"systemd":{"sleep":{"settings":{"Sleep":{"AllowHibernation":false}}}}}')
 nix run --inputs-from . disko#disko-install -- --dry-run "${args[@]}"
 ```
 
@@ -77,16 +85,12 @@ nix run --inputs-from . disko#disko-install -- --dry-run "${args[@]}"
 Disko unmounts the system without setting a password for local login or sudo. Remount the installed root:
 
 ```bash
-root=$(nix eval --raw "$src#nixosConfigurations.$host.config.fileSystems.\"/\".device")
 mount --mkdir "$root" "$target" &&
   nixos-enter --root "$target" -c 'passwd cyan' &&
   umount "$target"
 ```
 
-Reboot only after the password change and unmount succeed. On Framework, unlock with the LUKS passphrase. Log in as `cyan` and check `sudo -v`.
-
-- **minipc:** [onboard](#onboard-an-installed-system) under the same host name.
-- **framework:** follow the first-boot steps below before running the wizard.
+Reboot only after the password change and unmount succeed. Unlock with the LUKS passphrase. Log in as `cyan` and check `sudo -v`.
 
 ### Framework first boot
 

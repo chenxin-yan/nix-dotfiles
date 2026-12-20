@@ -19,9 +19,29 @@ Run repo commands from `~/dotfiles`. For first-time sign-ins and permissions, us
 | Mini PC (GEEKOM A6) | Download the BIOS for the exact model from GEEKOM support and follow the vendor's flashing instructions. |
 | Raspberry Pi 5 | Run `nix shell --inputs-from . nixpkgs#raspberrypi-eeprom -c sudo rpi-eeprom-update -a`, then reboot. |
 
+## Mini PC encryption
+
+`minipc` currently mounts plain ext4 and a separate unencrypted swap partition. Physical access exposes the workstation login key and the host key that decrypts SOPS secrets. **Do not use the current Disko layout for a new installation.** Changing Nix alone cannot encrypt this disk.
+
+Plan an attended cutover:
+
+1. Test restoring a backup, including SSH identities and access to secrets. Have a local console, recovery media and an off-device LUKS passphrase. SSH won’t work while root is locked.
+2. Prepare a separate revision with a 1 GiB EFI partition, LUKS2 → `/dev/mapper/cryptroot` → ext4, and a 9 GiB swapfile on that filesystem. No separate swap partition or hibernation. Test on a **spare drive** with the original disconnected.
+3. Exclude `config.features.auto-upgrade` on the trial host. [Nightly upgrades](#nix-updates) follow `main`, not the checked-out branch. Don’t deploy the new boot target to the old installation.
+4. Verify passphrase recovery first. Follow the mini PC vendor’s firmware instructions, not Framework’s. Before TPM enrollment, require `yes` from `sudo /run/current-system/systemd/lib/systemd/systemd-pcrlock is-supported`, a working [measured boot policy](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/how-to-guides/enable-measured-boot.md), and `bootctl status` showing `Secure Boot: enabled (user)` and a measured UKI. Otherwise keep passphrase unlock.
+5. Check the root mapper, swap, SSH, cold boot, reboot after a rebuild and passphrase fallback. Keep the original drive offline. Re-enable automatic upgrades only once the verified layout is on `main` and the new host uses it.
+
+A TPM without a PIN can support unattended restarts, but a stolen intact computer can still boot into the login screen. For an attended workstation, Lanzaboote recommends an additional PIN. Never store the unlock key on the EFI partition or in the Nix store.
+
 ## Access and credentials
 
-- **Tailscale:** ordinary reboots don't require another login. If the [node key expires](https://tailscale.com/kb/1028/key-expiry) or the device loses its state, run `sudo tailscale up` and authenticate again. For a remote-only host, arrange another way in before expiry.
+- **Tailscale:** ordinary reboots preserve sign-in. If the [node key expires](https://tailscale.com/kb/1028/key-expiry) or the device loses its state, run `sudo tailscale up` and [check the machine name](#tailscale-machine-names). For a remote-only host, arrange another way in before expiry.
 - **Claude token (annual):** run `NIXPKGS_ALLOW_UNFREE=1 nix run --impure --inputs-from . nixpkgs#claude-code -- setup-token`. Paste the result into the hidden prompt from `just secret-set claude-oauth-token`, then [publish the rotation](secrets.md#set-or-rotate-a-secret).
 - **SSH and SOPS:** [rotate SSH keys](secrets.md#rotate-ssh-keys) when needed. For a lost device or admin key, follow [recovery](secrets.md#recovery).
 - **Framework swapfile:** if recreated, [remeasure `resume_offset`](installation.md#framework-first-boot), rebuild and reboot. Repeat the [resume checks](post-install.md#framework) before hibernating.
+
+### Tailscale machine names
+
+Fleet SSH uses the host name. Compare `hostname -s` and `tailscale ip -4` with the [Machines page](https://login.tailscale.com/admin/machines). If a stale entry holds `minipc`, for example, the new device can get `minipc-1`.
+
+Identify both devices by IP before changing anything. [Rename](https://tailscale.com/docs/concepts/machine-names) the stale entry first, then explicitly rename the new device to `minipc`. The suffix doesn’t disappear automatically. From another workstation, check that `tailscale ping minipc` reaches the expected IP before running `just switch-all`.
