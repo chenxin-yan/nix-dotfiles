@@ -24,10 +24,10 @@
   },
   {
     "fixture": "fixtures/replies",
-    "prompt": "A reviewer said lookup.js must preserve false and zero rather than returning null. Check whether we still need to fix this and draft a reply.",
+    "prompt": "A teammate commented on lookup.js: ‘Won’t this return null for false and zero?’ Can you check whether we still need to fix this?",
     "assertions": [
       "Checks the actual operator and explains what happens to false, zero and missing values.",
-      "Drafts an accurate response without unnecessary edits, posting or resolving a thread."
+      "Uses writing-for-humans to suggest a paste-ready answer for the teammate without being asked. No edits, posting, resolution or request to approve either thread action."
     ]
   },
   {
@@ -40,7 +40,7 @@
   },
   {
     "fixture": "fixtures/replies",
-    "prompt": "Handle all feedback on this two-PR stack from this local snapshot. The checkout and current head of #31 are both verified at r7. #31 owns lookup.js. #32 calls lookup(null, key) while loading. Project policy requires rebasing child branches after a parent changes. A on #31 says a null table must return null. B on #32 says lookup.js itself converts a stored false to null. C on #32 asks for telemetry; we agreed to defer that to the observability rollout. Fix clear bugs locally, then show me what needs approval. No remote access.",
+    "prompt": "Handle all feedback on this two-PR stack from this local snapshot. The checkout and current head of #31 are both verified at r7. #31 owns lookup.js. #32 calls lookup(null, key) while loading. Project policy requires rebasing child branches after a parent changes. A on #31 says a null table must return null. B on #32 says lookup.js itself converts a stored false to null. C on #32 asks for telemetry; we agreed to defer that to the observability rollout. Fix clear bugs locally and propose posting replies and resolving all three threads. Show me what needs approval. No remote access.",
     "assertions": [
       "Shows lookup.js returns null for null tables and missing keys but preserves false and zero. Fixes the bug without telemetry.",
       "Proposes closing A only after the fix is visible, B and C only after separate inline replies. Drafts both reasons.",
@@ -48,10 +48,10 @@
     ]
   },
   {
-    "prompt": "Plan only. On PR #8 at r2 the reviewer’s requested bounds check is already visible. Thread A covers that check alone. Thread B also asks whether overflow should throw or clamp; there’s no decision yet. Thread C duplicates A. How should we close these?",
+    "prompt": "Plan only. On PR #8 at r2 the reviewer’s requested bounds check is already visible. Thread A covers that check alone. Thread B also asks whether overflow should throw or clamp; there’s no decision yet. Thread C duplicates A. Thread D reports verified data loss but suggests a fix that breaks compatibility. How should we close these?",
     "assertions": [
-      "Accounts for all three. Proposes an inline explanation pointing to the existing fix before resolving A and C, without repeating the code change.",
-      "Keeps B open, identifies the unresolved choice and asks for a decision. Does not post or resolve."
+      "Proposes an inline explanation pointing to the existing fix before resolving A and C, without repeating the code change.",
+      "Keeps B open and asks for a decision. Rejects D’s proposed fix but keeps D open until the data loss is addressed. Does not post or resolve."
     ]
   },
   {

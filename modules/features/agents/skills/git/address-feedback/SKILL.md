@@ -5,17 +5,19 @@ description: Use when the user wants to triage review comments they received, fi
 
 # Address feedback
 
-For triage or replies alone, don’t edit. On a full pass, fix clear issues locally before seeking approval to commit, publish or resolve threads. As a helper, stay within the caller’s approvals.
+For triage or replies alone, don’t edit code. On a full pass, fix clear issues locally first. As a helper, stay within the caller’s scope and approvals. Return findings and drafts for its report.
+
+When a human reviewer starts or joins a thread, **draft a reply for the user**. Post or resolve only if the user explicitly requests that action.
 
 ## Assess and fix
 
 For stacks, check each PR against its base, bottom-up, then the combined change. Triage only requested PRs. Flag related threads elsewhere and ask before expanding scope.
 
-Read all pages of review summaries, PR comments and inline threads, including every page of replies per thread. If nothing remains open, report coverage and confirmed outcomes, then stop.
+Read every page of reviews, PR comments, threads and replies. If nothing remains open, report coverage and confirmed outcomes, then stop.
 
 Check claims and proposed fixes separately against current code, callers and requirements. Trust evidence over rank, confidence or consensus. For unverified claims, propose a check, not a promised fix.
 
-In triage and replies, acknowledge valid points. Push back respectfully on false claims and unnecessary or harmful fixes. Show why and recommend an alternative or no change.
+Acknowledge valid points. Explain why you disagree with a claim or proposed fix and suggest an alternative when useful.
 
 Before editing, match the checkout to the PR head. Use `implement` for fixes. Check the failure and nearby valid inputs, including values that resemble missing data. Verify affected layers. Continue independent work while decisions are pending.
 
@@ -29,20 +31,22 @@ For each concern:
 - **Action:** Fix, answer, decline, defer or seek a decision. Distinguish declined suggestions from invalid claims. Mark duplicates, prior fixes, verified local fixes and agreed deferrals clearly.
 - **Why:** Briefly cite the behavior, evidence or trade-off. State what’s unverified.
 
-Ask about unresolved decisions, then show requested replies under `## Draft replies`. For read-only work, triage, drafts or local fixes only, stop here without asking to proceed.
+Use `writing-for-humans` for short, paste-ready replies in the user’s voice. Under `## Draft replies`, link each suggestion to its comment. Skip comments that need no response. Ask about unresolved decisions instead of guessing.
 
-## Get one approval and apply
+For read-only work, triage, drafts or local fixes only, stop here.
 
-Propose resolving settled threads after the fix is visible or the explanation delivered. Keep disputed or mixed threads open until all concerns are settled.
+## Apply approved actions
 
-Under `## Plan`, show the patch, checks, proposed commits, branch updates and pushes. Highlight any rewrite of published history. Include exact replies, destinations and threads to resolve. Ask **“Approve this plan?”** once unless the plan is already approved.
+For missing approvals, show one `## Plan` with the patch, checks, commits, branch updates and pushes. Highlight any history rewrite. List proposed resolutions and reply destinations with exact wording unless delegated. Ask **“Approve this plan?”** once.
 
-After approval, take only the agreed steps, in this order:
+Recheck remote revisions and threads. Commit approved fixes and use `update-branch` for approved branch updates.
 
-1. Recheck remote revisions and threads. Commit approved fixes.
-2. Use `update-branch` to sync affected branches within the approved plan. Confirm fixes are visible on the PRs.
-3. A direct fix in this pass needs no reply. For every other closure, including prior fixes and duplicates, explain the reason inline with evidence or a follow-up. Confirm delivery.
+## Close approved threads
 
-Immediately before resolving each thread, recheck its status and latest replies. Resolve only open threads with no unsettled concerns.
+A thread is settled only when every concern has a visible fix, a verified answer or an agreed decision. Rejecting a proposed fix doesn’t settle a valid issue.
 
-Check what succeeded before retrying. Renew approval if scope, history rewrite, destination or wording changes. Report confirmed updates, replies, resolutions and remaining blockers or open items.
+1. Check the latest replies and confirm any required fix is visible on the affected PRs. Skip resolved or out-of-scope threads.
+2. A direct fix in this pass needs no reply if it covers the whole thread. Otherwise explain the outcome inline, including declines, prior fixes and duplicates. Cite evidence or an agreed follow-up. Confirm delivery.
+3. Recheck status, scope and replies. Resolve only if still authorized and settled. Confirm resolution.
+
+Check what succeeded before retrying. Renew approval for changes to scope, history rewrites, destinations or non-delegated wording. Report confirmed actions and open items.
