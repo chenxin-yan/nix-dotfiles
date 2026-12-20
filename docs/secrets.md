@@ -49,7 +49,9 @@ Rekeying changes who can decrypt the current files. It does **not** revoke crede
 ### Lost or compromised host
 
 1. Record the affected secrets with `just secrets-status <host>` **before** removing the host.
-2. **If removing `macbook`**, first replace `config.hosts.macbook.sshKey` in [minipc’s imports](../modules/hosts/minipc/default.nix) with a trusted workstation’s `sshKey`. Pin the [initrd host key](installation.md#minipc-lan-unlock) on the replacement. If no replacement is available, arrange console access and remove the `_lan-unlock.nix` import instead. Otherwise `minipc` cannot evaluate without `macbook`.
+2. **Before removing `macbook`**, update [minipc’s imports](../modules/hosts/minipc/default.nix) so the configuration still evaluates:
+   - With a trusted replacement workstation, change `config.hosts.macbook.sshKey` to its `sshKey`. On the trusted, unlocked `minipc`, run `sudo ssh-keygen -y -f /etc/secrets/initrd/minipc-ssh-ed25519 | cut -d' ' -f1,2`. Transfer only the public output over a trusted channel. Save `minipc-unlock <output>` as one line in `~/.ssh/minipc-unlock.known_hosts` on the replacement for [LAN unlock](maintenance.md#unlock-minipc-over-ethernet).
+   - Without a replacement, arrange console access and remove the `_lan-unlock.nix` import instead.
 3. Remove the host config and [rekey](#change-secret-readers). Switch all remaining hosts to remove the old SSH key. For `minipc`, verify the replacement unlock path before relying on it. Older boot entries can still contain the previous authorized key.
 4. Remove the machine from Tailscale. For a workstation, revoke its GitHub key with `gh ssh-key list` and `gh ssh-key delete <id>`.
 5. Rotate the affected credentials with their providers. Old ciphertext remains in Git history.
