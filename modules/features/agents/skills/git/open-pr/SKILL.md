@@ -28,6 +28,8 @@ Reuse proof from this task if the revision and conditions still match. Use `veri
 
 @media-evidence@
 
+For each known issue, check what the change completes using the evidence allowed by the request. Use the host’s closing syntax for each fully resolved issue (on GitHub: `Closes #12`, `Fixes #13` or `Resolves #14`). In a stack, put it only on the first layer that, together with its parents, finishes the issue. Use plain references for partial, related or uncertain work. Flag uncertainty outside the PR.
+
 Remove sensitive details and machine-specific paths. Keep private notes, missing details and submission status outside the PR.
 
 ## Publish and confirm
@@ -36,5 +38,6 @@ Remove sensitive details and machine-specific paths. Keep private notes, missing
 - Prepare branches in review order. Commit only outstanding, approved changes by layer. Preserve unrelated edits.
 - Before pushing, check the commits and diff reviewers will see. Verify each layer on its own base and the combined result. Use `update-branch` for any needed sync within the same approvals.
 - Work bottom-up. Recheck both remote tips and look for an existing PR before each submission. Reuse matching PRs. Set the head and base explicitly. Confirm the saved pair, state and body before continuing. If a write fails or times out, check what succeeded before retrying.
+- For referenced issues, compare the intended closures with the host’s closing links. If metadata is unavailable, report them as unverified. GitHub ignores PR-body closing keywords unless the PR targets the repository’s default branch. On other GitHub bases, verify the saved wording and report inactive links. Don’t retarget PRs or change issues to force closure.
 
-Return drafts or confirmed links, heads, bases and states in review order. If blocked, identify the first unfinished layer and why. Opening a non-draft PR doesn’t prove that checks or reviews passed.
+Return drafts or confirmed links, heads, bases and states in review order, plus any closing-issue mismatches or inactive links. If blocked, identify the first unfinished layer and why. Opening a non-draft PR doesn’t prove that checks or reviews passed.
