@@ -113,13 +113,10 @@ in
       # changelog bookkeeping) don't persist. Change defaults here instead.
       home.file = {
         ".pi/agent/settings.json".text = builtins.toJSON {
-          defaultProvider = "anthropic";
-          defaultModel = models.opus.id;
+          defaultProvider = "openai-codex";
+          defaultModel = models.astra.id;
           defaultThinkingLevel = "high";
-          enabledModels = [
-            "anthropic/${models.opus.id}"
-            "openai-codex/${models.astra.id}"
-          ];
+          enabledModels = [ "openai-codex/${models.astra.id}" ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.
           npmCommand = [ "${piNpm}/bin/pi-npm" ];
