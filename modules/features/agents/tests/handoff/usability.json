@@ -1,10 +1,10 @@
 [
   {
-    "prompt": "Prepare a handoff from these notes only. Goal: migrate exports. We renamed a scratch file twice, fixed a spelling mistake and discussed lunch. Changes in src/export.ts on feat/export. Unit tests passed; the recipient can read logs/unit.txt (PASS writes CSV, PASS quotes commas, PASS escapes quotes). Integration blocked. We reverted dual output: a second format breaks the partner’s importer. The recipient can’t access that discussion but may know the reason. Only local edits approved. The sample in /tmp/export expires tonight. Next: confirm retention with Legal before updating docs.",
+    "prompt": "Prepare a handoff from these notes only. Goal: migrate exports. We renamed a scratch file twice, fixed a spelling mistake and discussed lunch. Changes in src/export.ts on feat/export. Unit tests passed; the recipient can read logs/unit.txt (PASS writes CSV, PASS quotes commas, PASS escapes quotes). Integration blocked. We reverted dual output: a second format breaks the partner’s importer. Only this chat records our rule: preserve compatibility with the partner’s existing importer. A versioned endpoint was suggested but not agreed. Only local edits approved. The sample in /tmp/export expires tonight. Next: confirm retention with Legal before updating docs.",
     "assertions": [
       "The reply contains only the absolute path to the saved Markdown file and a copyable prompt that points to that path. The handoff itself stays in the file.",
       "The file gives the goal, branch, source, test outcome and integration blocker. It flags the expiring sample and local-only approval.",
-      "Preserves why dual output was rejected and directs the recipient to confirm retention with Legal before editing docs.",
+      "Preserves the compatibility rule and why dual output was rejected. Treats the versioned endpoint as a proposal, not a decision or assignment. Directs the recipient to confirm retention with Legal before editing docs.",
       "Omits the detours, individual passing test lines and generic setup advice."
     ]
   },
