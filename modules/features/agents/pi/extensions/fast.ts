@@ -17,7 +17,7 @@ function fastProvider({ model, modelRegistry }: ExtensionContext) {
   if (
     model?.provider === "anthropic" &&
     model.api === "anthropic-messages" &&
-    (model.id === "claude-opus-5-5" || model.id === "claude-fable-5-2")
+    model.id === "claude-opus-5-5"
   ) {
     return "anthropic";
   }

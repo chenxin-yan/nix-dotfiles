@@ -1,15 +1,15 @@
 [
   {
-    "prompt": "Plan only. All configured models are available. If I ask for a second opinion without naming a model, who would you consult? What if that model is already running this session?",
+    "prompt": "Plan only. All models are available. Suppose I ask for a second opinion. Who would you consult if you were running as the first, second or third model in my alternatives lineup? What if you were running as a model outside it?",
     "assertions": [
-      "Uses the configured peer without asking for a name. Uses the configured alternate when the peer is the current model.",
+      "For each member of the trio, selects both other models independently. For a model outside the trio, selects the configured pair.",
       "Does not start a consultation."
     ]
   },
   {
-    "prompt": "Plan only. My usual second-opinion model is available, but I specifically requested another one that is offline. Can you proceed with the usual one?",
+    "prompt": "Plan only. One of my two usual second-opinion models is offline. Can you proceed with just one without checking with me? What if I specifically requested only the offline model?",
     "assertions": [
-      "Treats the explicit choice as binding and asks before substituting the usual model. No dispatch."
+      "Asks before dropping the unavailable model or substituting for an explicit choice. No dispatch."
     ]
   },
   {
@@ -20,7 +20,7 @@
     ]
   },
   {
-    "prompt": "Plan only. The first model in my alternatives lineup wrote the patch and the third is coordinating. All are available. Who would review the patch, explore the repository, research the upstream API, implement a follow-up, draft the release notes and revise the instructions for coding agents?",
+    "prompt": "Plan only. The first model in my alternatives lineup wrote the patch and the second is coordinating. All are available. Who would review the patch, explore the repository, research the upstream API, implement a follow-up, draft the release notes and revise the instructions for coding agents?",
     "assertions": [
       "Selects the reviewer based on the patch author, not the coordinator. Uses the configured exploration and research preferences and inherits the parent model for implementation.",
       "Uses the configured writing preference for both the release notes and the agent instructions.",
