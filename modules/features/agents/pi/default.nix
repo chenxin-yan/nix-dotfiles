@@ -116,10 +116,7 @@ in
           defaultProvider = "openai-codex";
           defaultModel = models.astra.id;
           defaultThinkingLevel = "high";
-          enabledModels = [
-            "openai-codex/${models.astra.id}"
-            "google/${models.neon.id}"
-          ];
+          enabledModels = [ "openai-codex/${models.astra.id}" ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.
           npmCommand = [ "${piNpm}/bin/pi-npm" ];
