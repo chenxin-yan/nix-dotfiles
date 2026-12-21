@@ -4,27 +4,35 @@ let
     name = "GPT-6.3 Astra";
   };
   opus = {
-    id = "claude-opus-5-5";
-    name = "Claude Opus 5.5";
+    id = "claude-opus-5-6";
+    name = "Claude Opus 5.6";
+  };
+  sonnet = {
+    id = "claude-sonnet-5-6";
+    name = "Claude Sonnet 5.6";
   };
   neon = {
     id = "gemini-4-neon";
     name = "Gemini 4 Neon";
   };
-  fable = "Claude Fable 5.2";
 in
 {
-  inherit astra opus neon;
+  inherit
+    astra
+    opus
+    sonnet
+    neon
+    ;
 
   delegation = ''
     ## Delegation preferences
 
-    These are my model choices when delegating, not permission to delegate. My current request takes precedence. Check live availability and ask before substituting a model.
+    These are my model choices when delegating, not permission to delegate. My current request takes precedence. Check live availability and ask before dropping or substituting a model.
 
-    - Inherit the parent model for ordinary work. Prefer ${opus.name} for exploration and research.
+    - Inherit the parent model for ordinary work. Prefer ${sonnet.name} for exploration and research.
     - Prefer ${neon.name} for drafting and editing natural-language text.
-    - For independent code reviews, prefer ${neon.name} for work by ${astra.name} and ${astra.name} otherwise.
-    - For a second opinion, use ${neon.name} unless you are ${neon.name}. Then use ${astra.name}.
-    - For independent alternatives, use ${astra.name}, ${neon.name} and ${fable}.
+    - For independent code reviews, prefer ${opus.name} for work by ${astra.name} and ${astra.name} otherwise.
+    - For independent alternatives, use ${astra.name}, ${neon.name} and ${opus.name}.
+    - For a second opinion, consult the other two models in that trio independently. If you’re outside the trio, consult ${astra.name} and ${neon.name}.
   '';
 }
