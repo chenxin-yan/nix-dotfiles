@@ -113,12 +113,12 @@ in
       # changelog bookkeeping) don't persist. Change defaults here instead.
       home.file = {
         ".pi/agent/settings.json".text = builtins.toJSON {
-          defaultProvider = "anthropic";
-          defaultModel = models.opus.id;
+          defaultProvider = "openai-codex";
+          defaultModel = models.astra.id;
           defaultThinkingLevel = "high";
           enabledModels = [
-            "anthropic/${models.opus.id}"
             "openai-codex/${models.astra.id}"
+            "google/${models.neon.id}"
           ];
           # Pi passes its managed ~/.pi/agent/npm install prefix explicitly;
           # this wrapper only supplies npm from the Nix-managed Node package.
@@ -200,53 +200,6 @@ in
 
         ".pi/agent/models.json".text = builtins.toJSON {
           providers.google.apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.gemini-api-key.path}";
-
-          # TODO: Remove these entries once https://pi.dev/models lists both Claude 5.6
-          # models. Local entries replace rather than extend Pi's catalog metadata.
-          providers.anthropic.models =
-            let
-              claude56 =
-                model: cost:
-                model
-                // {
-                  inherit cost;
-                  input = [
-                    "text"
-                    "image"
-                  ];
-                  contextWindow = 1000000;
-                  maxTokens = 128000;
-                  reasoning = true;
-                  thinkingLevelMap = {
-                    off = null;
-                    minimal = null;
-                    xhigh = "xhigh";
-                    max = "max";
-                  };
-                  compat = {
-                    forceAdaptiveThinking = true;
-                    supportsTemperature = false;
-                    supportsMidConvoEffort = true;
-                    supportsMidConvoSystemMessages = true;
-                    supportsMidConvoToolChanges = true;
-                    supportsStrictTools = true;
-                  };
-                };
-            in
-            [
-              (claude56 models.sonnet {
-                input = 2;
-                output = 10;
-                cacheRead = 0.1;
-                cacheWrite = 2.5;
-              })
-              (claude56 models.opus {
-                input = 4;
-                output = 20;
-                cacheRead = 0.2;
-                cacheWrite = 5;
-              })
-            ];
 
           # Use the Codex maximum instead of Pi's 272K default.
           providers.openai-codex.modelOverrides.${models.astra.id}.contextWindow = 872000;
