@@ -39,6 +39,8 @@
         enable = true;
         defaultKeymap = "viins";
         dotDir = "${config.xdg.configHome}/zsh";
+        # macOS and Nix Zsh otherwise rebuild each other's completion dump.
+        completionInit = ''autoload -U compinit && compinit -d "$ZDOTDIR/.zcompdump-$ZSH_VERSION"'';
         history = {
           size = 100000;
           path = "${config.xdg.dataHome}/zsh/history";

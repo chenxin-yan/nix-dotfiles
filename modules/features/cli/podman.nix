@@ -47,14 +47,11 @@
           docker = "podman";
         };
 
-        initContent = lib.mkIf isDarwin (
-          lib.mkAfter ''
-            # Set DOCKER_HOST for Podman machine on macOS.
-            if command -v podman >/dev/null 2>&1; then
-              export DOCKER_HOST=unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')
-            fi
-          ''
-        );
+        # Podman derives the default machine's API socket from TMPDIR on Darwin.
+        # Match that path without launching `podman machine inspect` in every shell.
+        initContent = lib.mkIf isDarwin ''
+          export DOCKER_HOST="unix://''${''${TMPDIR:-/tmp}%/}/podman/podman-machine-default-api.sock"
+        '';
       };
     };
 }
