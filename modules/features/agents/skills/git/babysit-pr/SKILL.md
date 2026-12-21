@@ -16,13 +16,13 @@ Watch-only requests are read-only. As a helper, use only the caller’s approval
 Check heads, bases and conflicts. Skip completed work.
 
 1. **CI:** For unexplained failures, use `diagnose` to distinguish code defects from infrastructure issues. Use `implement` for confirmed code defects.
-2. **Reviews:** Confirm every expected bot finished on this revision, including bots outside CI. Silence isn’t proof. Use `address-feedback` to assess and fix bot findings and draft replies to human reviewers.
-3. **Updates:** Commit only verified fixes. Use `update-branch` to sync within the approved limits. If you can’t push, explain that remote CI can’t test local edits.
-4. **Follow-up:** Have `address-feedback` close settled bot-only threads within scope, even when no code changed.
+2. **Reviews:** Confirm every expected bot finished on this revision, including bots outside CI. Silence isn’t proof. Use `address-feedback` to triage bot findings and draft replies to human reviewers. Judge impact independently of bot labels or approval. Don’t start another implementation round solely for optional suggestions.
+3. **Updates:** Before committing a verified fix, check that the full patch, including changes to dependent PRs, is still worth the benefit. If not, pause that fix and explain the trade-off. Use `update-branch` to sync within the approved limits. If you can’t push, explain that remote CI can’t test local edits.
+4. **Follow-up:** Have `address-feedback` explain justified declines and close settled bot-only threads within scope, even when no code changed.
 
-Wait for notifications or check at intervals. Repeat for affected PRs and dependents when a head or base changes. Pause at agreed limits, on repeated failures without new evidence or when an overdue check or bot stalls.
+Wait for notifications or check at intervals. Repeat for affected PRs and dependents when a head or base changes. Pause at agreed limits, on repeated failures without new evidence or when an overdue check or bot stalls. If successive rounds raise increasingly marginal cases and the scope is unclear, ask the user before making more changes.
 
-Recheck the current heads and bases. A PR is ready when there are no conflicts, all applicable CI passed, all expected bots finished and no bot-only feedback or threads remain open.
+Recheck the current heads and bases. A PR is ready when there are no conflicts, all applicable CI passed, all expected bots finished and all bot-only feedback has been assessed and settled, with no bot-only threads open. Report justified declines and agreed deferrals as outcomes, not blockers.
 
 ## Report
 

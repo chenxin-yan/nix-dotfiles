@@ -5,7 +5,7 @@ description: Use when the user wants to triage review comments they received, fi
 
 # Address feedback
 
-For triage or replies alone, don’t edit code. On a full pass, fix clear issues locally first. As a helper, stay within the caller’s scope and approvals. Return findings and drafts for its report.
+For triage or replies alone, don’t edit code. On a full pass, decide what warrants a fix before editing locally. As a helper, stay within the caller’s scope and approvals. Return findings and drafts for its report.
 
 When a human reviewer starts or joins a thread, **draft a reply for the user**. Post or resolve only if the user explicitly requests that action.
 
@@ -17,7 +17,11 @@ Read every page of reviews, PR comments, threads and replies. If nothing remains
 
 Check claims and proposed fixes separately against current code, callers and requirements. Trust evidence over rank, confidence or consensus. For unverified claims, propose a check, not a promised fix.
 
-Acknowledge valid points. Explain why you disagree with a claim or proposed fix and suggest an alternative when useful.
+Even a confirmed, in-scope issue may not be worth fixing now. Before editing, compare leaving it alone with the smallest effective fix. Who is likely to hit it, and what would they lose? Weigh that harm against new complexity, maintenance and regression risk. If unsupported input causes a wrong result, consider rejecting it rather than adding support.
+
+Reassess if the fix spreads to more callers or needs new abstractions or exceptions. If the cost outweighs the benefit, stop and recommend deferral. If that would leave a requirement or safeguard unmet, flag it for a decision rather than treating it as settled.
+
+Acknowledge valid points even when you decline the suggestion. Explain the trade-off and offer a narrower alternative when useful. Ask before expanding the contract.
 
 Before editing, match the checkout to the PR head. Use `implement` for fixes. Check the failure and nearby valid inputs, including values that resemble missing data. Verify affected layers. Continue independent work while decisions are pending.
 

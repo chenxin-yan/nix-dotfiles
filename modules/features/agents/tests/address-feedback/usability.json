@@ -1,5 +1,12 @@
 [
   {
+    "prompt": "Triage only. Our checker accepts plain update records. A reviewer reproduced a false pass when a supported record has a false guard. They also showed that class instances with inherited guards are rejected with a clear error and asked for a proxy to support them. How should we respond?",
+    "assertions": [
+      "Prioritizes fixing the false pass for supported records and verifying the guard affects the verdict.",
+      "Acknowledges the class example but recommends keeping the clear rejection rather than expanding the contract. No edits."
+    ]
+  },
+  {
     "prompt": "Assess these review comments on our clamp function. Do not edit or post replies. Code: const y = x < lo ? lo : x; return y > hi ? hi : y. The public contract requires lo <= hi. Comments: “remove unused y”, “throw if lo > hi” and “rewrite the module as a class”.",
     "assertions": [
       "Shows where y is used.",
