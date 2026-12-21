@@ -13,6 +13,8 @@ creation_rules:
     age: [*admin, *pi]
   - path_regex: ^secrets/firecrawl\.yaml$
     age: [*admin, *framework, *macbook, *minipc, *work-macbook]
+  - path_regex: ^secrets/gemini-api-key\.yaml$
+    age: [*admin, *framework, *macbook, *minipc, *work-macbook]
   - path_regex: ^secrets/hermes-env\.yaml$
     age: [*admin, *pi]
   - path_regex: ^secrets/obsidian-auth-token\.yaml$
@@ -22,8 +24,6 @@ creation_rules:
   - path_regex: ^secrets/openai-api-key\.yaml$
     age: [*admin, *framework]
   - path_regex: ^secrets/slack-mcp-user-token\.yaml$
-    age: [*admin, *framework, *macbook, *minipc, *work-macbook]
-  - path_regex: ^secrets/vertex-api-key\.yaml$
     age: [*admin, *framework, *macbook, *minipc, *work-macbook]
   - path_regex: ^secrets/wakatime\.yaml$
     age: [*admin, *framework, *macbook, *minipc, *pi, *work-macbook]

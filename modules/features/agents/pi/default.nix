@@ -5,7 +5,7 @@ let
     { host, ... }:
     {
       sops.secrets.firecrawl.owner = host.login;
-      sops.secrets.vertex-api-key.owner = host.login;
+      sops.secrets.gemini-api-key.owner = host.login;
       sops.secrets.slack-mcp-user-token.owner = host.login;
     };
 in
@@ -199,8 +199,7 @@ in
         };
 
         ".pi/agent/models.json".text = builtins.toJSON {
-          # The Gemini Developer API key is stored under its original SOPS name.
-          providers.google.apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.vertex-api-key.path}";
+          providers.google.apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg osConfig.sops.secrets.gemini-api-key.path}";
 
           # Use the Codex maximum instead of Pi's 272K default.
           providers.openai-codex.modelOverrides.${models.astra.id}.contextWindow = 872000;

@@ -33,7 +33,7 @@ These are accounts for the `pi` CLI, not the Raspberry Pi. Set up the providers 
 
 - [ ] **OpenAI:** in `pi`, run `/login openai-codex` and complete the browser flow.
 - [ ] **Anthropic:** the [wrapper](../modules/features/agents/pi/default.nix) reads `claude-oauth-token` from SOPS. If a saved login overrides it, run `/logout anthropic` once.
-- [ ] **Gemini:** Pi reads the Gemini Developer API key from SOPS (`vertex-api-key`). If a saved Google API key overrides it, run `/logout google` once.
+- [ ] **Gemini:** Pi reads the Gemini Developer API key from SOPS (`gemini-api-key`). If a saved Google API key overrides it, run `/logout google` once.
 - [ ] Check that Ctrl+P cycles between Codex and `google/gemini-4-neon`.
 
 ## Desktops
