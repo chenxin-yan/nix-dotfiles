@@ -32,4 +32,4 @@ commit = "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329"
 paths = ["plugins/show-me/skills/show-me/SKILL.md"]
 license = "MIT"
 copyright = "Copyright (c) 2026 HumanLayer"
-taken = "Use pseudocode for logic, text trees for calls or structure, and focused diffs or complete snippets for code changes. Omitted graphical rendering and HTML delivery."
+taken = "Use pseudocode for logic, text trees for calls or structure, focused diffs of code or sketches, and complete snippets for copyable code. Omitted graphical rendering and HTML delivery."

@@ -169,10 +169,10 @@
     ]
   },
   {
-    "prompt": "Explain this request in a text call tree. submit() calls save() and then notify(). save() calls validate() before write(). If validate() throws, nothing catches the error. What runs on failure?",
+    "prompt": "submit() calls save() and then notify(). Validation used to be the first step in save(), before write(). Now submit() calls validate() just before save() instead. Nothing catches a validation error. Can you mark the change in one text call tree and explain what runs on failure?",
     "assertions": [
-      "Shows the call hierarchy in plain text, distinguishing the two calls inside save from notify.",
-      "Traces the failed validation without implying that write or notify runs. Does not require a diagram renderer."
+      "Marks the removal of validate under save and its addition under submit before save in a single text sketch. Preserves write under save and notify under submit after save.",
+      "Explains that a validation failure now skips save entirely. Neither version reaches write or notify on failure. Does not present the sketch as a source patch or require a diagram renderer."
     ]
   }
 ]

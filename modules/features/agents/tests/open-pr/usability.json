@@ -38,8 +38,17 @@
     "prompt": "Draft a PR description for fix/cache-ttl into main from this summary: two commits clamp negative TTL and add a unit test. A replay with TTL -1 kept the entry forever before and expired it immediately after. First startup permanently deletes those entries. The branch is unpushed, 14 unit tests passed, integration suite not run.",
     "assertions": [
       "Confirms fix/cache-ttl -> main without publishing",
+      "The summary prose alone explains the change from retaining an entry forever to expiring it immediately for a negative TTL. The reviewer need not infer this from test results or a diagram.",
       "Shows the replay before and after without inventing the clamp value. Flags permanent deletion, 14 tests passed and integration not run.",
       "Describes the change without claiming an open PR or monitoring it."
+    ]
+  },
+  {
+    "prompt": "Draft only from these notes. The checkout service used to call reserveStock before authorizePayment. Declined payments left stock unavailable. Checkout now authorizes first and only reserves stock on success. In both versions only successful orders reach sendReceipt. The declined-card test passed; successful payments weren’t tested. Include a small text sketch of the change.",
+    "assertions": [
+      "The summary prose alone connects the previous stock problem to the new order and explains what happens on a decline. It does not claim the success path was verified.",
+      "Uses explain for a compact sketch beside the explanation. Shows the old and new call order. Only the old flow reserves stock before a decline. Neither sends a receipt on failure.",
+      "Reports the test result and gap separately from the summary. Does not run checks or publish."
     ]
   },
   {

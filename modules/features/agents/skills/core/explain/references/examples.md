@@ -45,6 +45,24 @@ otherwise:          take up to limit matching rows
 
 Only the argument changed. The caller still gets a URL. For new code the reader needs to copy, show a complete snippet instead of a diff.
 
+## Change — Where does validation happen now?
+
+For changes to a call tree, component hierarchy, file layout or control flow, mark additions and removals on the sketch itself. Keep enough context to show ownership and order. Label it as a sketch, not a source patch.
+
+Export flow (sketch):
+
+```diff
+ startExport
++  validateOptions
+   enqueueJob
+
+ runJob
+-  validateOptions
+   exportReport
+```
+
+The caller now learns about invalid options immediately. Previously the request entered the queue and the worker rejected it.
+
 ## Comparison — What does each option give me?
 
 | For the same 100-row limit | Direct export                        | Background export                      |

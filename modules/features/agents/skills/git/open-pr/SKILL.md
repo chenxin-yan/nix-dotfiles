@@ -21,7 +21,9 @@ Start each PR description with a short attribution before the first heading.
 
 Use the diff against the PR’s own base or the supplied summary. For stacks, show review order and describe only this layer’s changes and evidence. Follow the requested format or project template. Otherwise use these `##` headings, omitting them for trivial changes without separate evidence:
 
-- **Summary:** What changed and why. When clearer than prose, use `explain` for a diff or sketch, or `visualize` for a supported diagram. Flag hard-to-reverse effects. Explain why any patch, workaround or suppressed check remains and when it can go.
+- **Summary:** Lead with the problem or goal. Explain the approach and what changes for the people or systems affected, not which files changed. A reviewer should understand the PR and why it matters from this prose alone, without the issue, diff or verification.
+  - When a change in structure or behavior is easier to see, use `explain` for a focused diff or text sketch. Use `visualize` for a supported graphical diagram. Put the visual beside the point it clarifies.
+  - Flag hard-to-reverse effects. Explain why any patch, workaround or suppressed check remains and when it can go.
 - **Verification:** Put the smallest convincing proof in the PR body. Compare the same case before and after when possible. Say what failed or remains unverified. Don’t claim a fix the evidence contradicts.
 
 Reuse proof from this task if the revision and conditions still match. Use `verify` for gaps or requested fresh checks.

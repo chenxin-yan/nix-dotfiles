@@ -12,7 +12,7 @@ Choose the simplest form that answers the question:
 - **Concept:** Define unfamiliar terms. Vary one detail in a familiar example to show why it matters.
 - **Structure:** Map how the parts connect and what passes between them. Distinguish decision makers from advisers and record owners from readers.
 - **Flow:** Follow one input. Show how its values change and what runs next.
-- **Change:** Show what the caller does and sees before and after.
+- **Change:** Show what the caller does and sees before and after. If the change is structural, show the difference in the tree or flow itself.
 - **Comparison:** Show how each option handles the same task.
 
 For text sketches, pseudocode, diffs and tables, read the matching section of [Examples](references/examples.md).
