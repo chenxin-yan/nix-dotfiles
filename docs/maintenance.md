@@ -6,20 +6,8 @@ Run repo commands from `~/dotfiles`. For first-time sign-ins and permissions, us
 
 - Run `just update [input…]` to regenerate `flake.nix` and update the lockfile. Review the diff and test with `just switch` before publishing.
 - From a workstation, `just switch-all` builds one `origin/main` revision across the fleet, then activates successful builds one at a time. It skips unreachable hosts and reports other failures. Each checkout must be on clean `main` and able to fast-forward.
-- **Servers** with `auto-upgrade` rebuild from `main` at 04:40. `pi` uses this timer. `minipc` excludes it until unattended unlock is verified. To trigger an enabled upgrade, run `sudo systemctl start nixos-upgrade`. Check `journalctl -u nixos-upgrade.service` if it fails.
+- **Servers** with `auto-upgrade` rebuild from `main` at 04:40. Both `pi` and `minipc` use this timer. To trigger an enabled upgrade, run `sudo systemctl start nixos-upgrade`. Check `journalctl -u nixos-upgrade.service` if it fails.
 - Run `just clean` to collect old generations and optimize the store. Keep a known-good generation until you've verified the new one.
-
-## Unlock minipc over Ethernet
-
-If the disk is locked, normal SSH and Tailscale are not available. From the personal Mac on the same LAN, use the wired DHCP address and the [pinned initrd key](installation.md#minipc-lan-unlock):
-
-```sh
-ssh -tt -F /dev/null -p 2222 -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o IdentityAgent=none \
-  -o HostKeyAlias=minipc-unlock -o UserKnownHostsFile=~/.ssh/minipc-unlock.known_hosts \
-  -o GlobalKnownHostsFile=/dev/null -o StrictHostKeyChecking=yes root@LAN_IP
-```
-
-Replace `LAN_IP` with the current address. Stop on a host key mismatch. The only command allowed is the disk passphrase prompt. If the prompt isn't ready, reconnect. After unlock, the session closes and normal SSH returns on port 22. Before rotating the Mac's login key, make sure you can rebuild the initrd with the replacement and have console access.
 
 ## Outside Nix
 

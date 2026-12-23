@@ -7,7 +7,7 @@ One Nix flake for NixOS and Apple Silicon Macs, with Home Manager and nix-darwin
 | Starting point | What to do |
 | --- | --- |
 | Mac or installed NixOS | [Run the onboarding wizard](docs/installation.md#onboard-an-installed-system) as your normal user. No `just` required. |
-| Blank drive for x86 NixOS | [Install with Disko](docs/installation.md#install-with-disko) only after declaring an encrypted layout. **This erases the drive.** |
+| Blank drive for x86 NixOS | [Install with Disko](docs/installation.md#install-with-disko) using the host’s declared layout. **This erases the drive.** |
 | Raspberry Pi 5 | [Flash the Pi image](docs/installation.md#raspberry-pi-5). Skip the wizard. |
 
 After activation, follow the [checklist for your roles](docs/post-install.md), grant [macOS permissions](docs/post-install.md#macos-permissions) if needed and run `just doctor`.
