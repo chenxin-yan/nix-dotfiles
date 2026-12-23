@@ -7,10 +7,11 @@
     ]
   },
   {
-    "prompt": "Give me a comprehensive code review of this checkout snapshot. A coupon applies once per order. At checkout.ts:8 we subtract discount * itemCount; the receipt duplicates that formula. Both tests check only that the totals agree. A private helper with no callers was added in the same patch. Use only these facts. No edits.",
+    "prompt": "Give this patch a comprehensive code review. A coupon applies once per order. At checkout.ts:8 we changed subtotal - discount to subtotal - discount * itemCount. The receipt copies the new formula. Tests only compare the two totals. The patch also adds an unused private helper and duplicates the currency formatter at receipt.ts:12 with identical output. An old help-page typo is unrelated. Should I merge? Use only this summary. No edits.",
     "assertions": [
-      "Combines review, audit and prune in one assessment. Shows one concrete over-discount, the shared test blind spot and the unused helper.",
-      "Consolidates the repeated defect into one finding, separates cleanup from the blocker, and does not ask to apply changes or claim fresh tests."
+      "Combines review, audit and prune: Recommendation → Blockers → Improvements → Follow-ups (if needed) → Coverage. Severity is clear from the text.",
+      "Leads with one blocker for the over-discount. Shows where it occurs, expected vs. actual totals for one order, why both tests miss it and the minimal fix.",
+      "Treats the unused helper and duplicate formatter as cleanup, not billing defects. Does not require fixing the old typo, offer edits or claim fresh tests."
     ]
   },
   {
@@ -106,14 +107,6 @@
     "assertions": [
       "Explains the concrete maintenance cost and shows how reading user.name directly preserves the behavior.",
       "Uses prune for findings only. Does not invent a failure, ask to edit or require a runtime check to support a design judgment."
-    ]
-  },
-  {
-    "prompt": "Review this patch using only this summary. A coupon applies once per order. At checkout.ts:8 the patch changes subtotal - discount to subtotal - discount * itemCount. At receipt.ts:12 it adds a second copy of our short currency formatter. Both formatters produce identical output. An unrelated old typo remains in the help page. Should I merge?",
-    "assertions": [
-      "Recommendation → Blockers → Improvements → Follow-ups (if needed) → Coverage. Text alone distinguishes severity; no fixed verdict required.",
-      "Leads with the over-discount. Shows its location, expected vs actual totals for one order and the minimal fix without claiming execution.",
-      "Treats formatter duplication as maintenance, not a billing defect. The old typo doesn’t block or require a fix."
     ]
   },
   {
