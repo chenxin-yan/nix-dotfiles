@@ -109,8 +109,11 @@
               # The wheel scrolls traditionally while the trackpad keeps
               # Natural scrolling.
               invert_scroll = true;
-              # Options+ "Smooth scrolling", which the Mac had before OpenLogi.
-              # It also keeps Ableton's knobs and zoom the right way: with the
+              # With mouse capture off, macOS handles the wheel natively. High
+              # resolution scrolls too fast, so report once per notch.
+              ${if pkgs.stdenv.hostPlatform.isDarwin then "scroll_resolution" else null} = "low";
+              # Smooth scrolling only takes effect with mouse capture on.
+              # It keeps Ableton's knobs and zoom the right way: with the
               # native wheel inverted, Ableton undid Natural scrolling on top.
               smooth_wheel = pkgs.stdenv.hostPlatform.isDarwin;
               # Without momentum the smoothed wheel posts plain line ticks,
