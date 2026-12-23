@@ -16,7 +16,7 @@ Watch-only requests are read-only. As a helper, use only the caller’s approval
 Check heads, bases and conflicts. Skip completed work.
 
 1. **CI:** For unexplained failures, use `diagnose` to distinguish code defects from infrastructure issues. Use `implement` for confirmed code defects.
-2. **Reviews:** Confirm every expected bot finished on this revision, including bots outside CI. Silence isn’t proof. Use `address-feedback` to triage bot findings and draft replies to human reviewers. Judge impact independently of bot labels or approval. Don’t start another implementation round solely for optional suggestions.
+2. **Reviews:** Confirm every expected bot finished on this revision, including bots outside CI. Silence isn’t proof. Use `address-feedback` to assess bot findings, make warranted local fixes within approved limits and draft replies to human reviewers. Judge impact independently of bot labels or approval. Don’t start another round solely for optional suggestions.
 3. **Updates:** Before committing a verified fix, check that the full patch, including changes to dependent PRs, is still worth the benefit. If not, pause that fix and explain the trade-off. Use `update-branch` to sync within the approved limits. If you can’t push, explain that remote CI can’t test local edits.
 4. **Follow-up:** Within approved limits, have `address-feedback` explain justified declines and close settled bot-only threads, even when no code changed.
 

@@ -42,13 +42,13 @@ Start with the result you still need. **→** means one result can inform the ne
 
 ## “Get this ready for review.”
 
-- **Review the implementation:** `code-review` for regressions, unnecessary complexity and idiomatic use of the framework.
-- **Sync a branch or stack:** `update-branch` updates parents first and checks local tips against the live remote. A direct request covers necessary rewrites protected by exact leases. Say “local only” to skip pushing. A helper call adds no permissions.
-- **Draft or open PRs:** `open-pr` uses a linear stack when asked or when one PR would be hard to review. Each PR after the first targets the previous branch. It reuses current proof and calls `verify` for gaps.
-- **Review an open PR or stack:** `pr-review` checks the whole stack. Each requested PR gets its own reviewers and one summary. It can stage a private draft with permission. You can edit it and submit it yourself or authorize the agent to post it with the proposed verdict.
-- **Handle feedback you received:** `address-feedback` checks the stack, verifies clear fixes locally and suggests replies to human reviewers.
-- **Get existing PRs ready for human review:** `babysit-pr` follows CI and review bots and brings back suggested replies from `address-feedback`. Check its permissions for explicit babysitting versus watching or calling it from another workflow.
-- **Deliver a change for human review:** request `one-prompt` by name. It adds implementation, independent review and delegated PR publication at the agreed destination before babysitting. It stops before human review or merge.
+- **Assess the implementation:** `code-review` for one verdict on correctness, design and simplicity.
+- **Sync or restack branches:** `update-branch`. Say “local only” if you don’t want a push.
+- **Draft or open a PR or stack:** `open-pr`.
+- **Give feedback on a PR or stack:** `pr-review`.
+- **Respond to feedback on your work:** `address-feedback`.
+- **Follow an existing PR through CI and bot reviews:** `babysit-pr`. Distinguish watching from fixing.
+- **Take an agreed change from implementation to a PR ready for human review:** request `one-prompt` by name.
 
 ## “Which kind of review do I need?”
 

@@ -9,27 +9,23 @@ Give one read-only assessment. Don’t edit, publish or merge.
 
 ## Coordinate the review
 
-If assigned as a reviewer, return your findings without delegating further.
+If assigned as a reviewer, return findings, evidence and gaps without delegating further.
 
-A code review request authorizes and requires independent reviewers. Use `swarm` for parallel, read-only reviews of the same target and requirements. Assign distinct questions by risk. If reviewers are missing, report the blocker instead of giving a verdict.
-
-## Assess the implementation
-
-For changes, check the base, head and local edits. A review doesn’t require a diff. Flag omissions and unrelated additions, not necessary safeguards.
-
-Use the relevant skills within scope:
+A code review request authorizes and requires independent reviewers. Use `swarm` for parallel, read-only reviews of the same target and requirements. Divide questions by risk. Together, reviewers must apply all three skills within the requested scope:
 
 - `review` for correctness, safety and regressions.
 - `audit` for structural risks, recurring failures and unjustified workarounds.
 - `prune` for unnecessary complexity, tests or comments. Findings only; don’t ask to apply changes.
 
-Check project standards and idioms for the installed version. A preference alone isn’t a defect.
+If a required reviewer or review area is missing, report the blocker instead of giving a verdict.
+
+A review doesn’t require a diff. For changes, check the base, head and local edits. Flag omissions and unrelated additions, not necessary safeguards. Check project standards and idioms for the installed version. A preference alone isn’t a defect.
 
 ## Check the evidence
 
-Try to disprove findings. Reuse this task’s evidence across reviewers when the revision and conditions match. Use `verify` for requested fresh checks or when missing behavioral proof could change the verdict. For design findings, show a concrete consequence or simpler alternative.
+The coordinator owns shared checks. Use `verify` to assess evidence from this task. Reuse results when the revision and conditions match. For requested fresh checks or gaps that could change the verdict, assign each check once. Share observations, not conclusions.
 
-Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
+Try to disprove findings. For design findings, show a concrete consequence or simpler alternative. Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
 
 ## Write one review
 
