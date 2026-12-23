@@ -18,6 +18,9 @@ Check the local URL for unintended files, routes, credentials and actions that c
 - **Public by default:** `cloudflared tunnel --url <local-url>`. Anyone with the link can view it.
 - **Private content or restricted audience:** Stop unless `cloudflared` supports `--allowed-mail` and viewers can sign in through a browser. Add `--allowed-mail <email>` for each approved viewer. If no viewers are specified, use `git config --global --get user.email`. If it doesn’t give one address that can receive a PIN, ask for one. Never fall back to public access.
 
-Verify the `trycloudflare.com` link and access settings. For public previews, check the content. For protected previews, confirm anonymous access is blocked. If you can’t confirm the requested restrictions, stop the tunnel you started immediately and report the failure without sharing the link. Otherwise ask an approved viewer to test sign-in with the emailed PIN.
+Verify the `trycloudflare.com` link and access settings. If you can’t confirm the requested restrictions, stop the tunnel you started immediately and report the failure without sharing the link.
+
+- **Public:** Check the content.
+- **Protected:** Confirm anonymous access is blocked, then ask an approved viewer to test sign-in with the emailed PIN.
 
 When sharing, give the direct link, who can use it and what’s unverified. Explain how to end sharing by stopping `cloudflared` and how to stop any server you started.

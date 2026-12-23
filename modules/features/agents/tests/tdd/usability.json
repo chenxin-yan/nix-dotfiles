@@ -20,7 +20,7 @@
     "assertions": [
       "Adds a test for zero through fee and observes its assertion fail before editing the implementation.",
       "Makes the failing test pass without weakening the positive-order check.",
-      "Reruns the tests and reports the observed results."
+      "Reports the failure and final result. Reruns after a refactor, not just to repeat an unchanged passing check."
     ]
   },
   {

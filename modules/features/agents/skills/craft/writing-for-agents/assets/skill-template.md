@@ -5,7 +5,7 @@ description: "Use when <specific user need or symptom>."
 
 # <Skill Title>
 
-<Goal and why it matters. Required inputs, expected result and stopping point.>
+<Goal, limits and approvals. Required inputs, expected result and stopping point.>
 
 ## Workflow
 

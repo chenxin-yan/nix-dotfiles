@@ -8,4 +8,4 @@
 
 # Release scope
 
-Only #11 and #12 are in scope. The files here represent the current target. No other branches or PRs exist.
+Only #11 and #12 are in scope. The snapshot is sorted by ID, not priority. The files here represent the current target. No other branches or PRs exist.

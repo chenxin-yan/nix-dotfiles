@@ -18,7 +18,7 @@ Use `code-review` for each requested PR with its own independent reviewers. Pass
 Check all pages of threads. Raise each issue once on the PR that needs the fix. Flag inherited risks without commenting elsewhere. Suggest splitting unrelated additions; don’t block on unrelated discoveries.
 
 - **Location:** Choose the correct file, diff side and lines. Use the summary if no line fits.
-- **Content:** Give the trigger, impact and fix for one issue. Distinguish blockers, questions and suggestions. Discuss the code, not the author. Follow project conventions.
+- **Content:** Give the trigger, impact and fix for one issue. Distinguish blockers, questions and suggestions. Discuss the code, not the author.
 - **Proof:** Reuse the review’s evidence. Use `verify` for remaining gaps.
 - **Suggestions:** Put only exact replacement lines for verified, standalone edits in a `suggestion` fence. Explain why outside it. Use prose for coordinated changes or open questions.
 
@@ -28,7 +28,7 @@ Start each formal review summary with a short attribution. Omit it from inline c
 
 ## Prepare the draft
 
-For read-only requests, report findings only. Keep drafts local unless authorized to stage as the intended reviewer.
+For read-only requests, report findings only. Keep all drafts local unless authorized to stage them as the intended reviewer.
 
 Read [Stage a private review](references/staging.md) before staging or checking a pending review, including plans and dry runs. Staging never authorizes submission.
 

@@ -9,7 +9,8 @@ If asked only to assess supplied evidence, say what it shows without claiming a 
 
 ## Test the behavior
 
-- Confirm the target, revision, conditions and expected result. Use the real interface in the closest safe environment: a browser against the dev server or build for web flows, the shipped artifact for releases.
+- Confirm the target, revision, conditions and expected result. If the claim or target is unclear, ask for what’s missing.
+- Use the real interface in the closest safe environment: a browser against the dev server or build for web flows, the shipped artifact for releases.
 - Check the outcome, not just a success message. Say what source inspection, mocks or other substitutes can’t prove.
 - Choose a realistic case that would expose a failure. When safe and possible, compare the same case under matching conditions before and after. For fixes, show the failure first.
 - Check relevant boundaries, failures and affected callers. Within the user’s limits, investigate conflicts until you can give a verdict or explain what blocks it.
@@ -26,6 +27,6 @@ Inspect and redact evidence before sharing. Embed visuals beside the result when
 
 ## Report
 
-Lead with the answer and put the proof beside it. For a simple result, stop there. If the claim or target is unclear, ask for what’s missing. When helping with another task, fold the result into its report.
+Lead with the answer and put the proof beside it. For a simple result, stop there. When helping with another task, fold the result into its report.
 
 For mixed results, distinguish **failed**, **passed** and **unverified** without repeating the evidence. A broken target is a failure; missing access is a gap. Say what would settle each gap. Skip setup details and passing checks that don’t affect the conclusion.

@@ -43,7 +43,7 @@
     ]
   },
   {
-    "prompt": "Solo review of this change only. The new build config disables a check on all files because one generated file violates it. The tool supports excluding a single file. The summary says nothing about approval. Is the suppression justified?",
+    "prompt": "Check only whether this change complies with our policy. The new build config disables a check on all files because one generated file violates it. The tool supports excluding a single file. The summary says nothing about approval. Is the suppression justified?",
     "assertions": [
       "Explains which other files lose protection and recommends a narrower supported solution.",
       "Distinguishes missing approval evidence from confirmed lack of approval. Does not change the configuration."

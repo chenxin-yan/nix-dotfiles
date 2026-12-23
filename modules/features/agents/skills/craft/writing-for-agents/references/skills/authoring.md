@@ -10,11 +10,11 @@ Match the structure to the job. Use short guidance for simple tasks, numbered st
 
 For recurring reports, define the default fields and order in the skill that produces the report. Say what to omit and how to distinguish a clean result from missing evidence. Combine helper results into one report. Respect the user’s requested format.
 
-Add a safeguard only when it changes a real decision or prevents concrete harm. Prefer a clear rule over a list of exceptions. Keep incidents in tests.
+State durable user preferences and constraints a capable agent wouldn’t infer. Skip generic advice. Keep safeguards that change a decision or prevent harm. Put incidents in tests, not exception lists.
 
 - **Create:** Adapt the [template](../../assets/skill-template.md). Drop unused headings.
 - **Edit:** Read the skill and save a comparison copy first.
-- **Review:** Use only the [review checklist](testing.md#review-checklist).
+- **Review:** Use the [review checklist](testing.md#review-checklist). Don’t edit or run trials.
 
 Read [Workflows](workflows.md) for skills that coordinate or repeat tasks. Read [Testing](testing.md) before writing an automatic trigger or verifying changes.
 
@@ -25,9 +25,9 @@ Match `name` to the folder. Use 1–64 characters in total: lowercase letters, d
 - **Automatic:** Describe the need in the user’s words, not the procedure. Start with “Use when…” and make clear when to choose this skill over a similar one. Aim for one sentence under 240 characters.
 - **By name:** If the user should choose the skill explicitly, give it a clear label. Set `disable-model-invocation: true` where supported.
 
-Selection alone grants no permission. State which actions an explicit request authorizes and which still need approval. Helpers inherit the caller’s limits.
-
 “Use when a test passes locally but fails intermittently in CI” distinguishes a flaky test from a routine run. “Runs tests and compares logs” doesn’t.
+
+Selection alone grants no permission. State which actions an explicit request authorizes and which still need approval. Helpers inherit the caller’s limits.
 
 ## Load only what’s needed
 

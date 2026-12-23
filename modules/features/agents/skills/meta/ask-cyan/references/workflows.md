@@ -14,7 +14,7 @@ Start with the result you still need. **→** means one result can inform the ne
 
 - **Decide together:** Request `workshop` by name: “Use workshop to design the retry API with me. I know TypeScript but not delivery guarantees.” For a proposal alone, ask for `design`.
 - **Resume:** Bring the decision record. Start with the first open choice that could change what you build.
-- **Turn decisions into tickets:** Ask for drafts during the workshop or give settled decisions directly to `create-ticket`. Agreeing on the design doesn't approve publication.
+- **Turn decisions into tickets:** `workshop` offers a draft when a decision is worth tracking. You can also go straight to `create-ticket`. Agreeing on the design doesn’t approve filing.
 
 ## “Build this feature.”
 
@@ -32,11 +32,11 @@ Start with the result you still need. **→** means one result can inform the ne
 ## “Sort out this backlog.”
 
 - **Mixed issues and PRs:** `triage` groups related work by urgency and recommends a next action for each item. A proposed fix doesn’t close an incident.
-- **New ticket:** `create-ticket` reuses your spec. When requirements need defining, it uses `specify` and returns one ticket. Approve the destination and wording before filing.
+- **New ticket:** `create-ticket` reuses your spec and calls `specify` only for missing requirements. Approve the destination and wording before filing.
 
 ## “Take over a ticket.”
 
-- **Choose:** Request `pickup` by name: “Use pickup to recommend the next unblocked v1 task.” It uses `triage` for priority and checks what’s ready. No edits.
+- **Choose:** Request `pickup` by name: “Use pickup to recommend the next unblocked v1 task.” It checks for the first ready task in priority order, using `triage` only if the order is missing. No edits.
 - **Build:** “Use pickup to take over #12” or “Use pickup to choose and implement one v1 task.” It checks current work and gives `implement` a self-contained brief for one local change. No commit or publication.
 - **Already have a clear brief?** Go straight to `implement`. It doesn’t need a ticket.
 
@@ -54,7 +54,7 @@ Start with the result you still need. **→** means one result can inform the ne
 
 Choose the question and scope separately. Each of these can cover a function, a PR or a whole codebase.
 
-- **Is this ready?** `code-review` uses `swarm` for independent reviews unless you ask for a solo review. You get one read-only assessment of correctness, design and simplicity.
+- **Is this ready?** `code-review` requires independent reviewers through `swarm`. You get one read-only assessment of correctness, design and simplicity.
 - **Does this work as promised?** `review` checks correctness and safety directly, without launching other reviewers.
 - **Can you demonstrate it?** `verify` tests a specific claim through the real interface.
 - **Which risks matter most?** `audit` looks for gaps, patterns and underlying causes.

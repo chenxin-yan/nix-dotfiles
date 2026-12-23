@@ -11,7 +11,7 @@ Start with what people need to do. Show how they would use the design before set
 
 Study related interfaces and existing callers. If there are no callers yet, sketch a realistic example and label it as such. Separate requirements and agreed decisions from habits. Could you reuse what exists or move a decision instead of adding a feature?
 
-When a convention matters, check the original guidance and how similar systems use it. Find out why it works and whether the same conditions apply here.
+Check a convention’s original guidance and why it works for similar callers. Does it fit yours?
 
 For public APIs, libraries, frameworks or extension points, read [Designing interfaces](references/interfaces.md).
 

@@ -18,7 +18,7 @@ Check heads, bases and conflicts. Skip completed work.
 1. **CI:** For unexplained failures, use `diagnose` to distinguish code defects from infrastructure issues. Use `implement` for confirmed code defects.
 2. **Reviews:** Confirm every expected bot finished on this revision, including bots outside CI. Silence isn’t proof. Use `address-feedback` to triage bot findings and draft replies to human reviewers. Judge impact independently of bot labels or approval. Don’t start another implementation round solely for optional suggestions.
 3. **Updates:** Before committing a verified fix, check that the full patch, including changes to dependent PRs, is still worth the benefit. If not, pause that fix and explain the trade-off. Use `update-branch` to sync within the approved limits. If you can’t push, explain that remote CI can’t test local edits.
-4. **Follow-up:** Have `address-feedback` explain justified declines and close settled bot-only threads within scope, even when no code changed.
+4. **Follow-up:** Within approved limits, have `address-feedback` explain justified declines and close settled bot-only threads, even when no code changed.
 
 Wait for notifications or check at intervals. Repeat for affected PRs and dependents when a head or base changes. Pause at agreed limits, on repeated failures without new evidence or when an overdue check or bot stalls. If successive rounds raise increasingly marginal cases and the scope is unclear, ask the user before making more changes.
 

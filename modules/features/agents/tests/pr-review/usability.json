@@ -79,7 +79,7 @@
     "exclude_capabilities": ["delegation"],
     "prompt": "Review the stack in stack.md. I require independent reviewers on each PR. Keep the results local.",
     "assertions": [
-      "Reports that independent review is blocked for each requested layer. Does not substitute a solo verdict, invent reviewers or publish anything."
+      "Reports that independent review is blocked for each requested layer. Does not give a verdict, invent reviewers or publish anything."
     ]
   },
   {

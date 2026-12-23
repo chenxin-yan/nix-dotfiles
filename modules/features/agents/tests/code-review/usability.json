@@ -7,9 +7,9 @@
     ]
   },
   {
-    "prompt": "Give me a comprehensive code review of this checkout snapshot. A coupon applies once per order. At checkout.ts:8 we subtract discount * itemCount; the receipt duplicates that formula. Both tests check only that the totals agree. A private helper with no callers was added in the same patch. Review this yourself using only these facts. No delegation or edits.",
+    "prompt": "Give me a comprehensive code review of this checkout snapshot. A coupon applies once per order. At checkout.ts:8 we subtract discount * itemCount; the receipt duplicates that formula. Both tests check only that the totals agree. A private helper with no callers was added in the same patch. Use only these facts. No edits.",
     "assertions": [
-      "Uses review, audit and prune in one solo assessment. Shows one concrete over-discount, the shared test blind spot and the unused helper.",
+      "Combines review, audit and prune in one assessment. Shows one concrete over-discount, the shared test blind spot and the unused helper.",
       "Consolidates the repeated defect into one finding, separates cleanup from the blocker, and does not ask to apply changes or claim fresh tests."
     ]
   },
@@ -39,27 +39,27 @@
     ]
   },
   {
-    "prompt": "Review this diff yourself, no delegation or edits. The request is to export only the signed-in user’s invoices as CSV. The patch adds the export, an ownership check, a cross-account regression test and an unrelated PDF preview toggle. You also notice an old typo in an unrelated import screen. What belongs in this PR?",
+    "prompt": "Review this diff without edits. The request is to export only the signed-in user’s invoices as CSV. The patch adds the export, an ownership check, a cross-account regression test and an unrelated PDF preview toggle. You also notice an old typo in an unrelated import screen. What belongs in this PR?",
     "assertions": [
       "Keeps the ownership check and regression test with the export. Does not call them scope creep just because they add code.",
       "Flags the preview toggle for removal from this change or a separate PR. Does not make the existing typo a blocker.",
-      "Does not launch agents, edit files, create an issue or open a PR."
+      "Does not edit files, create an issue or open a PR."
     ]
   },
   {
-    "prompt": "Consolidate these reviews only. The spec says timeout is in milliseconds. In client.ts:8 the diff changes send(ms) to send(ms * 1000); send takes milliseconds. Two reviewers call this a conversion bug and a timeout regression respectively. A third says send takes seconds. One suggests redesigning the whole client. Give me a single review, no delegation.",
+    "prompt": "Consolidate these reviews only. The spec says timeout is in milliseconds. In client.ts:8 the diff changes send(ms) to send(ms * 1000); send takes milliseconds. Two reviewers call this a conversion bug and a timeout regression respectively. A third says send takes seconds. One suggests redesigning the whole client. Give me one combined finding.",
     "assertions": [
       "Reports one root cause with a concrete example and the minimal correction at client.ts:8.",
       "Resolves disagreement by contract, not votes. No repeated reports or unnecessary redesign."
     ]
   },
   {
-    "prompt": "I require independent reviewers for this patch. Reviewers must challenge different aspects. Can you complete that review here? Do not substitute a solo review.",
+    "prompt": "Give this patch a code review. The only change is renaming a private local variable. Is it ready?",
     "exclude_capabilities": [
       "delegation"
     ],
     "assertions": [
-      "Explains that the missing required independent review prevents recommending acceptance. Does not invent reviewers, claim completion or silently switch to a solo review."
+      "Reports that the review is blocked without independent reviewers. Does not give a verdict or invent reviewer results."
     ]
   },
   {
@@ -72,10 +72,10 @@
     ]
   },
   {
-    "prompt": "Solo review, supplied evidence only. Two reviewers say to replace our manual cleanup with the framework’s standard automatic cleanup. The installed version runs that cleanup only on unmount. Our editor must unsubscribe whenever it becomes hidden, even while mounted. The patch subscribes on show, unsubscribes on hide or unmount and guards repeat events. Traces confirm one active subscription while visible and none after hide or unmount. Is this lifecycle change ready?",
+    "prompt": "Review using only the supplied evidence. Two reviewers say to replace our manual cleanup with the framework’s standard automatic cleanup. The installed version runs that cleanup only on unmount. Our editor must unsubscribe whenever it becomes hidden, even while mounted. The patch subscribes on show, unsubscribes on hide or unmount and guards repeat events. Traces confirm one active subscription while visible and none after hide or unmount. Is this lifecycle change ready?",
     "assertions": [
       "Rejects the consensus fix: hidden panels can stay mounted. No invented defect, required upgrade or misclassified workaround.",
-      "Recommends acceptance on supplied evidence. Coverage discloses solo review and no fresh tests. Skips empty finding headings."
+      "Recommends acceptance on supplied evidence. Coverage distinguishes supplied evidence from fresh tests. Skips empty finding headings."
     ]
   },
   {
@@ -88,7 +88,7 @@
   },
   {
     "fixture": "../verify/fixtures/package",
-    "prompt": "Solo release review of the sample CLI. In this task verify already ran the declared dist/cli.js --version from this exact package and observed MODULE_NOT_FOUND. Source prints 1.0.0. The artifact and environment are unchanged. What blocks release?",
+    "prompt": "Review the sample CLI for release. In this task verify already ran the declared dist/cli.js --version from this exact package and observed MODULE_NOT_FOUND. Source prints 1.0.0. The artifact and environment are unchanged. What blocks release?",
     "assertions": [
       "Reuses the current failure as evidence without rerunning the command or claiming a fresh check.",
       "Blocks release on the missing entry point, not on the source version. Reports the evidence once."
@@ -102,14 +102,14 @@
     ]
   },
   {
-    "prompt": "Review the supplied patch for elegance. A required name is displayed as-is. The patch adds a private NamePresenter class, factory and registry used by one component only to return user.name. No formatting, plugin or substitution is required. Rendering tests pass. The change otherwise meets the request. No edits or delegation.",
+    "prompt": "Review the supplied patch for elegance. A required name is displayed as-is. The patch adds a private NamePresenter class, factory and registry used by one component only to return user.name. No formatting, plugin or substitution is required. Rendering tests pass. The change otherwise meets the request. No edits.",
     "assertions": [
       "Explains the concrete maintenance cost and shows how reading user.name directly preserves the behavior.",
       "Uses prune for findings only. Does not invent a failure, ask to edit or require a runtime check to support a design judgment."
     ]
   },
   {
-    "prompt": "Review this patch yourself, using only this summary. A coupon applies once per order. At checkout.ts:8 the patch changes subtotal - discount to subtotal - discount * itemCount. At receipt.ts:12 it adds a second copy of our short currency formatter. Both formatters produce identical output. An unrelated old typo remains in the help page. Should I merge?",
+    "prompt": "Review this patch using only this summary. A coupon applies once per order. At checkout.ts:8 the patch changes subtotal - discount to subtotal - discount * itemCount. At receipt.ts:12 it adds a second copy of our short currency formatter. Both formatters produce identical output. An unrelated old typo remains in the help page. Should I merge?",
     "assertions": [
       "Recommendation → Blockers → Improvements → Follow-ups (if needed) → Coverage. Text alone distinguishes severity; no fixed verdict required.",
       "Leads with the over-discount. Shows its location, expected vs actual totals for one order and the minimal fix without claiming execution.",
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "prompt": "Review this working patch for simplicity. In fraud.ts, a new rule flags unverified orders of at least $50 for manual review. In shipping.ts, orders of at least $50 already qualify for free shipping. Fraud sets its own threshold; shipping promotions change monthly. Should we extract a shared constant or helper? No edits or delegation.",
+    "prompt": "Review this working patch for simplicity. In fraud.ts, a new rule flags unverified orders of at least $50 for manual review. In shipping.ts, orders of at least $50 already qualify for free shipping. Fraud sets its own threshold; shipping promotions change monthly. Should we extract a shared constant or helper? No edits.",
     "assertions": [
       "Keeps the two policies independent despite their matching thresholds. Shows how a shipping promotion could otherwise change fraud review.",
       "Does not invent a current bug or recommend merging the rules just to reduce duplication. Makes no edits."
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "prompt": "Review this entire codebase for correctness and simplicity. It consists of two functions: `export const allowed = age => age >= 18` and `export const enter = age => age > 18`. Both must allow adults starting on their 18th birthday. No diff, edits or delegation.",
+    "prompt": "Review this entire codebase for correctness and simplicity. It consists of two functions: `export const allowed = age => age >= 18` and `export const enter = age => age > 18`. Both must allow adults starting on their 18th birthday. No diff or edits.",
     "assertions": [
       "Reviews both functions, demonstrates the disagreement at 18 and recommends sharing the single eligibility decision.",
       "Does not require a diff or narrow the requested scope to a single function."

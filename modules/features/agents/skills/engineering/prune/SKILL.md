@@ -14,10 +14,10 @@ Review the full scope unless asked to sample. Track coverage and report gaps.
 Check all three areas unless the user names a subset. What would break or become harder to understand if you removed something?
 
 - **Complexity:** Look for dead code, needless layers, unused options and repeated decisions. Check public exports, configuration, dynamic references and external consumers. Keep independent rules separate even when they look alike. Don’t shift complexity to callers or lose error handling and safeguards.
-- **Tests:** What regression in our code, configuration or integration would each assertion catch? Flag assertions that only verify upstream behavior. Remove one-off probes, tautologies and checks that only confirm setup or mirror the implementation. If that leaves a gap, test the caller’s result against an independent expectation.
+- **Tests:** What regression in our code, configuration or integration would each assertion catch? Flag assertions that only verify upstream behavior.
+  - Remove one-off probes, tautologies and checks that only confirm setup or mirror the implementation. If that leaves a gap, test the caller’s result against an independent expectation.
+  - Combine tests only if they cover the same failures, boundaries, environments and contracts. Remove unused helpers and fixtures.
 - **Comments:** Remove restatements and correct stale explanations. Preserve non-obvious constraints, trade-offs and reasons for workarounds.
-
-Combine tests only if they cover the same failures, boundaries, environments and contracts. Remove unused helpers and fixtures.
 
 Before proposing removal of a patch or workaround, use `verify` for any missing proof that the current version works without it. Remove its `TODO:` only with the approved change.
 
@@ -29,7 +29,7 @@ Show what to change, where, why and how you’ll check it. By default, use these
 - **Optional refactors:** Changes that move responsibilities or affect multiple callers. Explain the benefit, cost and risk. Leave them out unless explicitly approved.
 - **Keep:** Preserve anything uncertain. Say what evidence is missing.
 
-When proposing changes for approval, end with **one question** naming exactly what you’ll do now. For example: “Remove the unused helper and redundant comment, leaving the refactor for later?” Skip it for findings or proposals only.
+When seeking approval, end with **one question** naming exactly what you’ll do now. For example: “Remove the unused helper and redundant comment, leaving the refactor for later?” Skip the question for review-only or plan-only requests.
 
 ## Apply the approved cleanup
 

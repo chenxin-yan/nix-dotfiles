@@ -44,6 +44,6 @@ Research beyond existing pins when a concrete gap warrants it. Check original so
 
 - Check names, references and attribution. For a fragment change, check every caller. Inspect the rendered manifests for missing text or unresolved placeholders. Run affected cases in `tests/<name>/` against the rendered library with its helpers, using the authoring skill’s testing guide.
 - For standing instructions, run `tests/instructions/<name>/usability.json` with the instructions loaded and no skill preselected.
-- When the personal catalog changes, check the names and by-name labels in `ask-cyan` against the manifests. Verify shared references in both the checkout and the flat installation.
+- When the personal catalog changes, check the names and by-name labels in `ask-cyan` against the manifests. Check relative links in both the checkout and the flat installation.
 - Make new sources visible to the Git-backed flake before evaluating Home Manager.
 - For wiring changes, check flat installation, collisions with packages or plugins, and global links from an unrelated directory. Report what was verified without activating the host.

@@ -5,7 +5,7 @@ description: Use when the user wants to turn an idea, discussion or partial draf
 
 # Specify
 
-State what must be true for the work to count as complete. Start from the request. Account for any settled decisions and relevant existing behavior. Keep proposals separate from agreements.
+State what must be true for the work to count as complete. Account for settled decisions and relevant existing behavior. Keep proposals separate from agreements.
 
 - Name the problem, who it affects and the outcome they need. Say what’s included and what isn’t.
 - For each acceptance criterion, say what to observe and where. Cover relevant limits, edge cases and failures. Specify how to build it only when required.
