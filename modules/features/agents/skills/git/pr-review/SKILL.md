@@ -19,7 +19,7 @@ Check all pages of threads. Raise each issue once on the PR that needs the fix. 
 
 - **Location:** Choose the correct file, diff side and lines. Use the summary if no line fits.
 - **Content:** Give the trigger, impact and fix for one issue. Distinguish blockers, questions and suggestions. Discuss the code, not the author.
-- **Proof:** Reuse the review’s evidence. Use `verify` for remaining gaps.
+- **Proof:** When an example makes a finding easier to judge, show it with the finding and include it in the draft comment. Keep the comment understandable without opening an attachment.
 - **Suggestions:** Put only exact replacement lines for verified, standalone edits in a `suggestion` fence. Explain why outside it. Use prose for coordinated changes or open questions.
 
 Start each formal review summary with a short attribution. Omit it from inline comments and replies.

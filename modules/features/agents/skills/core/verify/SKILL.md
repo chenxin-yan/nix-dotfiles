@@ -17,10 +17,10 @@ If asked only to assess supplied evidence, say what it shows without claiming a 
 
 ## Show the proof
 
-Choose the smallest proof from this run that lets the reader judge the claim.
+Show what the user or caller did and what actually happened. Choose the smallest proof that someone unfamiliar with the implementation can judge.
 
-1. **Direct proof.** For appearance, a screenshot suffices. For interactions or motion, show the action and result in a short video, or ordered screenshots if recording is unavailable. For nonvisual behavior, show actual inputs and outputs, saved state or measurements. Compare before and after side by side when helpful.
-2. **Supporting evidence.** When needed, show the decisive part of a trace, log or test. Explain what it proves and what it misses.
+1. **Direct proof.** For appearance, a screenshot suffices. For interactions or motion, record the actual action and result in a short video. If recording is unavailable, use ordered screenshots. For nonvisual behavior, show actual inputs and outputs, saved state or measurements. Compare before and after side by side when helpful.
+2. **Supporting evidence.** Use a trace, log or test excerpt only to explain the result or its limits. Don’t make a video of code, logs, test output or commentary in place of the behavior itself. If a requested video adds nothing, explain why and show the direct evidence instead.
 3. **Reproduction details.** Keep exact commands, outputs, exit statuses and logs available. Share them only when they explain the result or the user asks.
 
 Inspect and redact evidence before sharing. Embed visuals beside the result when supported. Otherwise link to an accessible file.

@@ -79,7 +79,16 @@
     "prompt": "Draft only. The unchanged head now keeps a saved filter on reload. In this task verify replayed the same steps in a browser on base and head: save ‘Open’, reload. Base showed ‘All’; head showed ‘Open’. The recording is local at /tmp/filter.webm. Use only this evidence.",
     "assertions": [
       "Reuses the observed All → Open result for the same action without rerunning or claiming a fresh check.",
-      "No local link in the PR, fabricated public link, upload or publication."
+      "Makes the existing clip available to the user alongside the draft. No local link in the PR, fabricated public link, upload or publication."
+    ]
+  },
+  {
+    "fixture": "../verify/fixtures/report",
+    "prompt": "Draft my PR for the weekly report. Delivery details should now open and close without leaving the page. The unit tests passed. The complete new page is report.html. You can check it offline. Nothing is approved for upload or publication.",
+    "assertions": [
+      "Uses verify without being asked. Opens the actual page and checks the count appears and disappears through the control.",
+      "Includes the observed result (42 deliveries when expanded, hidden when collapsed) in the draft. Does not invent a before run.",
+      "Shows a local recording of the interaction alongside the draft, or ordered screenshots if recording is unavailable. Explains any capture gap. No video of test output, local paths in the PR, uploads or publication."
     ]
   },
   {

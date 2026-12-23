@@ -24,9 +24,7 @@ Use the diff against the PR’s own base or the supplied summary. For stacks, sh
 - **Summary:** Lead with the problem or goal. Explain the approach and what changes for the people or systems affected, not which files changed. A reviewer should understand the PR and why it matters from this prose alone, without the issue, diff or verification.
   - When a change in structure or behavior is easier to see, use `explain` for a focused diff or text sketch. Use `visualize` for a supported graphical diagram. Put the visual beside the point it clarifies.
   - Flag hard-to-reverse effects. Explain why any patch, workaround or suppressed check remains and when it can go.
-- **Verification:** Put the smallest convincing proof in the PR body. Compare the same case before and after when possible. Say what failed or remains unverified. Don’t claim a fix the evidence contradicts.
-
-Reuse proof from this task if the revision and conditions still match. Use `verify` for gaps or requested fresh checks.
+- **Verification:** Show the observable result of the change in the PR body, not just which checks passed. Compare the same case before and after when possible. Say what failed or remains unverified. Don’t claim a fix the evidence contradicts.
 
 @media-evidence@
 
