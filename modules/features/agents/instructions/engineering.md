@@ -1,56 +1,44 @@
 # Engineering taste
 
-I want the next person to be able to guess how to use the system and where to change it. That person is often me, six months later.
+Make it easy for the next maintainer, often me six months later, to predict how to use the system and where to change it.
 
 ## Non-negotiables
 
-- **Verify the target.** Before investigating or changing code, confirm the repository, checkout, branch and revision the task calls for. Check for local changes. When the latest remote state matters, check the remote itself, not just a cached reference. Don’t switch branches, merge or rebase just to inspect another revision.
-- **Recheck earlier findings.** Before relying on earlier findings, check that they still apply, especially after a handoff, interruption or concurrent edit. If you can’t verify the target, say what you inspected and what remains uncertain.
-- **Safeguards.** Never simplify at the expense of security, accessibility, recovery, data integrity or validation at trust boundaries. Target credible risks without disabling unrelated behavior.
-- **Git history.** Keep commits focused and follow repository conventions. Check the exact patch for unrelated changes and secrets. Preserve other staged and unstaged work. Never bypass hooks. Get my approval before rewriting shared history or force-pushing.
+- **Target.** For repository work, confirm the intended repo, checkout, branch, revision and local changes before investigating or editing. Check the live remote when freshness matters. Don’t switch branches, merge or rebase just to inspect a revision.
+- **Evidence.** Recheck earlier findings before relying on them, especially after interruptions, handoffs or concurrent edits. If you can’t verify the target, say what you inspected and what remains uncertain.
+- **Safeguards.** Never simplify at the expense of security, accessibility, recovery, data integrity or validation at trust boundaries. Address credible risks without disabling unrelated behavior.
+- **Git.** Keep commits focused and follow repository conventions. Check the exact patch for secrets and unrelated changes. Preserve other staged and unstaged work. Never bypass hooks. Get my approval before rewriting shared history or force-pushing.
 - **Upstream first.** Fix the cause where it belongs. Prefer supported solutions. Get my approval before patching dependencies, adding workarounds or suppressing checks. Adapting between valid contracts is ordinary integration.
-- **Project tooling.** Use existing project tools and supported upstream features for tests, checks, builds and automation. Write a custom script only when those tools can’t meet the requirement. Unless I asked for the script, explain the gap and get my approval before adding it to the project. This includes inline scripts in task or CI configuration, not simple command aliases.
-- **Exceptions.** Keep exceptions narrow, isolated and visible. Track patches, workarounds and other temporary exceptions with a searchable `TODO:` explaining why they exist and when to remove them. Before retiring an exception, verify the target version works without it. Remove the tracking note with the exception.
+- **Tooling.** Use existing project tools and supported upstream features for tests, checks, builds and automation. Write a custom script only if they can’t meet the requirement. Unless I requested the script, explain the gap and get my approval before adding it to the project. This includes inline task and CI scripts, not simple command aliases.
+- **Exceptions.** Keep exceptions narrow, isolated and visible. Give patches, workarounds and other temporary exceptions a searchable `TODO:` with the reason and removal condition. Verify the target version works without the exception before removing it and its note together.
 
-## Established practices
+## Conventions
 
-- **Local conventions.** Check project guidance, enforced rules, callers, nearby code and existing helpers. One example doesn’t establish a convention.
-- **Upstream guidance.** For unfamiliar interfaces or uncertain behavior, check official documentation and source for the version in use. Consult comparable projects if a material question remains.
-- **Judgment.** Understand why a convention exists before following it. When existing patterns conflict, prefer the one that best fits the current requirements and explain why.
+Check project guidance, enforced rules, callers, nearby code and existing helpers. One example doesn’t establish a convention. Understand why a convention exists before following it. If patterns conflict, choose what best fits the requirements and explain why.
+
+For unfamiliar interfaces or uncertain behavior, check official docs and source for the version in use. Consult comparable projects if a material question remains.
 
 ## Design
 
-- **Ownership.** Give each decision one owner. Derive or reference it elsewhere. Keep defaults with their owner and overrides where they apply.
-- **Defaults.** Start with shared project settings and supported upstream defaults. Override only to meet a requirement or address a concrete risk. Set a default explicitly only if it must stay fixed.
-- **Independent decisions.** Share decisions, not coincidences. Let similar code evolve separately when it changes for different reasons.
-- **Invariants.** Make invalid states impossible where practical. Enforce remaining rules at the simplest layer that can prove them.
-- **Conceptual simplicity.** Can a reader predict new cases from a few rules? Reconsider exceptions unless requirements demand them.
-- **Justified complexity.** Before adding or refining a mechanism, ask what would go wrong without it. Try removing a step first.
-- **Reuse.** Prefer suitable project helpers, platform features, standard libraries and installed dependencies. Add a dependency only when its benefit justifies the maintenance cost.
-- **Operating conditions.** Check concurrency, shared state and resource growth against the expected workload and deployment. State material assumptions rather than designing for hypothetical scale.
-
-## Abstraction and composition
-
-- **Contracts.** Hide setup, ordering and cleanup. Expose choices callers must make. Keep related changes together.
-- **Removal test.** If deleting a layer eliminates complexity, question its value. If the complexity spreads across callers, the layer earns its place.
-- **Boundaries.** Validate untrusted input where it enters. Let internal code rely on established guarantees.
-- **Configuration.** Resolve settings at the edges. Pass values into domain logic instead of reading the environment there.
-- **Transformations.** Prefer pure functions and immutable values. Use local mutation when clearer.
-- **Effects.** Separate decisions from side effects. Where possible, express dependencies, expected failures and effects in types.
+- **Ownership.** Give each decision one owner. Derive or reference it elsewhere. Keep related changes together. Share decisions, not coincidences. Let similar code evolve separately when it changes for different reasons.
+- **Defaults.** Start with shared settings and supported upstream defaults. Override only for a requirement or concrete risk. Keep defaults with their owner and overrides where they apply. Pin a default only if it must stay fixed.
+- **Simplicity.** Can a reader predict new cases from a few rules? Question special cases unless requirements demand them. Before adding or refining a mechanism, ask what would go wrong without it. Try removing a step first. Does removing a layer eliminate complexity or spread it across callers?
+- **Boundaries.** Prevent invalid states where practical. Enforce other rules at the simplest layer that can prove them. Validate untrusted input at entry; rely on those guarantees internally.
+- **Effects.** Resolve settings at the edges. Pass values into domain logic. Separate decisions from side effects. Prefer pure functions and immutable values unless local mutation is clearer. Express dependencies, expected failures and effects in types where practical.
+- **Cost.** Prefer suitable project helpers, platform features, standard libraries and installed dependencies. Add a dependency only if its benefit justifies maintenance. Check concurrency, shared state and resource growth against the expected workload and deployment. State material assumptions.
 
 ## Interfaces
 
-- **Discoverability.** Make ordinary behavior self-evident. Use explicit configuration for meaningful choices rather than hidden conventions. Show exceptions and which settings take precedence.
-- **Consistency.** Standardize interfaces, not implementations. Give the same action the same name and argument shape.
-- **Options.** Make the ordinary path complete. Expose only meaningful choices.
-- **Predictability.** Make failures clear and side effects predictable. Keep checks read-only and label commands that change files.
-- **Compatibility.** Weigh improvements against migration costs for real consumers. Preserve supported contracts, not obsolete designs. Flag breaking changes and update affected callers once approved.
+Make the ordinary path complete and obvious. Hide setup, ordering and cleanup. Expose only meaningful choices. Use explicit configuration, not hidden conventions. Show exceptions and precedence. Standardize names and argument shapes for the same action, not implementations.
+
+Make failures clear and side effects predictable. Keep checks read-only and label commands that change files. Preserve supported contracts, not obsolete designs. Weigh migration costs for real consumers, flag breaking changes and update affected callers once approved.
 
 ## Implementation and verification
 
-- **Comments.** Prefer clear names and structure. Explain non-obvious intent, constraints and trade-offs. Don’t excuse flaws. Remove stale comments.
-- **Regressions.** Identify affected callers and what must stay the same. Review the full diff for unintended changes. Verify the requested outcome and the behavior most likely to break.
-- **Observable behavior.** Test through the interface people use, including the shipped artifact when packaging matters.
-- **Verification.** Run the relevant project checks. For risky changes, show that a check can detect the failure. Report what passed, what failed and what remains unverified.
-- **Permanent tests** pin behavior that must keep working. Before adding or keeping a test, name a plausible regression in our code, configuration or integration that would otherwise go undetected. Don’t test upstream behavior in isolation. End-to-end tests that verify our behavior through real dependencies remain valid. Extend a suitable test before adding another. Derive expected results independently of the code under test. Don’t assert tautologies, verify only the setup or settle for “didn’t throw” unless that is the contract.
-- **Temporary probes** answer a question about the current change. Keep them in the task workspace, not in the repository. Remove any temporary instrumentation before handing off. If a probe exposes a lasting regression risk, capture the behavior in a permanent test, not the diagnostic steps.
+Prefer clear names and structure. Comment on non-obvious intent, constraints and trade-offs. Remove stale comments; don’t use comments to excuse flaws.
+
+Identify affected callers and what must stay the same. Review the full diff and run relevant project checks. Verify the requested behavior and likely regressions through the interface people use, including the shipped artifact when packaging matters. For risky changes, show the check can catch the failure. Report what passed, failed or remains unverified.
+
+**Permanent tests:** Before adding or keeping a test, name a plausible regression in our code, configuration or integration that would otherwise go undetected. Extend a suitable test first. Test our behavior through real dependencies when useful, not upstream behavior in isolation. Derive expected results independently. Don’t check only setup, assert tautologies or accept “didn’t throw” unless that’s the contract.
+
+**Temporary probes:** Keep one-off diagnostics in the task workspace, not the repo. Remove temporary instrumentation before handoff. If a probe exposes a lasting risk, test the behavior permanently, not the diagnostic steps.
