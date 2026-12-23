@@ -113,6 +113,13 @@
         # doesn't survive the rollback (black screen, niri crashes). Plain
         # power-off skips that check; nothing needs to wake the laptop from S4.
         systemd.sleep.settings.Sleep.HibernateMode = "shutdown";
+
+        # The internal display stutters after resume with VRR, and amdgpu
+        # times out changing Panel Replay state. Keep VRR and disable Replay.
+        # TODO: remove once resume is smooth with Replay enabled on this panel.
+        # https://gitlab.freedesktop.org/drm/amd/-/work_items/6225
+        hardware.amdgpu.dcDebugMask.disableReplay = true;
+
         # Ryzen AI 300 support keeps improving upstream; Framework recommends the latest kernel.
         boot.kernelPackages = pkgs.linuxPackages_latest;
 
