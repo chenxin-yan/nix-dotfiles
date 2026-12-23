@@ -36,6 +36,8 @@ Both x86 hosts declare a 1 GiB EFI partition and a swapfile on ext4. Use unique 
 
 ### Prepare
 
+On minipc, disable Secure Boot in the firmware and leave it off after installation. This configuration doesn't sign the boot files.
+
 On Framework, temporarily turn off **Enforce Secure Boot** for the trusted installer and [unsigned first boot](https://github.com/nix-community/lanzaboote/blob/v1.2.0/docs/explanation/automatic-provisioning.md). This alone doesn't put the firmware in Setup Mode.
 
 Boot a trusted NixOS USB in UEFI mode and connect to the network. Open a root shell with `sudo -i`. If Git or `jq` is missing, run `nix-shell -p git jq`. Stay in this Bash session through password setup.
