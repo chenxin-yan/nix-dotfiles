@@ -36,7 +36,7 @@ Read [Stage a private review](references/staging.md) before staging or checking 
 
 ## Report
 
-Assume the user hasn’t read the diff or worked with the affected code. Briefly explain what each PR changes and how it works. Make each finding understandable without opening the diff or draft: explain what the code should do, what triggers the problem, why it matters and how to fix it. Use a small example when it helps. Keep inline comments concise.
+Make each finding understandable without opening the diff or draft. Explain the relevant behavior, what triggers the problem, why it matters and how to fix it. Use a small example when helpful.
 
 By default, use `## PR #<number>` for each requested PR. Link the heading when possible. Combine reviewer results under these bold labels in order:
 
