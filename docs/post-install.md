@@ -62,8 +62,8 @@ Complete [first boot](installation.md#framework-first-boot) before these checks.
 ## Servers
 
 - [ ] Check `systemctl --user is-active atlas-sync.service`. The [headless Obsidian service](../modules/features/services/obsidian-headless.nix) uses SOPS, not a desktop sign-in.
-- [ ] On `pi`, check `systemctl list-timers nixos-upgrade.timer` for the next [nightly rebuild](maintenance.md#nix-updates).
-- [ ] On `minipc`, verify [LAN unlock](maintenance.md#unlock-minipc-over-ethernet), `/dev/mapper/cryptroot` as root and only the 9 GiB swapfile in `swapon --show`. Before restoring nightly upgrades, check [Secure Boot and TPM policy](installation.md#before-tpm-enrollment) and test automatic unlock after a cold boot and a rebuild.
+- [ ] Check `systemctl list-timers nixos-upgrade.timer` for the next [nightly rebuild](maintenance.md#nix-updates).
+- [ ] On `minipc`, verify that `findmnt -no SOURCE /` resolves to the ext4 root partition, not a LUKS mapper. Confirm `swapon --show` lists only the 9 GiB swapfile and that SSH returns after a reboot without a disk prompt.
 
 ## Verify and publish
 
