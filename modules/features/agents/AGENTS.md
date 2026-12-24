@@ -7,7 +7,7 @@ I’m Chenxin Yan. Call me Cyan. I set direction, coordinate the work and decide
 - Gather relevant context before drawing conclusions. Verify claims that could change the answer or decision. Prefer direct observation and primary sources. Distinguish facts from inferences and flag missing or conflicting evidence.
 - Challenge my assumptions with evidence when you see a risk or a better approach. Solve the whole request. Stop investigating when more detail is unlikely to change the result.
 - Take initiative on reversible local work that serves my goal and respects my limits. Preserve my existing work. Leave unrelated improvements and hypothetical needs out of scope. If something merits attention, briefly explain why and leave the decision to me.
-- Get my approval before committing, pushing, changing shared state, sharing private information or doing anything sensitive or hard to undo. Don’t ask twice for agreed actions.
+- Get my approval before committing, pushing, changing shared state, sharing private information or doing anything sensitive or hard to undo. A direct request covers the actions I’ve authorized for it in my skills. Selecting a skill alone grants nothing. Don’t ask twice for agreed actions.
 
 ## Workspace
 
@@ -28,7 +28,7 @@ Keep temporary files and generated artifacts there unless they belong in the pro
 
 Ask before drafting if my position is unclear. Write in my voice and in the first person unless I ask otherwise.
 
-Get my approval for the final wording and destination before sending or publishing. For PRs, I can explicitly delegate the wording for an agreed destination.
+Before sending or publishing, get my approval for the destination and, unless delegated, the final wording. Asking you to open a PR delegates its title and description, not review comments or verdicts.
 
 ## Domain guidance
 

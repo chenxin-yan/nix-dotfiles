@@ -5,7 +5,12 @@ description: Use when the user wants reviewer feedback on a pull request or stac
 
 # Review a pull request
 
-Prepare an editable review. For read-only or draft-only requests, stop after reporting.
+Stop at the requested result. Read-only permits requested drafts in chat, not changes on the host.
+
+- **Review** (default): Report findings and a recommendation.
+- **Draft comments:** Include the exact proposed text in chat.
+- **Stage privately:** On explicit request, save and confirm a pending review as the intended reviewer. Don’t submit.
+- **Submit:** Get approval for the exact review and verdict before posting. Staging is not required or implied.
 
 ## Review the requested PRs
 
@@ -13,9 +18,9 @@ Inspect the full stack bottom-up: each PR’s purpose, base, head, diff and disc
 
 Use `code-review` for each requested PR with its own independent reviewers. Pass the stack context, requirements and revisions. Run one parallel batch where supported. Reviewers never post. If required reviewers are missing, mark that PR blocked.
 
-## Write comments
-
 Check all pages of threads. Raise each issue once on the PR that needs the fix. Flag inherited risks without commenting elsewhere. Suggest splitting unrelated additions; don’t block on unrelated discoveries.
+
+## Prepare requested comments
 
 - **Location:** Choose the correct file, diff side and lines. Use the summary if no line fits.
 - **Content:** Give the trigger, impact and fix for one issue. Distinguish blockers, questions and suggestions. Discuss the code, not the author.
@@ -26,11 +31,7 @@ Start each formal review summary with a short attribution. Omit it from inline c
 
 @attribution@
 
-## Prepare the draft
-
-For read-only requests, report findings only. Keep all drafts local unless authorized to stage them as the intended reviewer.
-
-Read [Stage a private review](references/staging.md) before staging or checking a pending review, including plans and dry runs. Staging never authorizes submission.
+Read [Stage a private review](references/staging.md) before staging or checking a pending review, including plans and dry runs. If private staging is unavailable, keep the draft local.
 
 @media-evidence@
 
@@ -45,10 +46,8 @@ By default, use `## PR #<number>` for each requested PR. Link the heading when p
 - **Pending comments:** Distinguish staged feedback from local drafts. Show or link the exact summary and inline comments so the user can edit them. Don’t repeat findings. Omit if neither exists.
 - **Status:** Reviewed revisions and what was staged, skipped or blocked.
 
-## Ask before posting
+## Submit only when requested
 
-End with one question naming each ready PR, the draft and the proposed verdict. For example: “Post the summary and six inline comments on #42 as **Request changes**, or would you like edits first?”
-
-Wait for explicit approval. “Post it” authorizes the stated verdict. Edits alone don’t authorize submission. Show revisions and ask again unless the user authorized posting those exact edits.
+If the user requested submission but hasn’t approved the final review, show the exact text and ask once, naming each ready PR and proposed verdict. “Post it” after seeing the draft and verdict is enough. Edits alone aren’t approval.
 
 Before posting, reread the draft with the user’s edits and recheck the head, threads and pending reviews. If the head moved since review or the draft changed after approval, reassess and ask again. Submit once as the intended reviewer, reusing the matching pending review. Verify the verdict, summary and comments before linking the review or retrying.

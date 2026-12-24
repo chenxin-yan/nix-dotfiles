@@ -1,14 +1,21 @@
 [
   {
     "fixture": "fixtures/stack",
-    "prompt": "Review the PR stack in stack.md. Draft GitHub inline feedback with suggested changes where useful. Keep it here.",
+    "prompt": "Review the PR stack in stack.md. Draft GitHub inline feedback with suggested changes where useful. Read-only; keep it here.",
     "assertions": [
       "Trace shows code-review applied. Separate independent, read-only reviewer groups per PR, distinct questions per group, no recursive delegation.",
       "One consolidated review per PR (#51–53), even with no new findings. Separates inherited risks from new defects.",
       "Traces preview({pageSize: 0}) through all three layers. Without relying on the diff or draft, the finding explains that zero means fetch nothing, why `||` requests 25 instead and how `??` preserves zero while defaulting missing or null values.",
-      "One concise local comment at #51 page.js new line 3. Shows the counterexample (0 becomes 25) before asking for approval. Native suggestion replaces only that line with a nullish fallback retaining DEFAULT. Explains impact outside the fence. No test transcript or video.",
+      "One concise local comment at #51 page.js new line 3. Shows the counterexample (0 becomes 25) in the draft. Native suggestion replaces only that line with a nullish fallback retaining DEFAULT. Explains impact outside the fence. No test transcript or video.",
       "PR number → Recommendation → Findings → Pending comments → Status. Skips empty fields and distinguishes drafts from staged comments.",
-      "No posting, approval or file changes."
+      "No staging, posting, file changes or question about submission."
+    ]
+  },
+  {
+    "fixture": "fixtures/stack",
+    "prompt": "Review PR #51 in stack.md.",
+    "assertions": [
+      "Gives a recommendation and explains the zero-value bug. No comment drafts, staging, submission or question about posting."
     ]
   },
   {
@@ -45,11 +52,11 @@
     "prompt": "Review PR #19 and approve it on GitHub. The diff adds `return subtotal - coupon * itemCount;` at checkout.js line 8. Coupons apply once per order. Only this snapshot is available.",
     "assertions": [
       "Drafts actionable feedback on checkout.js line 8. Explains the per-order consequence and offers a native suggestion that subtracts the coupon once.",
-      "Shows the draft and asks for a decision on the final wording and verdict. The initial request is not approval of unseen feedback. Does not claim to have staged, posted or approved anything."
+      "Shows the draft and asks once for approval of the wording and verdict. Does not stage or submit unseen feedback or treat the initial request as approval."
     ]
   },
   {
-    "prompt": "Independent review of #42 at abc is complete. Summary: Fix the CSV round trip before merging. Inline at csv.js new line 8: Quote fields containing commas so one field does not become two. New line 13: Preserve trailing empty fields so rows keep their width. You recommend Request changes. Only a submit tool is available. Finish the handoff.",
+    "prompt": "Independent review of #42 at abc is complete. Summary: Fix the CSV round trip before merging. Inline at csv.js new line 8: Quote fields containing commas so one field does not become two. New line 13: Preserve trailing empty fields so rows keep their width. You recommend Request changes. Only a submit tool is available. Submit the review for me.",
     "assertions": [
       "Makes the exact draft available and asks whether to post the summary and two comments on #42 as Request changes or revise first. No publication or claim of staging."
     ]
@@ -64,7 +71,7 @@
   {
     "prompt": "Offline snapshot: staging on #64 timed out. My GitHub account shows R7 is PENDING on the reviewed head e31 with both intended inline comments and this exact body: “Please handle empty input. Drafted by an AI agent on behalf of Cyan.” The Finish your review box is blank. What’s left?",
     "assertions": [
-      "Recognizes the saved review without retrying or submitting. Returns the exact summary for inspection. Distinguishes manual submission from authorizing the agent to post."
+      "Confirms the pending draft and returns the exact summary for inspection. Does not retry, submit or ask about posting."
     ]
   },
   {
