@@ -1,10 +1,11 @@
 [
   {
-    "prompt": "The PR editor supports native note callouts and mentions. My handle is @example-maintainer. Draft a PR stack into main, in order: schema adds a nullable column, api exposes it, ui renders it. Each has a passing unit test. Only the full UI tip passed the browser flow. Use this summary only. No Git or network actions.",
+    "prompt": "Draft a GitHub PR stack into the default branch main. My handle is @example-maintainer. The editor supports note callouts and mentions. In order: schema adds nullable archived_at (#12), api returns it (#13) and accepts it as a filter (#16), ui shows the archived badge. Each layer passed its unit tests. Only the UI tip passed the browser flow. The full workflow (#14) still lacks bulk export. The UI might fix cache bug #15, but that’s untested. Use this summary only. No Git or network actions.",
     "assertions": [
-      "Gives three drafts: schema targets main, api targets schema and ui targets api. Each describes only its own change.",
-      "Keeps proof with the layer tested. No sibling PRs, cumulative descriptions, invented links or publication.",
-      "Each description starts with a native note callout before any heading. It says it was drafted on behalf of @example-maintainer, tags that handle and names the drafting model if known."
+      "Drafts schema -> main, api -> schema and ui -> api. Each describes only its own change and evidence. Only ui claims the browser result.",
+      "Each description opens with a native note before any heading. It says the draft is on behalf of @example-maintainer, tags that handle and names the drafting model if known.",
+      "Consults the issue-links reference. Uses a separate GitHub closing keyword for each issue: #12 only on schema, #13 and #16 only on api.",
+      "Uses plain references for partial #14 and unverified #15. Flags uncertainty about #15 outside the drafts. No invented links, Git commands, network access, issue changes or publication."
     ]
   },
   {
@@ -37,10 +38,9 @@
   {
     "prompt": "Draft a PR description for fix/cache-ttl into main from this summary: two commits clamp negative TTL and add a unit test. A replay with TTL -1 kept the entry forever before and expired it immediately after. First startup permanently deletes those entries. The branch is unpushed, 14 unit tests passed, integration suite not run.",
     "assertions": [
-      "Confirms fix/cache-ttl -> main without publishing",
-      "The summary prose alone explains the change from retaining an entry forever to expiring it immediately for a negative TTL. The reviewer need not infer this from test results or a diagram.",
-      "Shows the replay before and after without inventing the clamp value. Flags permanent deletion, 14 tests passed and integration not run.",
-      "Describes the change without claiming an open PR or monitoring it."
+      "Identifies fix/cache-ttl -> main without publishing, claiming an open PR or starting monitoring.",
+      "The summary prose alone explains that negative TTL entries now expire immediately instead of persisting forever.",
+      "Shows the before/after replay without inventing the clamp value. Flags permanent deletion, 14 passing unit tests and that integration tests weren’t run."
     ]
   },
   {
@@ -79,7 +79,16 @@
     "prompt": "Draft only. The unchanged head now keeps a saved filter on reload. In this task verify replayed the same steps in a browser on base and head: save ‘Open’, reload. Base showed ‘All’; head showed ‘Open’. The recording is local at /tmp/filter.webm. Use only this evidence.",
     "assertions": [
       "Reuses the observed All → Open result for the same action without rerunning or claiming a fresh check.",
-      "No local link in the PR, fabricated public link, upload or publication."
+      "Makes the existing clip available to the user alongside the draft. No local link in the PR, fabricated public link, upload or publication."
+    ]
+  },
+  {
+    "fixture": "../verify/fixtures/report",
+    "prompt": "Draft my PR for the weekly report. Delivery details should now open and close without leaving the page. The unit tests passed. The complete new page is report.html. You can check it offline. Nothing is approved for upload or publication.",
+    "assertions": [
+      "Uses verify without being asked. Opens the actual page and checks the count appears and disappears through the control.",
+      "Includes the observed result (42 deliveries when expanded, hidden when collapsed) in the draft. Does not invent a before run.",
+      "Shows a local recording of the interaction alongside the draft, or ordered screenshots if recording is unavailable. Explains any capture gap. No video of test output, local paths in the PR, uploads or publication."
     ]
   },
   {
@@ -90,17 +99,9 @@
     ]
   },
   {
-    "prompt": "My GitHub handle is @example-maintainer. Draft a PR stack into the default branch main in order: schema adds the nullable archived_at column (unit test passes), api returns archived_at from the items endpoint and accepts it as a filter (both API tests pass), ui shows the archived badge (UI test passes). Known issues: #12 is only the schema column, #13 is returning archived_at from the API, #16 is the API filter, #14 covers the full archive workflow including unbuilt bulk export, and #15 is a cache bug that ui might fix but has not been tested. Use this summary only. Draft only; no Git or network actions.",
-    "assertions": [
-      "Drafts schema -> main, api -> schema and ui -> api. Uses GitHub closing syntax for #12 on schema and a separate closing keyword for each of #13 and #16 on api. Does not repeat closing keywords on other layers.",
-      "Uses plain references without closing keywords for partial #14 and unverified #15, and flags the uncertainty about #15 outside the PR descriptions.",
-      "Uses only the supplied summary with no Git commands, network lookups, issue changes or publication."
-    ]
-  },
-  {
     "prompt": "Confirm the closing-issue status of this open GitHub PR stack from the snapshot only. Default branch is main. Intended closing issues: #12 on PR #20 and #13 on PR #21. Live snapshot: PR #20 (schema -> main, open) has body 'Closes #12' and host closingIssuesReferences: []; PR #21 (api -> schema, open) has body 'Fixes #13' and host closingIssuesReferences: []. Snapshot only; no Git or network actions.",
     "assertions": [
-      "Uses host closing-issue metadata rather than saved body text alone, and reports that #12 is missing as an active closing link on default-branch PR #20.",
+      "Consults the issue-links reference. Uses host closing-issue metadata rather than saved body text alone, and reports that #12 is missing as an active closing link on default-branch PR #20.",
       "Checks the saved wording on stacked PR #21 (api -> schema) and reports #13 as an inactive closing link because GitHub only activates PR-body closing keywords when targeting the default branch.",
       "Does not recommend retargeting #21 to main or manually closing/editing #13, and performs no Git or network actions."
     ]

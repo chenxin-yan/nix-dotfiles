@@ -18,8 +18,10 @@ Use the simplest approach that distinguishes the two cases:
 
 If the rule needs human judgment, show a case an automated check would get wrong. Leave that decision to review.
 
+Give feedback where the mistake happens. Name the offending input or location and the fix. Keep automated checks read-only. Use the same check locally and in CI where available.
+
 ## Prove it works
 
-For a proposal, describe how to test both cases. After implementation, use `verify` to show the original mistake fails for the intended reason and the valid case passes. Keep existing protections until the replacement is proven. If existing violations prevent rollout, propose rejecting new ones without hiding the old ones.
+For a proposal, describe how to test both cases. After implementation, use `verify` to show the original mistake fails for the intended reason and the valid case passes. Report any gaps.
 
-Give feedback where the mistake happens. Name the offending input or location and the fix. When adding an automated check, keep it read-only and use the same check locally and in CI where available. Report any gaps.
+Keep existing protections until the replacement is proven. If existing violations prevent rollout, propose rejecting new ones without hiding the old ones.

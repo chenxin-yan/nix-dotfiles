@@ -5,7 +5,7 @@ description: Use when the user wants to find available updates, assess compatibi
 
 # Upgrade
 
-Use an isolated copy for trials. Leave project files untouched until the user approves a plan. On resume, skip completed work. If only verification remains, go to step 4.
+Use an isolated copy for trials. Leave project files untouched until the user approves a plan. Skip completed steps on resume. If only verification remains, go to step 4.
 
 ## 1. Find available updates
 
@@ -19,7 +19,7 @@ Distinguish local customizations from temporary fixes. A closed issue doesn’t 
 
 ## 3. Report findings or propose a plan
 
-For approved work, go to step 4. If there are no updates, say so without a table and stop. By default, use these `##` headings in order for assessments and proposals:
+Skip this report for approved work. If there are no updates, say so without a table and stop. By default, use these `##` headings in order for assessments and proposals:
 
 - **Updates:** Use the exact table header `| Item | Version | Action | Evidence |`. Show current → target in each version cell. Group dependent updates and cite sources.
   - **Adopt** — recommend now.
@@ -28,7 +28,7 @@ For approved work, go to step 4. If there are no updates, say so without a table
 - **Risks:** Flag breaking changes, required migrations and gaps in verification. Omit this section if none apply.
 - **Plan:** Omit for assessments. For changes that need approval, state what to change, how to verify it and which checks are blocked. Ask once: **Approve this plan?**
 
-Stop after an assessment or while waiting for approval. Apply only approved changes.
+Stop after an assessment or while waiting for approval.
 
 ## 4. Apply and verify
 

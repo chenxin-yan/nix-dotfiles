@@ -5,33 +5,27 @@ description: Use when the user wants a general code review, a readiness verdict 
 
 # Code review
 
-Is the implementation correct, safe and as simple as it can be without losing guarantees? Give one assessment. Don’t edit, publish or merge.
-
-## Assess the implementation
-
-Confirm the scope, requirements and target. For a change, check the base, head and local edits. Flag missing work and unrelated additions, not safeguards needed to meet the request. A review doesn’t require a diff.
-
-For a full review, consider all three questions. Match the depth to the risk and respect narrower requests.
-
-- **Is it correct?** Use `review` to find contract violations, safety problems and regressions.
-- **Is it well designed?** Use `audit` to identify structural risks, recurring failures and unjustified workarounds within scope.
-- **Is it necessary?** Use `prune` for findings only: what code, tests or comments could go without losing guarantees? Don’t ask to apply changes.
-
-Check project standards and idioms for the installed version. A preference alone isn’t a defect.
+Give one read-only assessment. Don’t edit, publish or merge.
 
 ## Coordinate the review
 
-For a solo request or as an assigned reviewer, review directly without delegating. Otherwise, a code review request authorizes independent, read-only reviewers. Use `swarm` to run them in parallel.
+If assigned as a reviewer, return findings, evidence and gaps without delegating further.
 
-Give reviewers the same target and requirements. Assign distinct questions by risk, not one worker per skill. Collect findings before sharing conclusions.
+A code review request authorizes and requires independent reviewers. Use `swarm` for parallel, read-only reviews of the same target and requirements. Divide questions by risk. Together, reviewers must apply all three skills within the requested scope:
 
-If delegation is unavailable, disclose the limitation and review solo unless independent review is required. In that case, report the blocker instead of giving a solo verdict.
+- `review` for correctness, safety and regressions.
+- `audit` for structural risks, recurring failures and unjustified workarounds.
+- `prune` for unnecessary complexity, tests or comments. Findings only; don’t ask to apply changes.
+
+If a required reviewer or review area is missing, report the blocker instead of giving a verdict.
+
+A review doesn’t require a diff. For changes, check the base, head and local edits. Flag omissions and unrelated additions, not necessary safeguards. Check project standards and idioms for the installed version. A preference alone isn’t a defect.
 
 ## Check the evidence
 
-Try to disprove findings. Reuse evidence from this task when the revision and conditions still match. Use `verify` for requested fresh checks or when missing behavioral proof could change the verdict. Share the result rather than repeating the check. For design findings, show a concrete consequence or simpler alternative.
+The coordinator owns shared checks. Use `verify` to assess evidence from this task. Reuse results when the revision and conditions match. For requested fresh checks or gaps that could change the verdict, assign each check once. Share observations, not conclusions.
 
-Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
+Try to disprove findings. For design findings, show a concrete consequence or simpler alternative. Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
 
 ## Write one review
 
@@ -41,4 +35,4 @@ Group findings by cause, highest impact first. Use short descriptive titles and 
 - **Blockers:** What must change before acceptance.
 - **Improvements:** Worthwhile in-scope changes that aren’t blockers.
 - **Follow-ups:** Separate work, including unrelated debt and larger optional refactors.
-- **Coverage:** What you checked, solo or missing reviews and gaps in evidence. Note approved exceptions with their location, reason and removal condition.
+- **Coverage:** What reviewers checked and where evidence is missing. Note approved exceptions with their location, reason and removal condition.

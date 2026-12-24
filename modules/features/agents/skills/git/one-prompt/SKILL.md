@@ -17,7 +17,7 @@ Resume at the first unfinished step. Reuse current evidence and recheck what cha
 1. **Implement.** Use `implement` for unfinished work and `verify` for gaps in behavioral evidence, including likely regressions.
 2. **Review.** Use `code-review` for independent review before publishing. Use `implement` for confirmed in-scope fixes and recheck affected behavior and new risks. Leave optional refactors for separate approval.
 3. **Publish.** Give `open-pr` the reviewed changes, evidence, destination and approvals. Have it prepare and publish one PR or a linear stack and confirm each result.
-4. **Follow through.** Use `babysit-pr` until each PR is ready for human review or blocked.
+4. **Follow through.** Use `babysit-pr` until each PR is ready for human review or blocked. If bot threads block readiness, request any missing approvals for replies and resolutions together.
 
 ## Report
 
@@ -25,6 +25,6 @@ By default, use these `##` headings in order and omit empty sections:
 
 - **Outcome:** Ready for human review or not, and why. Don’t claim readiness with missing evidence.
 - **Changes:** What changed in this pass.
-- **Verification:** Evidence, independent review and gaps for the final revision.
+- **Verification:** Identify the revision independently reviewed, any later changes and what was verified or remains unverified on the final revision.
 - **PR status:** Links, revisions, CI, feedback, suggested replies and monitoring status.
 - **Open items:** Decisions, blockers and where to resume.

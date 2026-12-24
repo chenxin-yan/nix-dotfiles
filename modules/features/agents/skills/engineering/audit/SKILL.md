@@ -11,8 +11,8 @@ Find the underlying causes of risk within the requested scope. Prioritize by imp
 
 Check the user’s concerns against requirements and actual use. Start where a failure would matter most.
 
-- For design or architecture concerns, read [Architecture](references/architecture.md).
-- For an inventory of technical debt or a review of TODOs, FIXMEs, patches or workarounds, read [Deferred work](references/deferred-work.md).
+- For design or architecture concerns, use [Architecture](references/architecture.md) to trace hidden dependencies and misplaced responsibilities.
+- For debt inventories, TODOs, FIXMEs, patches or workarounds, use [Deferred work](references/deferred-work.md) to decide what still applies.
 
 Trace behavior and dependencies across the affected code. Where do multiple failures share a cause? Which risks escape the current checks? Look for evidence against your conclusion.
 

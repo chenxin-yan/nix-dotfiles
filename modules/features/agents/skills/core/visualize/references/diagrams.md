@@ -11,4 +11,4 @@
 
 Give the reader a starting point. Label the handoff rather than describing entire components. For example, `Shop → Bank: request payment` and `Bank → Shop: approval` tell the reader more than `Shop uses Bank`.
 
-Separate the overview from a detailed path if lines keep crossing. Keep unchanged elements in place across comparisons. Trace one case through the result to check direction and outcome. Mark unverified links as uncertain.
+Separate the overview from a detailed path if lines keep crossing. Trace one case through the result to check direction and outcome. Mark unverified links as uncertain.

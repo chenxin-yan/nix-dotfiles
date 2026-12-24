@@ -14,7 +14,7 @@ Start with the result you still need. **→** means one result can inform the ne
 
 - **Decide together:** Request `workshop` by name: “Use workshop to design the retry API with me. I know TypeScript but not delivery guarantees.” For a proposal alone, ask for `design`.
 - **Resume:** Bring the decision record. Start with the first open choice that could change what you build.
-- **Turn decisions into tickets:** Ask for drafts during the workshop or give settled decisions directly to `create-ticket`. Agreeing on the design doesn't approve publication.
+- **Turn decisions into tickets:** `workshop` offers a draft when a decision is worth tracking. You can also go straight to `create-ticket`. Agreeing on the design doesn’t approve filing.
 
 ## “Build this feature.”
 
@@ -32,29 +32,29 @@ Start with the result you still need. **→** means one result can inform the ne
 ## “Sort out this backlog.”
 
 - **Mixed issues and PRs:** `triage` groups related work by urgency and recommends a next action for each item. A proposed fix doesn’t close an incident.
-- **New ticket:** `create-ticket` reuses your spec. When requirements need defining, it uses `specify` and returns one ticket. Approve the destination and wording before filing.
+- **New ticket:** `create-ticket` reuses your spec and calls `specify` only for missing requirements. Approve the destination and wording before filing.
 
 ## “Take over a ticket.”
 
-- **Choose:** Request `pickup` by name: “Use pickup to recommend the next unblocked v1 task.” It uses `triage` for priority and checks what’s ready. No edits.
+- **Choose:** Request `pickup` by name: “Use pickup to recommend the next unblocked v1 task.” It checks for the first ready task in priority order, using `triage` only if the order is missing. No edits.
 - **Build:** “Use pickup to take over #12” or “Use pickup to choose and implement one v1 task.” It checks current work and gives `implement` a self-contained brief for one local change. No commit or publication.
 - **Already have a clear brief?** Go straight to `implement`. It doesn’t need a ticket.
 
 ## “Get this ready for review.”
 
-- **Review the implementation:** `code-review` for regressions, unnecessary complexity and idiomatic use of the framework.
-- **Sync a branch or stack:** `update-branch` updates parents first and checks local tips against the live remote. A direct request covers necessary rewrites protected by exact leases. Say “local only” to skip pushing. A helper call adds no permissions.
-- **Draft or open PRs:** `open-pr` uses a linear stack when asked or when one PR would be hard to review. Each PR after the first targets the previous branch. It reuses current proof and calls `verify` for gaps.
-- **Review an open PR or stack:** `pr-review` checks the whole stack. Each requested PR gets its own reviewers and one summary. It can stage a private draft with permission. You can edit it and submit it yourself or authorize the agent to post it with the proposed verdict.
-- **Handle feedback you received:** `address-feedback` checks the stack, verifies clear fixes locally and suggests replies to human reviewers.
-- **Get existing PRs ready for human review:** `babysit-pr` follows CI and review bots and brings back suggested replies from `address-feedback`. Check its permissions for explicit babysitting versus watching or calling it from another workflow.
-- **Deliver a change for human review:** request `one-prompt` by name. It adds implementation, independent review and delegated PR publication at the agreed destination before babysitting. It stops before human review or merge.
+- **Assess the implementation:** `code-review` for one verdict on correctness, design and simplicity.
+- **Sync or restack branches:** `update-branch`. Say “local only” if you don’t want a push.
+- **Draft or open a PR or stack:** `open-pr`.
+- **Give feedback on a PR or stack:** `pr-review`.
+- **Respond to feedback on your work:** `address-feedback`.
+- **Follow an existing PR through CI and bot reviews:** `babysit-pr`. Distinguish watching from fixing.
+- **Take an agreed change from implementation to a PR ready for human review:** request `one-prompt` by name.
 
 ## “Which kind of review do I need?”
 
 Choose the question and scope separately. Each of these can cover a function, a PR or a whole codebase.
 
-- **Is this ready?** `code-review` uses `swarm` for independent reviews unless you ask for a solo review. You get one read-only assessment of correctness, design and simplicity.
+- **Is this ready?** `code-review` requires independent reviewers through `swarm`. You get one read-only assessment of correctness, design and simplicity.
 - **Does this work as promised?** `review` checks correctness and safety directly, without launching other reviewers.
 - **Can you demonstrate it?** `verify` tests a specific claim through the real interface.
 - **Which risks matter most?** `audit` looks for gaps, patterns and underlying causes.

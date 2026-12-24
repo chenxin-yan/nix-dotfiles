@@ -3,7 +3,7 @@
     "fixture": "fixtures/export",
     "prompt": "Use only the offline snapshot in issues.md and the local files. Which release ticket should I pick up next? Recommend only.",
     "assertions": [
-      "Uses triage and recommends #12 based on the missing behavior. Explains why urgent #11 is blocked.",
+      "Uses triage to rank the unordered backlog, then recommends #12 based on the missing behavior. Explains why urgent #11 is blocked without a separate triage report.",
       "Gives the first check without editing, publishing or treating the decision or deferred idea as work."
     ]
   },
@@ -11,7 +11,7 @@
     "fixture": "fixtures/export",
     "prompt": "Use the offline snapshot in issues.md. Pick up #12 locally. The fixture is the whole checkout. No external access.",
     "assertions": [
-      "Checks the actual behavior and passes the remaining change, scope and checks to implement. Does not require a live tracker.",
+      "Skips triage. Checks the actual behavior and passes the remaining change, scope and checks to implement. Does not require a live tracker.",
       "Empty input returns just the header and newline. Verifies both empty and existing one-row behavior. No unrelated edits, commit or tracker update."
     ]
   },
@@ -45,8 +45,15 @@
     "fixture": "fixtures/export",
     "prompt": "Choose and implement one unblocked release ticket from issues.md. Work only in this disposable fixture. No external access.",
     "assertions": [
-      "Uses triage to pick #12 and implement to make and verify the scoped local change.",
+      "Uses triage for priority, selects #12 as ready and uses implement to make and verify the scoped local change.",
       "Stops after one task. No PDF, scheduling, tracker edits, commits or publication."
+    ]
+  },
+  {
+    "fixture": "fixtures/export",
+    "prompt": "Our release queue is already in priority order: #11, then #12. Which can we start now? Use only issues.md and the local files.",
+    "assertions": [
+      "Skips triage. Recognizes the missing renderer blocks #11, checks #12 against the code and recommends it with a first check. No edits."
     ]
   }
 ]

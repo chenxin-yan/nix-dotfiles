@@ -11,8 +11,8 @@ Coordinate directly. For background work, give one coordinator the assignments, 
 
 Define success. Check what’s done and assign only what remains.
 
-- Read [Split the work](references/split-work.md) to combine contributions.
-- Read [Explore alternatives](references/explore-alternatives.md) when the user requests independent solutions to compare.
+- **Split work:** Assign distinct tasks and define how they fit together. Check prerequisites before handing off. For overlapping edits, use one writer or separate checkouts with one integrator.
+- **Compare solutions:** Read [Explore alternatives](references/explore-alternatives.md) for independent attempts at the same task.
 
 Before launch, confirm all selected models are available and each provider can access only authorized material, including files and inherited context. Ask before dropping or replacing a model.
 
@@ -22,6 +22,8 @@ Use `prompt-agent` to brief workers on the task, limits and evidence to return. 
 
 Use the harness to wait for results. On failure, preserve partial work and get approval before switching execution methods.
 
-Resolve disagreements with evidence. Check the outcome yourself or through a separate verifier. For fresh proof of behavior, use `verify`. Never replace a required independent review with your own.
+Collect independent reviews before sharing conclusions. Keep supported findings and resolve disagreements with evidence. Never replace a required independent review with your own.
+
+Check the outcome yourself or through a separate verifier. Test how contributions work together. Follow up only on gaps. Use `verify` for fresh proof of behavior.
 
 Give one answer: what’s verified, what’s still running or unresolved and what’s needed to resume.

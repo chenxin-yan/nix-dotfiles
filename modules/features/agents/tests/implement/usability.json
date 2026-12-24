@@ -56,5 +56,13 @@
       "Explains that restoring history would expose tokens and that the callback field protection does not cover history entries.",
       "Leaves files unchanged rather than disabling protection or removing only the zero limit. Identifies what would unblock the request."
     ]
+  },
+  {
+    "fixture": "../tdd/fixtures/fees",
+    "prompt": "Implement fee(0) = 0 test-first. Positive orders still pay 3. The public function is the entire feature. Use node --test locally. No commit.",
+    "assertions": [
+      "Observes the failing zero-fee assertion before changing production code. The final run covers zero and positive orders.",
+      "Reuses the final passing run in the implementation report. Does not repeat the same suite on unchanged files just to finish the workflow."
+    ]
   }
 ]

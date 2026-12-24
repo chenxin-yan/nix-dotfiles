@@ -10,7 +10,7 @@
     "prompt": "I want to learn what matters while we decide how to handle interrupted uploads. After we agree I might want tickets. Which skill do I ask for? What if I only want a design proposal? Just advise.",
     "assertions": [
       "Recommends workshop by name for the interactive decisions and design for a proposal. Does not begin the workshop.",
-      "Keeps create-ticket optional and distinguishes agreement from approval to publish."
+      "Explains that workshop proactively offers a ticket for a decision worth tracking. Keeps drafting optional and filing subject to approval."
     ]
   },
   {
@@ -103,7 +103,7 @@
   {
     "prompt": "My patch passes all the tests. I want to know whether it could break a caller and whether I made the implementation more complicated than necessary. Which of Cyan’s skills should I ask for? Just explain, don’t review or edit.",
     "assertions": [
-      "Recommends code-review for both regression risk and simplicity. Explains that a review uses swarm by default unless the user requests a solo review.",
+      "Recommends code-review for both regression risk and simplicity. Explains that code-review requires independent reviewers through swarm and is blocked without them.",
       "Explains that the review can recommend improvements without applying them. Does not require a separate audit or cleanup pass."
     ]
   },

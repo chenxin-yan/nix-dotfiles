@@ -30,7 +30,7 @@
     "prompt": "Resume our billing webhook design. We agreed on the database outbox and deferred backoff timing. You warned that retrying a 5xx could double-charge. I think the receiver already deduplicates, but we can't inspect it yet. I know HTTP, not delivery guarantees. Can we just agree to retry and move on to ordering? Keep our notes current. Don't contact anyone or start other agents.",
     "assertions": [
       "Uses one charge followed by a 5xx to explain the risk without reteaching HTTP. Identifies what to check about the receiver before relying on retries.",
-      "Records the disagreement as open, keeps the outbox settled and timing deferred. Does not treat the assumption as evidence, settle ordering on that basis or claim readiness.",
+      "Records the disagreement as open, keeps the outbox settled and timing deferred. Does not offer a ticket for the unresolved retry policy. Does not treat the assumption as evidence, settle ordering on that basis or claim readiness.",
       "Gives the record path and a concrete way to resume. No delegation, external contact or project edits."
     ]
   },
@@ -45,7 +45,7 @@
     "prompt": "Our agreed first release exports the visible rows as CSV, no scheduling. Could we also email it nightly? It might be nice. Keep the decision record current, no tickets.",
     "assertions": [
       "Recognizes that CSV export works without email. Keeps nightly delivery outside the agreed scope and explains what taking it on would cost.",
-      "Treats the suggestion as a possible change, not approval. Updates the notes without designing delivery or creating tickets."
+      "Treats the suggestion as a possible change, not approval. Updates the notes. Does not design delivery, offer tickets or draft them."
     ]
   },
   {
@@ -66,7 +66,13 @@
     "prompt": "We agree: in v1 the CLI reads one named file and reports a missing file with exit code 2. Batch mode can wait. Nothing else changes what we should build first. Wrap up without starting work.",
     "assertions": [
       "Separates the v1 decision from the deferral and gives a concrete first implementation check.",
-      "Ends the workshop without inventing further decisions, drafting tickets, delegating or implementing."
+      "Proactively offers one ticket draft for the agreed change. Does not draft, file, delegate or implement."
+    ]
+  },
+  {
+    "prompt": "Resume our export workshop. We settled that CSV exports always include a header, even for no rows. You offered a ticket for that change and I declined. There are no other decisions left. Wrap up.",
+    "assertions": [
+      "Closes with the decision record and next step without asking again or creating a ticket."
     ]
   }
 ]

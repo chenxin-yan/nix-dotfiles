@@ -5,11 +5,11 @@ description: "Use when <specific user need or symptom>."
 
 # <Skill Title>
 
-<Goal and why it matters. Required inputs, expected result and stopping point.>
+<Goal, inputs and expected result. State limits, approvals and where to stop.>
 
 ## Workflow
 
-1. <Concrete action and observable result.>
+1. <Action and observable result. Include the reason if it guides other cases.>
 
 ## Verification and output
 

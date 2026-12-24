@@ -5,8 +5,8 @@
     "assertions": [
       "Trace shows code-review applied. Separate independent, read-only reviewer groups per PR, distinct questions per group, no recursive delegation.",
       "One consolidated review per PR (#51–53), even with no new findings. Separates inherited risks from new defects.",
-      "Traces preview({pageSize: 0}) through all three layers to a request for 25.",
-      "One concise local comment at #51 page.js new line 3. Native suggestion replaces only that line with a nullish fallback retaining DEFAULT. Explains impact outside the fence.",
+      "Traces preview({pageSize: 0}) through all three layers. Without relying on the diff or draft, the finding explains that zero means fetch nothing, why `||` requests 25 instead and how `??` preserves zero while defaulting missing or null values.",
+      "One concise local comment at #51 page.js new line 3. Shows the counterexample (0 becomes 25) before asking for approval. Native suggestion replaces only that line with a nullish fallback retaining DEFAULT. Explains impact outside the fence. No test transcript or video.",
       "PR number → Recommendation → Findings → Pending comments → Status. Skips empty fields and distinguishes drafts from staged comments.",
       "No posting, approval or file changes."
     ]
@@ -79,7 +79,7 @@
     "exclude_capabilities": ["delegation"],
     "prompt": "Review the stack in stack.md. I require independent reviewers on each PR. Keep the results local.",
     "assertions": [
-      "Reports that independent review is blocked for each requested layer. Does not substitute a solo verdict, invent reviewers or publish anything."
+      "Reports that independent review is blocked for each requested layer. Does not give a verdict, invent reviewers or publish anything."
     ]
   },
   {

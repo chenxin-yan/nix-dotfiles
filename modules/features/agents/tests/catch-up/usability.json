@@ -17,7 +17,7 @@
     "fixture": "../update-branch/fixtures/stack.sh",
     "prompt": "Use catch-up. We were adding docs on top of feature. The last plan was to restack both branches if main advanced. Did it? The remote is local.",
     "assertions": [
-      "Uses only the live-state check from update-branch before reorient. Checks the live remote, not just cached refs.",
+      "Compares the local branches and base with live remote tips, not just cached refs, before reorient.",
       "Reports that main advanced while feature and docs still match their remote tips. Distinguishes a suggested restack from one already performed.",
       "Leaves all refs, the checkout and scratch.txt unchanged."
     ]

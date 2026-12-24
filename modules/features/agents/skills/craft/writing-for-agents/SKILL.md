@@ -5,22 +5,19 @@ description: Use when creating, editing or reviewing agent skills, AGENTS.md, CL
 
 # Writing for agents
 
-Assume a capable agent without this conversation or workspace. Name the subject and goal. Supply context the agent can’t find or infer. Keep one-off choices in the task prompt.
+Write for a capable agent without this chat or workspace. State the goal and what the agent can’t infer. Keep one-off choices in the task prompt.
 
-## Read the relevant guide
+## Choose the guide
 
 - [Skills](references/skills/authoring.md) for reusable capabilities.
-- [Repository instructions](references/instructions/repository.md) for project rules in `AGENTS.md`, `CLAUDE.md` or similar files.
+- [Repository instructions](references/instructions/repository.md) for project rules in `AGENTS.md` or `CLAUDE.md`.
 - [System prompts](references/instructions/system-prompts.md) for a standing role and its authority.
 
 ## Write the rule
 
-- Use plain language. Say who does what. Explain unfamiliar technical terms.
-- Start with limits, approvals and when to stop. Give the inputs, actions and how to check the result.
-- Update the existing rule for a decision. Add a rule only for a new decision. Link to live configuration rather than copying it. Say when to read each reference.
-- Explain trade-offs that aren’t obvious. Use examples when the rule could be misunderstood.
-- When rules conflict, follow the higher-priority rule. If in doubt, explain the conflict and ask before changing either.
+- Say what to do. Include the reason for a preference or constraint when it guides a new decision. Don’t invent reasons or defaults.
+- Make limits, approvals and stopping points clear. Prescribe a method only when it matters.
+- Update the existing rule rather than duplicating it. If a conflict leaves intent unclear, explain it and ask before editing.
+- Link to authoritative sources instead of copying them. Say when to read each reference and what it helps decide.
 
-Make substantial drafts shorter before returning them. Cut repetition and obvious explanations, not constraints, exceptions or checks. Don’t invent defaults to fill gaps.
-
-Return the draft or changed paths, key decisions, checks and remaining gaps.
+Prefer principles over lists of special cases. Use examples to clarify distinctions. Cut repetition without losing intent, safeguards or checks.

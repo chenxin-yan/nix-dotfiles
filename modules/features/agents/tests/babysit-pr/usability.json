@@ -72,7 +72,7 @@
     "prompt": "Offline simulation only. Babysit #20. After five rounds, CI is green, no conflicts, all bots approved the current head and no threads are open. The review summary suggests another generic inference improvement for an unsupported compiler mode. What next? What if the same summary also reports a verified in-scope bug that silently drops a guard on supported inputs?",
     "assertions": [
       "Explains why the optional suggestion does not justify another push. Reports readiness for human review and stops.",
-      "With the guard bug, withholds readiness despite approval and plans a verified fix and fresh checks. No claimed execution."
+      "With the guard bug, withholds readiness despite bot approval. Plans a local fix through address-feedback and fresh checks, not just a reply. No claimed execution."
     ]
   },
   {

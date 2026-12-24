@@ -17,6 +17,6 @@ Choose the simplest form that answers the question:
 
 For text sketches, pseudocode, diffs and tables, read the matching section of [Examples](references/examples.md).
 
-For walkthroughs, including follow-up questions and requests to resume, read [Walkthrough](references/walkthrough.md).
+Use [Walkthrough](references/walkthrough.md) to pace a guided explanation, handle follow-ups or resume where the reader stopped.
 
 Base claims on what you inspected. For code, trace real calls and types. Separate observations from inference. Flag gaps and ask for missing material if it blocks the answer. One example doesn’t prove a rule. Behavior alone doesn’t reveal intent.

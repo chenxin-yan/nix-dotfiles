@@ -17,13 +17,13 @@ Read every page of reviews, PR comments, threads and replies. If nothing remains
 
 Check claims and proposed fixes separately against current code, callers and requirements. Trust evidence over rank, confidence or consensus. For unverified claims, propose a check, not a promised fix.
 
-Even a confirmed, in-scope issue may not be worth fixing now. Before editing, compare leaving it alone with the smallest effective fix. Who is likely to hit it, and what would they lose? Weigh that harm against new complexity, maintenance and regression risk. If unsupported input causes a wrong result, consider rejecting it rather than adding support.
+Compare the likely harm of leaving the issue alone with the complexity, maintenance and regression risk of the smallest effective fix.
 
 Reassess if the fix spreads to more callers or needs new abstractions or exceptions. If the cost outweighs the benefit, stop and recommend deferral. If that would leave a requirement or safeguard unmet, flag it for a decision rather than treating it as settled.
 
 Acknowledge valid points even when you decline the suggestion. Explain the trade-off and offer a narrower alternative when useful. Ask before expanding the contract.
 
-Before editing, match the checkout to the PR head. Use `implement` for fixes. Check the failure and nearby valid inputs, including values that resemble missing data. Verify affected layers. Continue independent work while decisions are pending.
+Before editing, match the checkout to the PR head. Use `implement` for fixes. Check the reported failure and a nearby valid case across affected layers. Continue independent work while decisions are pending.
 
 ## Report feedback
 

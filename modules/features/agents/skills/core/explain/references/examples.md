@@ -2,7 +2,7 @@
 
 Use names and values from the actual case. Label invented examples like these as illustrations.
 
-## Structure — Where does `--limit 0` become 100?
+## Structure — Which component applies the default limit?
 
 Direct exports return no rows. Background exports can return up to 100. Both use the same parser and exporter.
 
@@ -13,7 +13,7 @@ cli.ts parses --limit 0 as the number 0
                  └── worker.ts reads 0 → export.ts receives 100
 ```
 
-The queue preserves zero. The worker replaces it with 100 because `job.limit || 100` treats zero as false. With `--limit 1`, both paths pass 1.
+The parser and queue preserve zero. Only the worker applies a default: `job.limit || 100` treats zero as false. With `--limit 1`, both paths pass 1.
 
 ## Flow — What happens to my input?
 

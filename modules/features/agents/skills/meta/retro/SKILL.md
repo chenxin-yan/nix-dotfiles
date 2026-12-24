@@ -5,7 +5,7 @@ description: Use when the user wants to find patterns in agent session history a
 
 # Retro
 
-Find ways to improve how the user works with agents. Start with what happened in real sessions, not a list of changes to make.
+Start with what happened in real sessions, not a list of changes to make. Proposals don’t authorize changes.
 
 ## Explore the history
 
@@ -21,7 +21,7 @@ Use session metadata to narrow the search, then read the exchanges and tool resu
 
 ## Report
 
-Proposals don’t authorize changes. By default, use these `##` headings in order and omit empty sections:
+By default, use these `##` headings in order and omit empty sections:
 
 - **Summary:** Lead with the most important lesson. Say if no pattern recurred or evidence was insufficient.
 - **Recurring patterns:** Show only repeated problems and successes, with evidence, highest impact first.
