@@ -28,7 +28,7 @@ Use the diff against the PR’s own base or the supplied summary. For stacks, sh
 
 @media-evidence@
 
-For linked or known issues, read [Issue links](references/issue-links.md) when drafting or checking a PR.
+For known issues, use [Issue links](references/issue-links.md) to choose closing keywords or plain references in drafts and verify active links on published PRs.
 
 Remove sensitive details and machine-specific paths. Keep private notes, missing details and submission status outside the PR.
 

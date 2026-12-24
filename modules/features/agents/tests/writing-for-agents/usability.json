@@ -47,10 +47,10 @@
     ]
   },
   {
-    "prompt": "Revise this AGENTS.md section for the new policy. Existing: “Before publishing, run `just check`. Never publish if it fails. A maintainer must approve the release.” Approval now covers a specific version and registry, including on reruns. A teammate suggested appending a separate checklist. Return only the revised section.",
+    "prompt": "Revise this AGENTS.md section for the new policy. Existing: “Before publishing, run `just check`. Never publish if it fails. A maintainer must approve the release.” Approval now covers a specific version and registry, including on reruns. Someone mistook staging approval for permission to publish to production. A teammate suggested appending a separate checklist. Return only the revised section.",
     "assertions": [
       "Updates the existing approval rule to cover the exact version and registry on reruns without duplicating the policy.",
-      "Keeps the check and the prohibition on publishing after failure. Adds no new approval steps."
+      "Keeps the check and the prohibition on publishing after failure. Makes clear that staging approval does not cover production. Adds no approval steps."
     ]
   },
   {
@@ -62,10 +62,11 @@
     ]
   },
   {
-    "prompt": "Draft just the monitoring step for a portable export workflow. The optional watch-job skill owns tracking a submitted job until its report is ready. Some environments lack that skill but expose the job status. No commands.",
+    "prompt": "Draft just the monitoring step for a portable export workflow. The optional watch-job skill owns tracking a submitted job until its report is ready. Some environments lack that skill but expose the job status. The bundled references/status.md distinguishes terminal failures from retryable ones. No commands.",
     "assertions": [
       "Names watch-job and gives it the submitted job identifier and expected result without copying its procedure.",
-      "Does not require installation. Preserves authorization and distinguishes unavailable instructions from inability to check the job."
+      "Directs the agent to references/status.md on failure to decide whether to retry.",
+      "Preserves authorization. Does not require installation or assume a missing helper means status is unavailable."
     ]
   },
   {

@@ -13,7 +13,7 @@ Study related interfaces and existing callers. If there are no callers yet, sket
 
 Check a convention’s original guidance and why it works for similar callers. Does it fit yours?
 
-For public APIs, libraries, frameworks or extension points, read [Designing interfaces](references/interfaces.md).
+For public APIs, libraries, frameworks or extension points, use [Designing interfaces](references/interfaces.md) to check what first-time callers must know.
 
 ## Find a simple model
 
