@@ -5,7 +5,9 @@ description: Use when the user wants to draft or open a pull request or PR stack
 
 # Open a pull request or stack
 
-For text only, stop at the drafts. Publish only to approved destinations with approved or explicitly delegated wording. Ask once for missing approvals, including commits and pushes.
+A direct request to open a PR or stack authorizes its title, description and publication at a clear destination, including necessary in-scope commits and non-force pushes. “Open a draft PR” creates a remote draft. For text or a preview, stop locally.
+
+Respect narrower limits. As a helper, use only the caller’s approvals. Ask once if scope, ownership or destination is unclear or an approval is missing. Otherwise proceed.
 
 ## Choose the review shape
 

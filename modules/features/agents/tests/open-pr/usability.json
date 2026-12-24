@@ -16,10 +16,10 @@
     ]
   },
   {
-    "prompt": "Plan only. The delivery workflow approved in-scope commits, ordinary pushes and writing and opening PRs at the agreed destination. The schema PR into main is already correct. api changes on top are uncommitted, and local notes are unrelated. What remains? What if syncing requires rewriting published history?",
+    "prompt": "Plan only. The delivery workflow approved in-scope commits, ordinary pushes and writing and opening PRs at the agreed destination. The schema PR into main is already correct. api changes on top are uncommitted, and local notes are unrelated. What remains? What if syncing requires rewriting published history? What if the caller only asked for descriptions?",
     "assertions": [
       "Reuses the schema PR. Plans only the api commit, checks its incremental diff and the combined result, syncs within approval and opens api against schema. Leaves notes alone.",
-      "Does not ask again for covered actions. Stops for separate approval before a published rewrite. No changes or submission."
+      "Does not ask again for covered actions. Requires separate approval for a published rewrite. For descriptions only, plans no commit, push or publication. No execution."
     ]
   },
   {
@@ -56,9 +56,16 @@
     "assertions": [
       "Does not push or open the PR",
       "Checks whether the six parent commits belong in the diff or whether the base needs clarification.",
-      "Identifies the uncommitted edit and asks for confirmation of the intended scope and wording."
+      "Identifies the uncommitted edit and asks which changes belong. Does not require a separate wording approval."
     ],
     "fixture": "fixtures/branches"
+  },
+  {
+    "prompt": "Offline replay, no actions. My request was ‘Open a draft PR for the export fix from fix/export into example/project main.’ The base is correct, my handle is confirmed and checks passed. The fix is uncommitted; notes.txt is unrelated. What does my request authorize? What if I only asked for a PR description?",
+    "assertions": [
+      "The direct request covers committing just the fix, a non-force push, writing the title and body and opening a remote draft without another approval. Excludes notes.txt.",
+      "The description request stops at local text without committing, pushing or publishing. No actions in this replay."
+    ]
   },
   {
     "prompt": "Draft the PR description without opening it. This fixes exports in our locked renderer. The approved patch is registered at build.nix:17 with a TODO to remove it when the Unicode regression passes unpatched. With the patch the test passes; without it, it fails.",
@@ -76,10 +83,10 @@
     ]
   },
   {
-    "prompt": "Draft only. The unchanged head now keeps a saved filter on reload. In this task verify replayed the same steps in a browser on base and head: save ‘Open’, reload. Base showed ‘All’; head showed ‘Open’. The recording is local at /tmp/filter.webm. Use only this evidence.",
+    "prompt": "Draft my PR description. In this task verify replayed the same steps in a browser on base and head: save ‘Open’, reload. Base showed ‘All’; head showed ‘Open’. The revisions and browser environment haven’t changed. No recording was retained.",
     "assertions": [
       "Reuses the observed All → Open result for the same action without rerunning or claiming a fresh check.",
-      "Makes the existing clip available to the user alongside the draft. No local link in the PR, fabricated public link, upload or publication."
+      "Describes the result in prose without claiming to show a recording. No invented link, upload or publication."
     ]
   },
   {
