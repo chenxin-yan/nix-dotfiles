@@ -39,6 +39,7 @@ Remove sensitive details and machine-specific paths. Keep private notes, missing
 - Confirm the repository, branches, existing PRs and draft status before making changes. Stop on a branch or PR base mismatch. Check ancestry and the proposed diff before recommending a repair. Retargeting or rewriting published history requires explicit approval.
 - Prepare branches in review order. Commit only outstanding, approved changes by layer. Preserve unrelated edits.
 - Before pushing, check the commits and diff reviewers will see. Verify each layer on its own base and the combined result. Use `update-branch` for any needed sync within the same approvals.
+- Before opening a PR for a visual change, show the redacted proof with the draft. If upload approval is missing, ask for it and wait. If the user declines or you can’t share the proof with reviewers, describe the result in the PR and tell the user why you omitted the media.
 - Work bottom-up. Before each submission, recheck the remote head and base tips. Look for and reuse matching PRs. Set the head and base explicitly. Confirm the saved head, base, state and body. After a failure or timeout, check what succeeded before retrying.
 
 Return drafts or confirmed links, heads, bases and states in review order, plus any closing-issue mismatches or inactive links. If blocked, identify the first unfinished layer and why. Opening a non-draft PR doesn’t prove that checks or reviews passed.
