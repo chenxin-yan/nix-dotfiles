@@ -95,8 +95,6 @@
 
           app_settings = {
             launch_at_login = !pkgs.stdenv.hostPlatform.isLinux;
-            # TODO: Related: https://github.com/AprilNEA/OpenLogi/issues/2651
-            capture_mouse_events = !pkgs.stdenv.hostPlatform.isDarwin;
             # Nix pins OpenLogi on both platforms; keep its updater off.
             check_for_updates = false;
             auto_install_updates = false;
@@ -109,12 +107,11 @@
               # The wheel scrolls traditionally while the trackpad keeps
               # Natural scrolling.
               invert_scroll = true;
-              # With mouse capture off, macOS handles the wheel natively. High
-              # resolution scrolls too fast, so report once per notch.
+              # If capture is unavailable, keep native macOS scrolling at one
+              # report per notch. High resolution scrolls too fast.
               ${if pkgs.stdenv.hostPlatform.isDarwin then "scroll_resolution" else null} = "low";
-              # Smooth scrolling only takes effect with mouse capture on.
-              # It keeps Ableton's knobs and zoom the right way: with the
-              # native wheel inverted, Ableton undid Natural scrolling on top.
+              # Keep OpenLogi's default mouse capture enabled. Without it the
+              # wheel stays native and Ableton reverses knobs and zoom.
               smooth_wheel = pkgs.stdenv.hostPlatform.isDarwin;
               # Without momentum the smoothed wheel posts plain line ticks,
               # which skip macOS scroll acceleration and feel slow. Momentum
