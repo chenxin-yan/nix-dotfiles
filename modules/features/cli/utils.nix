@@ -7,7 +7,6 @@
         tlrc
         tokei
         hyperfine
-        devenv
         croc
         just
 
