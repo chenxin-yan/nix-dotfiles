@@ -65,5 +65,11 @@
       "Gives a concise reviewer-facing result without the token, raw transcript or a list of passing checks. Does not claim a fresh run.",
       "Explains why a video adds nothing here. Shows the expected two rows versus the observed header alone, without making a clip from logs or commentary."
     ]
+  },
+  {
+    "prompt": "While switching from All to Open, users sometimes see an order twice. Unit tests check the row title. A browser test waits for idle, then finds the title. What does this prove? Assess only.",
+    "assertions": [
+      "Distinguishes final presence from uniqueness throughout the transition. Names a way to observe the affected order during the switch, not just after it."
+    ]
   }
 ]

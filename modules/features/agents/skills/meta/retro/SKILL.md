@@ -17,7 +17,8 @@ Use session metadata to narrow the search, then read the exchanges and tool resu
 
 - Look for what the user repeatedly explains, corrects or finishes by hand. What do they need that the agent system doesn’t yet support? Where did similar work go well?
 - Check what the agent could see and do at the time against the setup today. Distinguish recurring problems from isolated mistakes, local constraints and gaps already fixed.
-- Recommend the smallest change that addresses each important finding. Try existing capabilities first. Did the relevant safeguards actually run? Can the design remove the mistake or a check catch it? Change guidance when the gap is judgment or context.
+- Recommend the smallest effective change. Try existing capabilities first. Did the relevant safeguards run? Can the design prevent the mistake or a check catch it?
+- Recurrence alone doesn’t justify another instruction. What would a capable agent reasonably get wrong without it? If the gap is judgment or context, prefer clarifying an existing principle.
 
 ## Report
 

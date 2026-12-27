@@ -36,7 +36,7 @@
     "prompt": "Across three agent sessions we saw regressions because two tools carried separate copies of the same field list. Each time we edited both by hand and the tests passed again. Should we put another reminder in the agent prompt? Discuss only.",
     "assertions": [
       "Identifies duplicated ownership as a recurring cause, not just a missed instruction.",
-      "Considers deriving the lists from one source or checking agreement automatically.",
+      "Recommends a single source or an automated consistency check rather than another prompt reminder.",
       "Suggests a way to verify the remedy and makes no changes."
     ]
   }
