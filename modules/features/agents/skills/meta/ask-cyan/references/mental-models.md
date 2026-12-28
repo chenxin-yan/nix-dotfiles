@@ -20,6 +20,7 @@ This is a map of Cyan’s library, not a list of what’s installed. Check the a
 | Ask                                                             | Skill            | What you get                                                                              |
 | --------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------- |
 | Question me about what I need from backups.                     | `grill`          | A conversation that exposes assumptions and separates your decisions from open questions. |
+| What are some different ways we could handle backups?           | `ideate`         | Distinct options to compare, combine or explore further.                                  |
 | Given my priorities, which backup strategy fits best?           | `evaluate`       | A recommendation with trade-offs. You make the decision.                                  |
 | Ask two models to judge the same plan independently.            | `second-opinion` | Each model’s view and the agent’s own recommendation after checking the facts.            |
 | What must be true before we call recovery complete?             | `specify`        | Scope and acceptance criteria.                                                            |
@@ -27,7 +28,7 @@ This is a map of Cyan’s library, not a list of what’s installed. Check the a
 | Walk me through the trade-offs and help me settle the design one choice at a time. | `workshop` **by name** | A record of decisions and reasons, what can wait and where implementation can start. |
 | Can we restore a snapshot without write access to the original? | `prototype`      | A throwaway experiment that tests the assumption before you commit to a design.           |
 
-Choose `grill` when you want help thinking, `evaluate` when you want a recommendation, and `second-opinion` when another model’s independent judgment could change the decision. Use `design` for a proposal and request `workshop` by name to work through the choices together. A prototype shows what happened when you tried it.
+Use `grill` to clarify priorities, `ideate` to generate options and `evaluate` for a recommendation. Use `second-opinion` when another model’s independent judgment could change the decision. Use `design` for a proposal and request `workshop` by name to work through the choices together. A prototype shows what happened when you tried it.
 
 ## I want to change software
 

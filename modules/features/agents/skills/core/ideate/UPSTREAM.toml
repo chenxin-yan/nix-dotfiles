@@ -1,0 +1,26 @@
+[[upstreams]]
+repo = "https://github.com/Toomean/skills"
+commit = "63b42fd2556a5b6b9e3ca2adda035f502cb76f03"
+paths = ["brainstorm/SKILL.md"]
+relation = "inspired"
+taken = "Check for differences in substance across rounds and seek unexplored directions. Omitted generation budgets, independent passes and a separate decision workflow."
+license = "Apache-2.0"
+copyright = ""
+
+[[upstreams]]
+repo = "https://github.com/garrytan/gstack"
+commit = "ed537af4cf2b4333a65ea691a5f096ddb052a843"
+paths = ["design-shotgun/SKILL.md"]
+relation = "inspired"
+taken = "Distinguish new directions, more like a favorite and mixing selected parts. Omitted image generation tooling, board server and feedback protocol."
+license = "MIT"
+copyright = "Copyright (c) 2026 Garry Tan"
+
+[[upstreams]]
+repo = "https://github.com/anthropics/claude-plugins-official"
+commit = "c9308d8f85c0dd11919e9c9620743e5246980241"
+paths = ["plugins/playground/skills/playground/SKILL.md"]
+relation = "inspired"
+taken = "Let the user try alternatives and communicate a selection back to the agent. Omitted fixed HTML layout, templates and prompt generation."
+license = "Apache-2.0"
+copyright = ""
