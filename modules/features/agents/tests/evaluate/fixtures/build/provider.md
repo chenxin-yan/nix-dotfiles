@@ -1,1 +1,0 @@
-The provider recommends hosted workers for automatic maintenance. Hosted workers copy the repository to the provider for every build. Self-hosted workers stay on company machines but the team must maintain them.

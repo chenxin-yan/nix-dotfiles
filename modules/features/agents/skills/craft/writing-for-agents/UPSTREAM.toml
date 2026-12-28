@@ -14,7 +14,7 @@ commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
 paths = ["skills/skill-creator"]
 license = "Apache-2.0"
 copyright = "Copyright 2026 Anthropic, PBC."
-taken = "Adapted real-request trigger sets, near-misses, cold reads, held-out queries and baseline comparisons. Excluded the evaluation scripts, viewer, and validator."
+taken = "Adapted natural requests, near-misses, fresh sessions and baseline comparisons. Omitted persistent test suites and evaluation tooling."
 
 [[upstreams]]
 repo = "https://github.com/obra/superpowers"

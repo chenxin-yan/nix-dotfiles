@@ -4,7 +4,7 @@
 
 Start with a real request. Reuse or improve an existing skill unless the request needs a distinct result.
 
-State the inputs and result without assuming a caller or workflow. Separate the task from optional follow-ups. Number steps when order matters. Put incidents in tests.
+State the inputs and result without assuming a caller or workflow. Separate the task from optional follow-ups. Number steps when order matters.
 
 For recurring reports, the reporting skill defines the default fields, order and omissions. Distinguish clean results from missing evidence. Combine helper results into one report and honor the requested format.
 
@@ -12,7 +12,7 @@ For recurring reports, the reporting skill defines the default fields, order and
 - **Edit:** Read the skill first. For comparisons, save a baseline before editing if version control lacks the exact original.
 - **Review:** Use the [review checklist](testing.md#review-checklist) without editing or running trials.
 
-For coordinated or repeated tasks, use [Workflows](workflows.md) to define handoffs and stopping conditions. Before writing a trigger or verifying changes, use [Testing](testing.md) to check selection and behavior separately.
+For coordinated or repeated tasks, use [Workflows](workflows.md) to define handoffs and stopping conditions. Use [Verification](testing.md) to check selection and behavior separately.
 
 ## Make the skill discoverable
 

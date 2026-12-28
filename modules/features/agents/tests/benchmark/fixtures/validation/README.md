@@ -1,1 +1,0 @@
-The worker processes many batches with one schema per process. We use Pine 3 and are considering Elm 2. Both validators are fictional. This offline example includes their vendor guides and a small reproduction of both APIs.

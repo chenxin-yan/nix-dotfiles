@@ -1,6 +1,6 @@
 ---
 name: maintain-agents
-description: Use when changing or auditing Cyan’s dotfiles agent library, skill placement, Home Manager wiring, provenance or test cases.
+description: Use when changing or auditing Cyan’s dotfiles agent library, skill placement, Home Manager wiring or provenance.
 ---
 
 # Maintain the agent library
@@ -13,7 +13,7 @@ Work in `modules/features/agents/`, not the installed links. Use the local `skil
 - Project conventions and versions → project config or docs. Mechanically checkable rules → tooling.
 - Reusable capability or specialist knowledge → skill. A technique only one skill needs → a reference inside it.
 
-Compare each proposed or existing skill with ordinary prompting under the standing instructions. What failure does it prevent? Test requests on both sides of any new distinction.
+Compare each proposed or existing skill with ordinary prompting under the standing instructions. What failure does it prevent?
 
 Group skills by their primary result in `skills/<group>/<name>/`. Home Manager installs them together, flat by name.
 
@@ -24,7 +24,7 @@ Group skills by their primary result in `skills/<group>/<name>/`. Home Manager i
 
 Avoid cycles. Don’t add fallbacks for missing sibling skills. Handle missing tools, evidence or permissions separately.
 
-Keep runtime-specific bindings with the harness. Don’t hardcode model names in skills, examples or tests.
+Keep runtime-specific bindings with the harness. Don’t hardcode model names in skills or examples.
 
 ## Share instructions
 
@@ -43,7 +43,7 @@ Research beyond existing pins when a concrete gap warrants it. Check original so
 ## Verify
 
 - Check names, references and attribution. Inspect rendered manifests for missing text or unresolved placeholders. For fragment changes, check every caller.
-- For skill changes, follow the authoring skill’s testing guide. Run affected cases in `tests/<name>/` against the rendered library with its helpers.
+- Check skill changes against the rendered library. Keep any trial prompts and fixtures in the task workspace, not in the repo.
 - For standing instructions, run `tests/instructions/<name>/usability.json` with the instructions loaded and no skill preselected.
 - When the personal catalog changes, check the names and by-name labels in `ask-cyan` against the manifests. Check relative links in both the checkout and the flat installation.
 - Make new sources visible to the Git-backed flake before evaluating Home Manager.
