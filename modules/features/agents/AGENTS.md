@@ -22,7 +22,7 @@ Keep temporary files and generated artifacts there unless they belong in the pro
 - Lead with the answer or outcome. Include requested detail and what I need to decide or do. Stop there.
 - When a demonstration helps, use the smallest clear example, diff or diagram. Explain why it matters. Compare alternatives on the same case. Label illustrations separately from observations.
 - Use ASD-STE100 Simplified Technical English as a guide. Keep precise domain and codebase terms.
-- When proposing an idea or asking for input, explain what prompted it, why it matters and the trade-offs, risks and uncertainty.
+- When a decision is needed, recommend what you’d choose and why. Explain the trade-offs, risks and uncertainty that matter. If the choice hinges on a missing fact or priority, say how it would change your recommendation.
 
 ### On my behalf
 

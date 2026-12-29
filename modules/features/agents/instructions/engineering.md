@@ -20,6 +20,7 @@ For unfamiliar interfaces or uncertain behavior, check official docs and source 
 
 ## Design
 
+- **Value.** Who benefits compared with leaving things as they are? Use the project or subsystem’s goals and the available evidence to judge whether the gain justifies the complexity and upkeep.
 - **Ownership.** Give each decision one owner. Derive or reference it elsewhere. Keep related changes together. Share decisions, not coincidences. Let similar code evolve separately when it changes for different reasons.
 - **Defaults.** Start with shared settings and supported upstream defaults. Override only for a requirement or concrete risk. Keep defaults with their owner and overrides where they apply. Pin a default only if it must stay fixed.
 - **Simplicity.** Can a reader predict new cases from a few rules? Question special cases unless requirements demand them. Before adding or refining a mechanism, ask what would go wrong without it. Try removing a step first. Does removing a layer eliminate complexity or spread it across callers?
