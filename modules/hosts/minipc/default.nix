@@ -11,7 +11,6 @@
       server
       workstation
       disko
-      t3-fast-sync
     ];
 
     nixos =
