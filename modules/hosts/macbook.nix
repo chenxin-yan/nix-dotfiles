@@ -9,7 +9,6 @@
 
     features = with config.features; [
       workstation
-      t3-fast-sync
       desktop
       aerospace
     ];

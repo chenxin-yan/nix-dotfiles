@@ -6,5 +6,6 @@
     development
     github
     mosh-server
+    t3-fast-sync
   ];
 }
