@@ -23,6 +23,7 @@
       workstation
       disko
       desktop
+      t3code
     ];
 
     nixos =

@@ -11,6 +11,7 @@
       workstation
       t3-fast-sync
       desktop
+      t3code
       aerospace
     ];
 
