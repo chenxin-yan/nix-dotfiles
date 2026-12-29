@@ -14,7 +14,7 @@ Use this machine by default, the named hosts, or for `all`, hosts in `modules/ho
 
 Set `survey` to the absolute path of [survey.sh](scripts/survey.sh). Run `bash "$survey" --help` for row types. Save a baseline and stderr separately per host: `bash "$survey"` locally or `ssh "$host" bash -s < "$survey"` remotely.
 
-Use `PATHS` for `dev` and `atlas`. Check `XDG` coverage for data, state and cache. Rank `USAGE` rows by KiB within each root. Check other `~/.local` entries and old defaults after XDG overrides. Distinguish empty results from missing or partial scans.
+Use `PATHS` for `dev` and `atlas`. Check `XDG` coverage for data, state and cache. Review all `USAGE` rows within each root. Rank by KiB to prioritize inspection, not to exclude small workspaces. Check other `~/.local` entries, `~/.state` if present and old defaults after XDG overrides. Distinguish empty results from missing or partial scans.
 
 ## 2. Classify every candidate
 
@@ -33,7 +33,9 @@ Before classifying or acting, read the applicable checks, including for plans:
 
 Size **remove** and **ask** candidates with `du -sh`. On copy-on-write filesystems, report an upper bound alongside `df` free space. Count a parent or its children, never both.
 
-Lead with reclaimable space. Tabulate path, kind, size, proof and command per verdict. Collapse identical cases with counts. State what’s unique or uncertain. Include a coverage row per host and XDG root: path, scan status, largest findings, proposed removals and what stays and why.
+Lead with reclaimable space. Tabulate path, kind, size, proof and command per verdict. Account for every scratch workspace you found with a **Keep**, **Ask** or **Remove** verdict and a reason. Group equivalent cases with counts. State what’s unique or uncertain.
+
+Include a coverage row per host and XDG root: path, inventory status, classification gaps, largest findings, proposed removals and what stays and why. An `ok` inventory does not mean classification is complete. Identify uninspected or unclassified paths and explain the gap. Keep them and any enclosing directory out of removal commands.
 
 Request approval once: batch **remove** items and group **ask** items by what would be lost. Wait for explicit decisions.
 
