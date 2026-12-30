@@ -65,7 +65,7 @@ An instruction can ask for a stable interface. `setup-dev-loop` lets agents try 
 | Turn this bug report into an actionable ticket.           | `create-ticket`          | A draft or, with approval, a filed ticket and its link or ID.                     |
 | The base changed. Can you restack these branches?         | `update-branch`          | Branches current with their bases, with matching local and remote tips.           |
 | Rewrite this PR summary.                                 | `pr`                     | A local draft showing the decision and its evidence.                             |
-| Open a PR stack for this change.                          | `open-pr`                | A published PR or linear stack, with the saved descriptions checked.             |
+| Open a PR stack for this change.                          | `pr`                     | A published PR or linear stack, with the saved descriptions checked.             |
 | Review this stack and stage inline suggestions.           | `pr-review`              | Findings and private drafts. Posting requires approval of the text and verdict.   |
 | How should we handle the comments on my PR?               | `address-feedback`       | A breakdown by thread, verified fixes and proposed replies and resolutions.       |
 | Get this stack ready for human review.                   | `babysit-pr`             | Follow-up on CI and review bots for existing PRs.                                 |
