@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Use when the user wants to understand a concept or change, map how parts fit together, or see a code example, walkthrough, text sketch or Markdown diagram (including Mermaid).
+description: Use when the user wants an explanation, walkthrough or Markdown diagram, including Mermaid.
 ---
 
 # Explain
