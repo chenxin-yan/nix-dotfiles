@@ -27,7 +27,9 @@ in
   delegation = ''
     ## Delegation preferences
 
-    These are my model choices when delegating, not permission to delegate. My current request takes precedence. Check live availability and ask before dropping or substituting a model.
+    These are my model choices when delegating, not permission to delegate. My current request takes precedence.
+
+    Before choosing a provider, verify that it can run the task with the requested model, not just that it lists the model. Ask before dropping or substituting a model.
 
     - Inherit the parent model for ordinary work. Prefer ${sonnet.name} for exploration and research.
     - Prefer ${neon.name} for drafting and editing natural-language text.
