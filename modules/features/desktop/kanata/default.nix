@@ -34,7 +34,15 @@ in
       userHome = "/Users/${config.system.primaryUser}";
       # The driver version kanata is built against; a newer standalone
       # karabiner-dk isn't guaranteed to speak the same IPC.
-      karabinerDk = pkgs.kanata.darwinDriver;
+      # TODO: Remove this override when nixpkgs ships a source containing
+      # Kanata's 8.0.0 installer. The pinned 6.6.0 source lacks it.
+      # https://github.com/NixOS/nixpkgs/pull/575998
+      karabinerDk = pkgs.kanata.darwinDriver.overrideAttrs (old: {
+        sourceVersion = "8.6.0";
+        src = old.src.override {
+          hash = "sha256-o0b1dKdrBLk0+UOQfOHBhd+Wsdl/kQTXoyHCFecu86c=";
+        };
+      });
 
       # System extensions (.dext) cannot live in /nix/store and cannot be
       # symlinked — sysextd verifies the parent .app's filesystem path. We
