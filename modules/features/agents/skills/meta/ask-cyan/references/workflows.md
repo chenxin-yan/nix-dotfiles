@@ -7,7 +7,8 @@ Start with the result you still need. **→** means one result can inform the ne
 - **Big picture or guided tour:** `explain` how the parts fit together, at your pace.
 - **One behavior:** `explain` a real request with a call tree or before-and-after values.
 - **Too much detail:** `distill` the core idea.
-- **Graphical overview:** `visualize` the connections in a diagram.
+- **Diagram in Markdown:** `explain` with a text sketch or Mermaid.
+- **Rendered graphic:** `visualize` the connections in an SVG or interactive HTML page.
 - **Set up local development:** `setup-dev-loop` lets agents run their changes, observe the result and try again. For proof of one change, use `verify`.
 
 ## “Help me design this as I learn.”
@@ -44,7 +45,7 @@ Start with the result you still need. **→** means one result can inform the ne
 
 - **Assess the implementation:** `code-review` for one verdict on correctness, design and simplicity.
 - **Sync or restack branches:** `update-branch`. Say “local only” if you don’t want a push.
-- **Draft or open a PR or stack:** `open-pr`.
+- **Write, revise or open a PR or stack:** `pr`. A request for wording alone stops at a local draft.
 - **Give feedback on a PR or stack:** `pr-review`.
 - **Respond to feedback on your work:** `address-feedback`.
 - **Follow an existing PR through CI and bot reviews:** `babysit-pr`. Distinguish watching from fixing.

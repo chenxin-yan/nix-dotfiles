@@ -28,12 +28,57 @@ run(["--limit", "100"])
 
 The parser turns `"100"` into a number. The limit caps the result; it doesn’t guarantee 100 rows.
 
-To explain how `export.ts` uses the limit it receives, isolate the decision:
+If the question is what reaches the file, trace the data instead of the calls:
+
+```text
+"100" → limit 100 → 73 matching rows → CSV with 73 data rows
+```
+
+## Decision — How does `export.ts` apply the limit?
 
 ```text
 if limit is missing: use the default
 if limit is zero:   return no rows
 otherwise:          take up to limit matching rows
+```
+
+## Decision — Can I cancel an export?
+
+| Current state | Event | Next state | Result |
+| ------------- | ---------------- | ---------- | ----------------------- |
+| Queued        | Cancel           | Canceled   | Skip the job            |
+| Running       | Cancel           | Canceled   | Suppress publication    |
+| Canceled      | Worker finishes  | Canceled   | Ignore the late result  |
+| Complete      | Cancel           | Complete   | Keep the published file |
+
+Cancellation prevents publication. It doesn’t delete a file that’s already available.
+
+## Markdown diagrams
+
+Use a sequence diagram when message order matters and a state diagram when the question is which transitions are possible. Prefer a short trace or table for a single path or lookup.
+
+Use a fenced `mermaid` block where the destination renders it. Otherwise use a text sketch unless the reader asked for Mermaid source. Check the syntax against the supported version. A local preview doesn’t confirm rendering on the host.
+
+These illustrations answer different questions about the same export. Choose the one the reader needs.
+
+**Why didn’t the file appear?** A sequence shows that cancellation reached the service before the result.
+
+```mermaid
+sequenceDiagram
+    Client->>Service: Cancel export
+    Service-->>Client: Canceled
+    Worker->>Service: Deliver file
+    Note over Service: Discard late result
+```
+
+**When can I cancel?** A state diagram shows the alternatives. A completed export cannot transition to canceled.
+
+```mermaid
+stateDiagram-v2
+    Queued --> Running: Start
+    Queued --> Canceled: Cancel
+    Running --> Canceled: Cancel
+    Running --> Complete: Publish
 ```
 
 ## Change — What do I need to edit?

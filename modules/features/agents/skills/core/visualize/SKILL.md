@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Use when the user wants a diagram, graph, chart, timeline or interactive graphic, not a plain-text sketch or table.
+description: Use when the user wants a rendered chart, SVG diagram or interactive HTML graphic, not Markdown.
 ---
 
 # Visualize

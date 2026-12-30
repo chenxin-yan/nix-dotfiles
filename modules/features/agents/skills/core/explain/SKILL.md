@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Use when the user wants to understand a concept or change, map how parts fit together, or follow a text sketch, code example or walkthrough.
+description: Use when the user wants to understand a concept or change, map how parts fit together, or see a Markdown diagram (including Mermaid).
 ---
 
 # Explain
@@ -10,12 +10,13 @@ Start from what the reader knows. Answer simple questions directly. For deeper e
 Choose the simplest form that answers the question:
 
 - **Concept:** Define unfamiliar terms. Vary one detail in a familiar example to show why it matters.
-- **Structure:** Map how the parts connect and what passes between them. Distinguish decision makers from advisers and record owners from readers.
-- **Flow:** Follow one input. Show how its values change and what runs next.
-- **Change:** Show what the caller does and sees before and after. If the change is structural, show the difference in the tree or flow itself.
+- **Structure:** Use a tree for nested parts or calls. Distinguish decision makers from advisers and record owners from readers.
+- **Flow:** Trace one input through the handoffs. Show where its value changes, not just which functions run.
+- **Decision:** Use pseudocode for the rule or a table when the reader needs to look up outcomes by condition. For state changes, show the current state, event and next state.
 - **Comparison:** Show how each option handles the same task.
+- **Change:** Show what the caller does and sees before and after. If the structure stays recognizable, mark the changes on the relevant code, tree or flow with a focused diff.
 
-For text sketches, pseudocode, diffs and tables, read the matching section of [Examples](references/examples.md).
+For sketches, pseudocode, diffs, tables and Markdown diagrams, read the matching section of [Examples](references/examples.md).
 
 Use [Walkthrough](references/walkthrough.md) to pace a guided explanation, handle follow-ups or resume where the reader stopped.
 
