@@ -83,7 +83,10 @@
           ];
           keybinding = {
             universal = {
-              quit = "Q";
+              quit = [
+                "Q"
+                "<ctrl+c>"
+              ];
               quitWithoutChangingDirectory = "q";
             };
           };
