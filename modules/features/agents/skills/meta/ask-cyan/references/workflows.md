@@ -44,7 +44,8 @@ Start with the result you still need. **→** means one result can inform the ne
 
 - **Assess the implementation:** `code-review` for one verdict on correctness, design and simplicity.
 - **Sync or restack branches:** `update-branch`. Say “local only” if you don’t want a push.
-- **Draft or open a PR or stack:** `open-pr`.
+- **Write or revise a PR description:** `pr`.
+- **Open a PR or stack, or publish a revised description:** `open-pr`.
 - **Give feedback on a PR or stack:** `pr-review`.
 - **Respond to feedback on your work:** `address-feedback`.
 - **Follow an existing PR through CI and bot reviews:** `babysit-pr`. Distinguish watching from fixing.
