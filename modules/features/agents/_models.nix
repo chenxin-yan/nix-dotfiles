@@ -27,7 +27,9 @@ in
   delegation = ''
     ## Delegation preferences
 
-    These are my model choices when delegating, not permission to delegate. My current request takes precedence. Check live availability and ask before dropping or substituting a model.
+    These are my model choices when delegating, not permission to delegate. My current request takes precedence. Ask before dropping or substituting a model.
+
+    Check live capabilities before choosing a provider. Prefer Pi when it can run the child task with the requested model.
 
     - Inherit the parent model for ordinary work. Prefer ${sonnet.name} for exploration and research.
     - Prefer ${neon.name} for drafting and editing natural-language text.
