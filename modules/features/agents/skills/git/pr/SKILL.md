@@ -25,7 +25,7 @@ Follow the requested format or project template. Fit the explanation and proof t
 
 Use `distill` to identify the problem or goal, the decision and who sees a difference. Lead with that, not the ticket, review order or a list of edits. A reviewer should understand what changes and why it matters without opening the issue or diff.
 
-Use `explain` for the smallest clear answer to the reviewer’s question, including diagrams in Markdown. Prefer prose when it’s just as clear. Use `visualize` only for a separate graphical artifact. Put the illustration beside the point it explains.
+Use `explain` to choose the smallest representation that makes the change clear. For changes to interfaces, behavior or architecture, show what changes for the caller or how the parts fit together. Use prose alone when a representation would add no information. Put each representation beside the point it explains. Use `visualize` only for a separate graphical artifact.
 
 ## Verification
 
