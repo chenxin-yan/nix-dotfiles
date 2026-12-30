@@ -23,7 +23,7 @@ Make the relationship visible through layout, shapes or scale. Choose the simple
 
 ## Deliver and verify
 
-Render the graphic where the reader can see it. Return diagram source alone only when requested. A text sketch or table is not a substitute for the graphic.
+Render the graphic where the reader can see it. Native Markdown diagrams count when the destination renders them. Otherwise, return source alone only when requested. A text sketch or table is not a substitute for a requested graphic.
 
 If no suitable renderer is available, or the user wants portable HTML, read [offline HTML](references/html.md). If a required format is unavailable, ask before substituting another.
 

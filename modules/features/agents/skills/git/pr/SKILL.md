@@ -25,18 +25,11 @@ Follow the requested format or project template. Fit the explanation and proof t
 
 Use `distill` to identify the problem or goal, the decision and who sees a difference. Lead with that, not the ticket, review order or a list of edits. A reviewer should understand what changes and why it matters without opening the issue or diff.
 
-Choose the smallest view that makes the decision clear. Use `explain` for a focused diff of a caller, a tree showing where responsibility moved or a trace of one input. Use `visualize` for a diagram when the host supports it. Plain prose is enough when it shows the change just as clearly.
-
-For example, a sketch can show why invalid requests no longer enter a queue:
-
-```diff
-- submit → enqueue → worker validates
-+ submit → validate → enqueue → worker
-```
+Prefer prose when it’s just as clear. Use `explain` to choose the smallest example, table or sketch that answers the reviewer’s question. Use `visualize` when a diagram clarifies a relationship or sequence and the host can render it. Put the illustration beside the point it explains.
 
 ## Verification
 
-Pair each material claim with an observed result. Compare the same case before and after when possible. For the queue example: “Same invalid request. Before: 202 and a failed job. After: 400 and no job.” Use actual observations, not the sketch or a list of passing checks. Identify failures and gaps.
+Pair each material claim with an observed result. Compare the same case before and after when possible. For example: “The same invalid request used to return 202 and enqueue a job. Now it returns 400 and creates no job.” An illustration or a list of passing checks doesn’t prove the behavior. Identify failures and gaps.
 
 Choose proof by what users experience, even for logic-only changes. If a UI interaction lacks current proof, record it or take ordered screenshots when recording is unavailable. For example, show what happens to unsaved input during a background refresh.
 

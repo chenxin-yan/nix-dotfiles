@@ -22,6 +22,6 @@ For a plan or preview, stop before changing branches or publishing.
 2. For new PRs, prepare branches in review order. Commit only approved changes by layer. Preserve unrelated edits. Before pushing, check the commits and diff reviewers will see. Verify each layer on its own base and the combined result. Use `update-branch` for any needed sync within the same approvals.
 3. For each description, check the proof against the claims. Reuse valid embeds. If the user declines an upload or you can’t capture or share the media, describe the observed result or gap in the PR. Tell the user why you omitted the media.
 4. Work bottom-up. Recheck remote head and base tips before each submission. Reuse matching PRs. Set the head and base explicitly on creation. After a failure or timeout, check what succeeded before retrying.
-5. Confirm the saved head, base, state, title and body. Check that embedded images or videos render and verify [issue closures](issue-links.md). Flag anything you can’t confirm.
+5. Confirm the saved head, base, state, title and body. Check that diagrams, images and videos render and verify [issue closures](issue-links.md). Flag anything you can’t confirm.
 
 Return links, heads, bases and states in review order, plus any inactive or mismatched issue links. If blocked, identify the first unfinished layer and why. Opening a PR doesn’t prove that checks or reviews passed.
