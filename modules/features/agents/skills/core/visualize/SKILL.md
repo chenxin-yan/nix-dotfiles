@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Use when the user wants a diagram, graph, chart, timeline or interactive graphic, not a plain-text sketch or table.
+description: Use when the user wants a rendered graphic, such as an HTML visualization, SVG diagram, chart or interactive timeline. Skip Markdown diagrams, text sketches and tables.
 ---
 
 # Visualize
@@ -23,7 +23,7 @@ Make the relationship visible through layout, shapes or scale. Choose the simple
 
 ## Deliver and verify
 
-Render the graphic where the reader can see it. Native Markdown diagrams count when the destination renders them. Otherwise, return source alone only when requested. A text sketch or table is not a substitute for a requested graphic.
+Render the graphic where the reader can see it. Return diagram source alone only when requested. A text sketch or table is not a substitute for the graphic.
 
 If no suitable renderer is available, or the user wants portable HTML, read [offline HTML](references/html.md). If a required format is unavailable, ask before substituting another.
 

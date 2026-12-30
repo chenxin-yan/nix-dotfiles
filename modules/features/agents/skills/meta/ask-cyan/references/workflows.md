@@ -7,7 +7,8 @@ Start with the result you still need. **→** means one result can inform the ne
 - **Big picture or guided tour:** `explain` how the parts fit together, at your pace.
 - **One behavior:** `explain` a real request with a call tree or before-and-after values.
 - **Too much detail:** `distill` the core idea.
-- **Graphical overview:** `visualize` the connections in a diagram.
+- **Diagram in Markdown:** `explain` with a text sketch or Mermaid.
+- **Rendered graphic:** `visualize` the connections in an SVG or interactive HTML page.
 - **Set up local development:** `setup-dev-loop` lets agents run their changes, observe the result and try again. For proof of one change, use `verify`.
 
 ## “Help me design this as I learn.”

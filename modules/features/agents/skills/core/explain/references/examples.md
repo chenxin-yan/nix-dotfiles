@@ -53,6 +53,34 @@ otherwise:          take up to limit matching rows
 
 Cancellation prevents publication. It doesn’t delete a file that’s already available.
 
+## Markdown diagrams
+
+Use a sequence diagram when message order matters and a state diagram when the question is which transitions are possible. Prefer a short trace or table for a single path or lookup.
+
+Use a fenced `mermaid` block where the destination renders it. Otherwise use a text sketch unless the reader asked for Mermaid source. Check the syntax against the supported version. A local preview doesn’t confirm rendering on the host.
+
+These illustrations answer different questions about the same export. Choose the one the reader needs.
+
+**Why didn’t the file appear?** A sequence shows that cancellation reached the service before the result.
+
+```mermaid
+sequenceDiagram
+    Client->>Service: Cancel export
+    Service-->>Client: Canceled
+    Worker->>Service: Deliver file
+    Note over Service: Discard late result
+```
+
+**When can I cancel?** A state diagram shows the alternatives. A completed export cannot transition to canceled.
+
+```mermaid
+stateDiagram-v2
+    Queued --> Running: Start
+    Queued --> Canceled: Cancel
+    Running --> Canceled: Cancel
+    Running --> Complete: Publish
+```
+
 ## Change — What do I need to edit?
 
 ```diff
