@@ -11,11 +11,13 @@ Preserve behavior and public contracts. For review only, return findings without
 
 Review the full scope unless asked to sample. Track coverage and report gaps.
 
-Check complexity, tests and comments against `engineering.md` unless the user names a subset. What would break or become harder to understand if you removed something?
+Check all three areas unless the user names a subset. What would break or become harder to understand if you removed something?
 
-- **Complexity:** Look for dead code, needless layers, unused options and repeated decisions. Check public exports, configuration, dynamic references and external consumers before calling code dead.
-- **Tests:** Remove one-off probes, tautologies, upstream-only checks and unused helpers or fixtures. Combine tests only if they cover the same failures, boundaries, environments and contracts.
-- **Comments:** Remove restatements and fix stale explanations while preserving non-obvious constraints, trade-offs and workaround reasons.
+- **Complexity:** Look for dead code, needless layers, unused options and repeated decisions. Check public exports, configuration, dynamic references and external consumers. Keep independent rules separate even when they look alike. Don’t shift complexity to callers or lose error handling and safeguards.
+- **Tests:** What regression in our code, configuration or integration would each assertion catch? Flag assertions that only verify upstream behavior.
+  - Remove one-off probes, tautologies and checks that only confirm setup or mirror the implementation. If that leaves a gap, test the caller’s result against an independent expectation.
+  - Combine tests only if they cover the same failures, boundaries, environments and contracts. Remove unused helpers and fixtures.
+- **Comments:** Remove restatements and correct stale explanations. Preserve non-obvious constraints, trade-offs and reasons for workarounds.
 
 Before proposing removal of a patch or workaround, use `verify` for any missing proof that the current version works without it. Remove its `TODO:` only with the approved change.
 

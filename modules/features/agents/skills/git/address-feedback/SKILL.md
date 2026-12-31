@@ -17,7 +17,9 @@ Read every page of reviews, PR comments, threads and replies. If nothing remains
 
 Check claims and proposed fixes separately against current code, callers and requirements. Trust evidence over rank, confidence or consensus. For unverified claims, propose a check, not a promised fix.
 
-Weigh the fix’s complexity and regression risk against the harm of leaving the issue alone. If the fix spreads to more callers or needs new abstractions or exceptions whose cost outweighs the benefit, stop and recommend deferral—or flag it for a decision if a requirement or safeguard would stay unmet.
+Compare the likely harm of leaving the issue alone with the complexity, maintenance and regression risk of the smallest effective fix.
+
+Reassess if the fix spreads to more callers or needs new abstractions or exceptions. If the cost outweighs the benefit, stop and recommend deferral. If that would leave a requirement or safeguard unmet, flag it for a decision rather than treating it as settled.
 
 Acknowledge valid points even when you decline the suggestion. Explain the trade-off and offer a narrower alternative when useful. Ask before expanding the contract.
 
@@ -41,14 +43,14 @@ For read-only work, triage, drafts or local fixes only, stop here.
 
 For missing approvals, show one `## Plan` with the patch, checks, commits, branch updates and pushes. Highlight any history rewrite. List proposed resolutions and reply destinations with exact wording unless delegated. Ask **“Approve this plan?”** once.
 
-Recheck remote revisions and threads before acting. Commit approved fixes and use `update-branch` for approved branch updates.
+Recheck remote revisions and threads. Commit approved fixes and use `update-branch` for approved branch updates.
 
 ## Close approved threads
 
 A thread is settled only when every concern has a visible fix, a verified answer or an agreed decision. Rejecting a proposed fix doesn’t settle a valid issue.
 
-1. Skip resolved or out-of-scope threads, and confirm any required fix is visible on the affected PRs.
-2. A direct fix in this pass needs no posted reply if it covers the whole thread (still provide any requested human-thread draft above). Otherwise explain the outcome inline, including declines, prior fixes and duplicates, citing evidence or an agreed follow-up. Confirm delivery.
-3. Recheck latest replies and scope, resolve only if still authorized and settled, and confirm resolution.
+1. Check the latest replies and confirm any required fix is visible on the affected PRs. Skip resolved or out-of-scope threads.
+2. A direct fix in this pass needs no posted reply if it covers the whole thread (still provide any requested human-thread draft above). Otherwise explain the outcome inline, including declines, prior fixes and duplicates. Cite evidence or an agreed follow-up. Confirm delivery.
+3. Recheck status, scope and replies. Resolve only if still authorized and settled. Confirm resolution.
 
 Check what succeeded before retrying. Renew approval for changes to scope, history rewrites, destinations or non-delegated wording. Report confirmed actions and open items.

@@ -16,7 +16,7 @@ Stop at the requested result. Read-only permits requested drafts in chat, not ch
 
 Inspect the full stack bottom-up: each PR’s purpose, base, head, diff and discussion. Check each layer against its base, then check the combined result. Report only on the requested PRs.
 
-Use `code-review` for each requested PR, passing stack context, requirements and revisions. Reviewers never post. If required reviewers are missing, mark that PR blocked.
+Use `code-review` for each requested PR with its own independent reviewers. Pass the stack context, requirements and revisions. Run one parallel batch where supported. Reviewers never post. If required reviewers are missing, mark that PR blocked.
 
 Check all pages of threads. Raise each issue once on the PR that needs the fix. Flag inherited risks without commenting elsewhere. Suggest splitting unrelated additions; don’t block on unrelated discoveries.
 

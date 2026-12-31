@@ -20,7 +20,7 @@ Use `prompt-agent` to brief workers on the task, limits and evidence to return. 
 
 ## Verify and report
 
-Wait for worker results before concluding. On failure, preserve partial work and get approval before switching execution methods.
+Use the harness to wait for results. On failure, preserve partial work and get approval before switching execution methods.
 
 Collect independent reviews before sharing conclusions. Keep supported findings and resolve disagreements with evidence. Never replace a required independent review with your own.
 

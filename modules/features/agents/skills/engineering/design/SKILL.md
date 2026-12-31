@@ -11,11 +11,13 @@ Design stops at the proposal; it doesn’t authorize implementation. Start with 
 
 Study related interfaces and existing callers. If there are no callers yet, sketch a realistic example and label it as such. Separate requirements and agreed decisions from habits. Could you reuse what exists or move a decision instead of adding a feature?
 
+Check a convention’s original guidance and why it works for similar callers. Does it fit yours?
+
 For public APIs, libraries, frameworks or extension points, use [Designing interfaces](references/interfaces.md) to check what first-time callers must know.
 
 ## Find a simple model
 
-Apply `engineering.md`’s design and convention principles: describe the design in a few rules, name who owns the data, decisions and actions, and show which parts a likely change would touch.
+Describe the design in a few rules. Who owns the data, makes each decision and performs each action? Pick a likely change and show which parts would need edits. Keep a boundary if it hides complexity from callers or lets two parts change independently.
 
 ## Try it from the caller’s side
 

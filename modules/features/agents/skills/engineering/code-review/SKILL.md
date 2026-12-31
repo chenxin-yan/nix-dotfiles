@@ -19,13 +19,13 @@ A code review request authorizes and requires independent reviewers. Use `swarm`
 
 If a required reviewer or review area is missing, report the blocker instead of giving a verdict.
 
-A review doesn’t require a diff. Flag omissions and unrelated additions, not necessary safeguards. A preference alone isn’t a defect.
+A review doesn’t require a diff. For changes, check the base, head and local edits. Flag omissions and unrelated additions, not necessary safeguards. Check project standards and idioms for the installed version. A preference alone isn’t a defect.
 
 ## Check the evidence
 
 The coordinator owns shared checks. Use `verify` to assess evidence from this task. Reuse results when the revision and conditions match. For requested fresh checks or gaps that could change the verdict, assign each check once. Share observations, not conclusions.
 
-Try to disprove findings. For design findings, show a concrete consequence or simpler alternative. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
+Try to disprove findings. For design findings, show a concrete consequence or simpler alternative. Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
 
 ## Write one review
 

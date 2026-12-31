@@ -1,41 +1,83 @@
 # Common workflows in Cyan’s skill library
 
-Start with the result you still need; skip earlier steps when you already have them. **→** means one result can inform the next, not that both must run. For single-skill outcomes, see [Mental models](mental-models.md).
+Start with the result you still need. **→** means one result can inform the next step, not that both skills must run. Check the available definitions before recommending a path.
 
-## “Build or design a feature”
+## “I’m new to this codebase.”
 
-- **Unclear requirements:** `grill` → `specify`.
-- **Uncertain approach:** `ideate` / `research` → `evaluate` (add `second-opinion` if independent model judgment could change a high-stakes call).
-- **Decide iteratively together:** request `workshop` **by name** → optional `create-ticket` (design agreement isn’t approval to file). For a proposal alone, use `design`.
-- **Unproven assumption:** `prototype` before committing to a design.
-- **Clear scope:** `implement` (or `tdd` for test-first), then `verify` if fresh proof is needed.
+- **Big picture or guided tour:** `explain` how the parts fit together, at your pace.
+- **One behavior:** `explain` a real request with a call tree or before-and-after values.
+- **Too much detail:** `distill` the core idea.
+- **Diagram in Markdown:** `explain` with a text sketch or Mermaid.
+- **Rendered graphic:** `visualize` the connections in an SVG or interactive HTML page.
+- **Set up local development:** `setup-dev-loop` lets agents run their changes, observe the result and try again. For proof of one change, use `verify`.
 
-## “Pick up or triage work”
+## “Help me design this as I learn.”
 
-- **Mixed backlog:** `triage` to rank by urgency, or `create-ticket` (calls `specify` only for missing requirements).
-- **Take over one ticket:** request `pickup` **by name** (recommends without edits, or passes a self-contained brief to `implement` for one local change—no commit or push). Skip `pickup` if you already have a clear brief.
+- **Decide together:** Request `workshop` by name: “Use workshop to design the retry API with me. I know TypeScript but not delivery guarantees.” For a proposal alone, ask for `design`.
+- **Resume:** Bring the decision record. Start with the first open choice that could change what you build.
+- **Turn decisions into tickets:** `workshop` offers a draft when a decision is worth tracking. You can also go straight to `create-ticket`. Agreeing on the design doesn’t approve filing.
 
-## “Investigate a slowdown or drop workarounds”
+## “Build this feature.”
 
-- **Slowdown:** `diagnose` → `implement` → `verify` → `benchmark` for claimed speedups.
-- **Workarounds:** `audit` (check what still applies) → `upgrade` (if a fix shipped upstream) → `prune` (remove verified-obsolete workaround and its `TODO:` together).
+- **Unclear requirements:** `grill` → `specify` the agreed behavior.
+- **Uncertain approach:** `research` → `evaluate` the alternatives.
+- **Unproven assumption:** `prototype` the smallest experiment that could settle it.
+- **Clear scope:** `implement` a verified local change. For test-first work, use `tdd`.
+
+## “This got slower.”
+
+- **Unknown cause:** `diagnose` the bottleneck.
+- **Known cause:** `implement` the fix → `verify` the affected behavior.
+- **Claimed speedup:** `benchmark` both versions on the same workload and check that they did equivalent work.
+
+## “Sort out this backlog.”
+
+- **Mixed issues and PRs:** `triage` groups related work by urgency and recommends a next action for each item. A proposed fix doesn’t close an incident.
+- **New ticket:** `create-ticket` reuses your spec and calls `specify` only for missing requirements. Approve the destination and wording before filing.
+
+## “Take over a ticket.”
+
+- **Choose:** Request `pickup` by name: “Use pickup to recommend the next unblocked v1 task.” It checks for the first ready task in priority order, using `triage` only if the order is missing. No edits.
+- **Build:** “Use pickup to take over #12” or “Use pickup to choose and implement one v1 task.” It checks current work and gives `implement` a self-contained brief for one local change. No commit or publication.
+- **Already have a clear brief?** Go straight to `implement`. It doesn’t need a ticket.
+
+## “Get this ready for review.”
+
+- **Assess the implementation:** `code-review` for one verdict on correctness, design and simplicity.
+- **Sync or restack branches:** `update-branch`. Say “local only” if you don’t want a push.
+- **Write, revise or open a PR or stack:** `pr`. A request for wording alone stops at a local draft.
+- **Give feedback on a PR or stack:** `pr-review`.
+- **Respond to feedback on your work:** `address-feedback`.
+- **Follow an existing PR through CI and bot reviews:** `babysit-pr`. Distinguish watching from fixing.
+- **Take an agreed change from implementation to a PR ready for human review:** request `one-prompt` by name.
 
 ## “Which kind of review do I need?”
 
-Choose the question and scope separately (a function, a PR or a whole codebase):
+Choose the question and scope separately. Each of these can cover a function, a PR or a whole codebase.
 
-- **General readiness verdict:** `code-review` (requires independent reviewers via `swarm`; read-only).
-- **Focused correctness/safety check:** `review` (direct, no delegation).
-- **Review a PR or stack (with staged comments/submission):** `pr-review`.
-- **Demonstrate one claim:** `verify`. **Systemic risks:** `audit`. **Cleanup plan:** `prune`. **Prevent recurrence:** `guardrails`.
+- **Is this ready?** `code-review` requires independent reviewers through `swarm`. You get one read-only assessment of correctness, design and simplicity.
+- **Does this work as promised?** `review` checks correctness and safety directly, without launching other reviewers.
+- **Can you demonstrate it?** `verify` tests a specific claim through the real interface.
+- **Which risks matter most?** `audit` looks for gaps, patterns and underlying causes.
+- **What can we simplify?** `prune` proposes cleanup and separates optional refactors. It applies only approved changes and checks that behavior stays the same.
+- **Recurring mistake:** `guardrails` to remove the cause or catch it automatically.
 
-## “Ship a change”
+## “Can we drop these workarounds?”
 
-- **Step by step:** `code-review` → `update-branch` (say “local only” to skip pushing) → `pr` (wording alone stops locally) → `address-feedback` / `babysit-pr` (watch-only is read-only).
-- **End to end for an agreed change:** request `one-prompt` **by name** (runs `implement` → `code-review` → `pr` → `babysit-pr`).
+- **Not sure what still applies:** ask `audit` to revisit all TODOs and patches against the installed versions.
+- **The fix shipped in a newer version:** `upgrade` to assess that release before adopting it.
+- **Already verified without the workaround:** use `prune` to propose removing the exception and its TODO together.
 
-## “Pause, resume or improve how agents work”
+## “Write this up.”
 
-- **Resume a thread:** `reorient` for current state, or request `catch-up` **by name** for a strictly read-only check of what changed (no tests, services or branch edits).
-- **Transfer work:** `handoff` for ongoing work; `prompt-agent` for a new bounded assignment.
-- **Inspect agent behavior:** request `reflect` **by name** for one action; `retro` for recurring patterns across sessions.
+- **For people:** `prompt-human` for a chat message or reply, `writing-for-humans` for a standalone piece such as an announcement or guide.
+- **For an agent:** `prompt-agent` for one assignment or `writing-for-agents` for lasting instructions.
+- **Destination:** Choose separately. A draft in chat isn’t permission to publish.
+
+## “Where do we go from here?”
+
+- **Explain where we are:** `reorient`.
+- **Check whether an old thread still needs work:** request `catch-up` by name. It checks what changed before using `reorient` for a short recap. It doesn’t sync branches or resume work.
+- **Someone else will continue:** `handoff`.
+- **Understand one agent action:** request `reflect` by name.
+- **Improve the agent system:** `retro` to learn from session history across the harnesses and machines you choose.
