@@ -96,7 +96,7 @@ in
               hosts = lib.concatMapAttrsStringSep "\n" (
                 name: host:
                 "- `${name}` (${host.system})"
-                + lib.optionalString (host.description != "") " — ${host.description}"
+                + lib.optionalString (host.description != "") ": ${host.description}"
               ) hosts;
             };
           }

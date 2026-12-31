@@ -19,9 +19,9 @@ Verify enough to choose the next action. State uncertainties. Ask only for non-s
 
 Use the project’s priorities. Otherwise group concerns under these `##` headings, highest priority first:
 
-- **🔴 Now** — Act immediately to prevent serious harm or unblock critical work.
-- **🟡 Next** — Investigate or schedule soon.
-- **🔵 Later** — Can wait without significant cost.
+- **🔴 Now**: Act immediately to prevent serious harm or unblock critical work.
+- **🟡 Next**: Investigate or schedule soon.
+- **🔵 Later**: Can wait without significant cost.
 
 Weigh impact, dependencies and available workarounds. Rank by urgency, not confidence. Suspected data loss can warrant immediate investigation.
 

@@ -2,7 +2,7 @@
 
 Use names and values from the actual case. Label invented examples like these as illustrations.
 
-## Structure — Which component applies the default limit?
+## Structure: Which component applies the default limit?
 
 Direct exports return no rows. Background exports can return up to 100. Both use the same parser and exporter.
 
@@ -15,7 +15,7 @@ cli.ts parses --limit 0 as the number 0
 
 The parser and queue preserve zero. Only the worker applies a default: `job.limit || 100` treats zero as false. With `--limit 1`, both paths pass 1.
 
-## Flow — What happens to my input?
+## Flow: What happens to my input?
 
 ```text
 run(["--limit", "100"])
@@ -34,7 +34,7 @@ If the question is what reaches the file, trace the data instead of the calls:
 "100" → limit 100 → 73 matching rows → CSV with 73 data rows
 ```
 
-## Decision — How does `export.ts` apply the limit?
+## Decision: How does `export.ts` apply the limit?
 
 ```text
 if limit is missing: use the default
@@ -42,7 +42,7 @@ if limit is zero:   return no rows
 otherwise:          take up to limit matching rows
 ```
 
-## Decision — Can I cancel an export?
+## Decision: Can I cancel an export?
 
 | Current state | Event | Next state | Result |
 | ------------- | ---------------- | ---------- | ----------------------- |
@@ -81,7 +81,7 @@ stateDiagram-v2
     Running --> Complete: Publish
 ```
 
-## Change — What do I need to edit?
+## Change: What do I need to edit?
 
 ```diff
 - const url = await exportReport(100);
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 Only the argument changed. The caller still gets a URL. For new code the reader needs to copy, show a complete snippet instead of a diff.
 
-## Change — Where does validation happen now?
+## Change: Where does validation happen now?
 
 For changes to a call tree, component hierarchy, file layout or control flow, mark additions and removals on the sketch itself. Keep enough context to show ownership and order. Label it as a sketch, not a source patch.
 
@@ -108,7 +108,7 @@ Export flow (sketch):
 
 The caller now learns about invalid options immediately. Previously the request entered the queue and the worker rejected it.
 
-## Comparison — What does each option give me?
+## Comparison: What does each option give me?
 
 | For the same 100-row limit | Direct export                        | Background export                      |
 | -------------------------- | ------------------------------------ | -------------------------------------- |

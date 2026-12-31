@@ -22,9 +22,9 @@ Distinguish local customizations from temporary fixes. A closed issue doesn’t 
 Skip this report for approved work. If there are no updates, say so without a table and stop. By default, use these `##` headings in order for assessments and proposals:
 
 - **Updates:** Use the exact table header `| Item | Version | Action | Evidence |`. Show current → target in each version cell. Group dependent updates and cite sources.
-  - **Adopt** — recommend now.
-  - **Defer** — wait for a prerequisite or more evidence.
-  - **Avoid** — unsuitable even if all prerequisites are met.
+  - **Adopt**: recommend now.
+  - **Defer**: wait for a prerequisite or more evidence.
+  - **Avoid**: unsuitable even if all prerequisites are met.
 - **Risks:** Flag breaking changes, required migrations and gaps in verification. Omit this section if none apply.
 - **Plan:** Omit for assessments. For changes that need approval, state what to change, how to verify it and which checks are blocked. Ask once: **Approve this plan?**
 
