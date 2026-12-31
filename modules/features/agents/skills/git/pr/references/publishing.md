@@ -4,7 +4,7 @@
 
 - **Open a PR or stack:** A direct request authorizes the title, description and publication at a clear destination, including necessary in-scope commits and non-force pushes. “Open a draft PR” creates a remote draft.
 - **Edit an existing PR:** Confirm the destination and get approval for the final wording unless explicitly delegated. Reread the current title and body and change only the agreed text. A wording edit requires no branch changes or pushes.
-- **Upload media:** Neither request authorizes uploads. Show new redacted media with the draft, warn that uploads may be public immediately and wait for separate approval before uploading or publishing.
+- **Upload media:** Neither request authorizes uploads. Wait for separate approval after showing redacted media with the draft.
 
 Respect narrower limits. As a helper, use only the caller’s approvals. Ask once for missing decisions or approvals. Don’t ask again for those already given.
 

@@ -31,7 +31,7 @@ Use `explain` to choose the smallest representation that makes the change clear.
 
 Pair each material claim with an observed result. Compare the same case before and after when possible. For example: “The same invalid request used to return 202 and enqueue a job. Now it returns 400 and creates no job.” An illustration or a list of passing checks doesn’t prove the behavior. Identify failures and gaps.
 
-Choose proof by what users experience, even for logic-only changes. If a UI interaction lacks current proof, record it or take ordered screenshots when recording is unavailable. For example, show what happens to unsaved input during a background refresh.
+Choose proof by what users experience, even for logic-only changes—for example, what happens to unsaved input during a background refresh. Prepare proof as part of the draft, even when the user hasn’t asked for it. Follow “Show the proof” in `verify`. Reuse evidence from this task when the revision and conditions match, and use `verify` for gaps or requested fresh checks within the user’s limits.
 
 @media-evidence@
 
