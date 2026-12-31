@@ -84,7 +84,8 @@ wt_line() {
       t=$(mtime "$t")
       [ "$t" -gt "$newest" ] && newest=$t
     done
-    idle=$(((now - newest) / 86400))
+    # Unknown mtime must not look like inactivity since the Unix epoch.
+    [ "$newest" -gt 0 ] && idle=$(((now - newest) / 86400))
     printf '%s\n' "$in_use" | grep -qF "$w/" && flags="$flags,live"
   fi
   printf 'WT\t%s\t%s\tdirty=%s\tunpushed=%s\tidle_days=%s\t%s\n' \
@@ -92,15 +93,28 @@ wt_line() {
 }
 
 emit_repo() {
-  local gd=$1 display=$2 w='' b='' flags='' first=,primary refs line
-  refs=$(git --git-dir="$gd" for-each-ref --format='%(upstream)|%(upstream:track)' refs/heads 2>/dev/null)
+  local gd=$1 display=$2 w='' b='' flags='' first=,primary refs stashes_out wt_out line
+  local branches=- gone=- no_upstream=- stashes=-
+  if refs=$(git --git-dir="$gd" for-each-ref --format='%(upstream)|%(upstream:track)' refs/heads 2>/dev/null); then
+    branches=$(printf '%s' "$refs" | grep -c .)
+    gone=$(printf '%s' "$refs" | grep -c '|\[gone\]$')
+    no_upstream=$(printf '%s' "$refs" | grep -c '^|')
+  else
+    printf 'Failed to list refs for %s\n' "$display" >&2
+  fi
+  if stashes_out=$(git --git-dir="$gd" stash list 2>/dev/null); then
+    stashes=$(printf '%s' "$stashes_out" | grep -c .)
+  else
+    printf 'Failed to list stashes for %s\n' "$display" >&2
+  fi
   printf 'REPO\t%s\tbranches=%s\tgone=%s\tno_upstream=%s\tstashes=%s\n' "$display" \
-    "$(printf '%s' "$refs" | grep -c .)" \
-    "$(printf '%s' "$refs" | grep -c '|\[gone\]$')" \
-    "$(printf '%s' "$refs" | grep -c '^|')" \
-    "$(git --git-dir="$gd" stash list 2>/dev/null | wc -l | tr -d ' ')"
-  # Porcelain records end on a blank line; the echo closes the last one.
-  { git --git-dir="$gd" worktree list --porcelain 2>/dev/null; echo; } | while IFS= read -r line; do
+    "$branches" "$gone" "$no_upstream" "$stashes"
+  if ! wt_out=$(git --git-dir="$gd" worktree list --porcelain 2>/dev/null); then
+    printf 'Failed to list worktrees for %s\n' "$display" >&2
+    return 0
+  fi
+  # Porcelain records end on a blank line; the trailing newline closes the last one.
+  { printf '%s\n\n' "$wt_out"; } | while IFS= read -r line; do
     case $line in
       worktree\ *)
         w=${line#worktree } b=detached flags=$first
@@ -182,10 +196,19 @@ tmp_dirs=(/tmp/)
 tmp_dirs+=("$HOME/tmp")
 for d in "${tmp_dirs[@]}"; do
   [ -d "$d" ] || continue
-  printf 'TMP\t%s\tentries=%s\tolder_%sd=%s\n' "$d" \
-    "$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" 2>/dev/null | wc -l | tr -d ' ')" \
-    "$idle_days" \
-    "$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" -mtime +"$((idle_days - 1))" 2>/dev/null | wc -l | tr -d ' ')"
+  entries=-
+  older=-
+  if tmp_out=$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" 2>/dev/null); then
+    entries=$(printf '%s' "$tmp_out" | grep -c .)
+  else
+    printf 'Partial temp scan for %s\n' "$d" >&2
+  fi
+  if tmp_old=$(find "$d" -mindepth 1 -maxdepth 1 -user "$user" -mtime +"$((idle_days - 1))" 2>/dev/null); then
+    older=$(printf '%s' "$tmp_old" | grep -c .)
+  else
+    printf 'Partial aged temp scan for %s\n' "$d" >&2
+  fi
+  printf 'TMP\t%s\tentries=%s\tolder_%sd=%s\n' "$d" "$entries" "$idle_days" "$older"
 done
 
 # etime carries a day field ("12-03:04:05") only past 24 hours. System and
