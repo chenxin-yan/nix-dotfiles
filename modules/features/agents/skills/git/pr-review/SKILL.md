@@ -27,13 +27,15 @@ Check all pages of threads. Raise each issue once on the PR that needs the fix. 
 - **Proof:** When an example makes a finding easier to judge, show it with the finding and include it in the draft comment. Keep the comment understandable without opening an attachment.
 - **Suggestions:** Put only exact replacement lines for verified, standalone edits in a `suggestion` fence. Explain why outside it. Use prose for coordinated changes or open questions.
 
+When attaching media to a draft comment:
+
+@media-evidence@
+
 Start each formal review summary with a short attribution. Omit it from inline comments and replies.
 
 @attribution@
 
 Read [Stage a private review](references/staging.md) before staging or checking a pending review, including plans and dry runs. If private staging is unavailable, keep the draft local.
-
-@media-evidence@
 
 ## Report
 
