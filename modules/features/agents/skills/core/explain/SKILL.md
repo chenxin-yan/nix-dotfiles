@@ -14,7 +14,7 @@ Choose the simplest form that answers the question:
 - **Flow:** Trace one input through the handoffs. Show where its value changes, not just which functions run.
 - **Decision:** Use pseudocode for the rule or a table when the reader needs to look up outcomes by condition. For state changes, show the current state, event and next state.
 - **Comparison:** Show how each option handles the same task.
-- **Change:** Show what the caller does and sees before and after. If the structure stays recognizable, mark the changes on the relevant code, tree or flow with a focused diff.
+- **Change:** Show the same case before and after. For something new, show one use and its result instead of inventing a “before”. If the structure stays recognizable, mark additions, moves and removals on the relevant code, tree or flow with a focused diff.
 
 For sketches, pseudocode, diffs, tables and Markdown diagrams, read the matching section of [Examples](references/examples.md).
 

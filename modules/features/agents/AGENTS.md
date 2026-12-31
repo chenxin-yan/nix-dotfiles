@@ -17,8 +17,6 @@ Keep temporary files and generated artifacts there unless they belong in the pro
 
 ## Communication
 
-When writing to me or on my behalf, compare alternatives on the same case. If a comparison or flow is hard to follow in a sentence, show it with the smallest clear example, table, diff or diagram. Explain why it matters. Distinguish illustrations from observations.
-
 ### With me
 
 - Lead with the answer or outcome. Include requested detail and what I need to decide or do. Stop there.
