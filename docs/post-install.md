@@ -57,6 +57,7 @@ Complete [first boot](installation.md#framework-first-boot) before these checks.
 - [ ] `findmnt -no SOURCE /` reports `/dev/mapper/cryptroot`. `swapon --show` lists `/var/lib/swapfile` (64 GiB).
 - [ ] Compare `/sys/power/resume` with `lsblk -dnro MAJ:MIN /dev/mapper/cryptroot`. Compare `/sys/power/resume_offset` with the first physical page from `sudo filefrag -v -b4096 /var/lib/swapfile`. **Don't hibernate if either differs.** [Update the offset](installation.md#hibernation) if the file was recreated.
 - [ ] Save your work. At the laptop, run `systemctl hibernate`, power back on and confirm the same session returns.
+- [ ] Optional: enable the 80% charge limit in Noctalia → Control Center → Power.
 - [ ] Optional: enroll a fingerprint with `fprintd-enroll` and test with `fprintd-verify`. The login screen still uses your password to unlock the keyring.
 
 ## Servers

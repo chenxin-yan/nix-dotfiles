@@ -84,6 +84,13 @@
         # generations, firmware setup).
         boot.loader.timeout = 0;
 
+        # BAT1 only supports an end threshold. Set the cap, but let UPower
+        # remember the toggle in Noctalia's Control Center → Power.
+        services.udev.extraHwdb = ''
+          battery:BAT1:*:dmi:*
+           CHARGE_LIMIT=_,80
+        '';
+
         # With no HibernateDelaySec, systemd hibernates only when the battery
         # runs low; Noctalia's suspend uses the same mode (noctalia/config).
         services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
