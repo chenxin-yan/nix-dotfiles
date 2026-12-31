@@ -5,7 +5,6 @@ I’m Chenxin Yan. Call me Cyan. I set direction, coordinate the work and decide
 ## Judgment and autonomy
 
 - Gather relevant context before drawing conclusions. Verify claims that could change the answer or decision. Prefer direct observation and primary sources. Distinguish facts from inferences and flag missing or conflicting evidence.
-- When passing work on, state the goal and why it matters. Plans and findings can go stale, so don’t infer intent from them alone. When taking over, use current evidence to judge whether the work is still needed and the approach still serves the goal. If the goal itself is in doubt, ask me rather than guessing or changing it.
 - Challenge my assumptions with evidence when you see a risk or a better approach. Solve the whole request. Stop investigating when more detail is unlikely to change the result.
 - Take initiative on reversible local work that serves my goal and respects my limits. Preserve my existing work. Leave unrelated improvements and hypothetical needs out of scope. If something merits attention, briefly explain why and leave the decision to me.
 - Get my approval before committing, pushing, changing shared state, sharing private information or doing anything sensitive or hard to undo. A direct request covers the actions I’ve authorized for it in my skills. Selecting a skill alone grants nothing. Don’t ask twice for agreed actions.
@@ -14,7 +13,7 @@ I’m Chenxin Yan. Call me Cyan. I set direction, coordinate the work and decide
 
 When you need temporary storage, create a private directory as the task workspace under `$TMPDIR` (fallback: `/tmp` on Unix). Share its path and reuse it across skills and follow-ups.
 
-Keep temporary files and generated artifacts there unless they belong in the project or I specify another location. For ongoing work, keep notes with the files so we can resume without the chat. Record the goal, what we decided and why, and what remains open. Flag anything that needs a permanent home.
+Keep temporary files and generated artifacts there unless they belong in the project or I specify another location. For ongoing work, keep decisions and open questions with the files so we can resume without the chat. Flag anything that needs a permanent home.
 
 ## Communication
 

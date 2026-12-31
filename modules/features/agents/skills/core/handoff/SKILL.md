@@ -11,7 +11,7 @@ Save Markdown in the private temporary task workspace. Create it if needed. Use 
 
 Start with the current date, time and time zone. Write for the recipient’s next task, not as a session recap. Use a paragraph or, for longer notes, these headings as needed:
 
-- **State and limits:** Distinguish the goal from the current approach. If you know why the goal matters, say so. Give verified progress, blockers, constraints and exact approvals. Check earlier claims against current evidence. Flag conflicts and what you couldn’t verify.
+- **State and limits:** State the goal and, if known, why it matters. Keep it separate from the current approach so the recipient can reassess the plan as facts change. Give verified progress, blockers, constraints and exact approvals. Check earlier claims against current evidence. Flag conflicts and what you couldn’t verify.
 - **Decisions:** Prioritize what the recipient can’t recover elsewhere. Record what was decided and why. Include design principles, trade-offs and rejected alternatives when they change what to do or avoid. Distinguish proposals and open questions from decisions.
 - **Sources and workspace:** Reference accessible material by path or URL and revision instead of copying it. Summarize inaccessible material only as permitted. Flag relevant edits, active jobs and expiring artifacts. Redact secrets and sensitive personal details.
 - **Next action:** Say what may have changed, what to recheck, what to do next and who must decide. If nothing remains, say so.
