@@ -156,6 +156,12 @@
         system.stateVersion = "26.05";
       };
 
-    homeManager.home.stateVersion = "26.11";
+    homeManager = {
+      home.stateVersion = "26.11";
+      programs.t3code.clientSettings = {
+        diffLayout = "stacked";
+        environmentIdentificationMode = "artwork";
+      };
+    };
   };
 }

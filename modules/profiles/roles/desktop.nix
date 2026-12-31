@@ -12,7 +12,7 @@
     ghostty
     helium
     obsidian
-    t3code
+    t3code-desktop
     todoist
     vesktop
     viewers # Linux: mpv, imv, zathura
