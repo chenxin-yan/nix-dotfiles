@@ -2,7 +2,7 @@
 
 Finish this sentence: **“When we’re done, I want …”** A **primitive** gives you one useful result, such as a diagnosis. A **workflow** coordinates several steps toward an outcome, such as a review-ready change. Start wherever you are. If you already know the cause, ask for the fix.
 
-This is a map of Cyan’s library, not a list of what’s installed. Check the available definitions before recommending a skill. **By name** means you need to request that skill explicitly. For ways to combine skills, see [Workflow examples](workflows.md).
+This is a map of Cyan’s personal skill library, not a list of what’s installed. Check the available definitions before recommending a skill. **By name** means you need to request that skill explicitly. For ways to combine skills, see [Workflow examples](workflows.md).
 
 ## I want to understand something
 
@@ -93,7 +93,7 @@ Use `reorient` for a status update. Request `catch-up` by name to check whether 
 | Ask Alex in the thread if he can check my PR today.         | `prompt-human`       | A natural chat reply, drafted or sent with your approval.             |
 | Make these release notes useful to customers.               | `writing-for-humans` | Copy tailored to the reader and the decision they need to make.       |
 | Turn this recurring correction into lasting agent guidance. | `writing-for-agents` | A skill, instruction or prompt that applies beyond this conversation. |
-| Let me preview the app I already built.                     | `serve`              | A Cloudflare Quick Tunnel link, who can use it and how access ends.   |
+| Share a temporary preview link to the app I already built.  | `serve`              | A Cloudflare Quick Tunnel link, who can use it and how access ends.   |
 
 ## Same problem, different questions
 

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use when the user wants a general code review, a readiness verdict or an assessment of design, simplicity, idioms or feature creep. Skip focused correctness checks.
+description: Use when the user wants a general code review, a readiness verdict or an assessment of design, simplicity, idioms or feature creep. Skip focused correctness checks and PR or stack reviews.
 ---
 
 # Code review

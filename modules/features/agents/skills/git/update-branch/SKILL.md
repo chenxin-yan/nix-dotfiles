@@ -7,7 +7,7 @@ description: Use when the user wants to bring a branch up to date with its base,
 
 Bring each requested branch up to date with its base and leave its local and remote tips identical.
 
-A direct request to update or restack approves pushing those branches, including necessary protected rewrites. Honor plan-only, local-only and no-push limits. As a helper, use only the caller’s approvals.
+A direct request to update or restack approves pushing those branches, including necessary lease-protected rewrites, not bypassing branch protection. Honor plan-only, local-only and no-push limits. As a helper, use only the caller’s approvals.
 
 1. **Check live state.** Confirm the checkout, base, parents and push destinations. Record the local and live remote tips before changing anything. Check for unfinished operations, local edits and remote-only commits. Resolve uncertainty first.
 2. **Preserve work.** Preserve local edits and remote-only work. Keep a way back to the original tips. Check who depends on the history. Prevent automatic ref updates from moving unrelated branches.

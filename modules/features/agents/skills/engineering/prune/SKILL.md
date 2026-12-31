@@ -1,6 +1,6 @@
 ---
 name: prune
-description: Use when the user wants a cleanup plan or wants to remove unnecessary complexity, redundant tests or stale comments without changing behavior.
+description: Use when the user wants a code cleanup plan or wants to remove unnecessary complexity, redundant tests or stale comments without changing behavior.
 ---
 
 # Prune
