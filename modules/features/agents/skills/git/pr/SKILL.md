@@ -11,7 +11,7 @@ Read [Publishing](references/publishing.md) before planning a stack, opening a P
 
 ## Draft the description
 
-Before drafting or revising any PR summary or description, always read and use `explain` to choose the smallest clear way to show the change. Use the diff against this PR’s base or the supplied material.
+Before drafting or revising a PR summary or description, use `explain` to choose the smallest clear way to show the change. Use the diff against this PR’s base or the supplied material.
 
 For a stack, state the review order and cover only this layer. Reuse approved wording when it still applies. When revising, preserve valid evidence, release constraints and sections maintained by others.
 
