@@ -23,4 +23,4 @@ Read back the saved file. Without this conversation, what would the recipient ha
 Return only:
 
 1. The file’s absolute path.
-2. A short, copyable prompt telling the next agent to read that exact path, what to recheck and how to proceed within scope. If nothing remains, say so instead of assigning work.
+2. A short, copyable prompt telling the next agent to read that exact path. Say what to recheck, how to judge whether the plan still serves the goal and how to proceed within scope. If nothing remains, say so instead of assigning work.
