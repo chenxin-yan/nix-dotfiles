@@ -21,4 +21,4 @@ If nothing qualifies, explain why and what would unblock progress.
 
 For a recommendation, name the ticket, why it’s ready and the first check. Stop there.
 
-For implementation, give `implement` a brief that needs no tracker access: target, existing work, remaining behavior, exclusions, user limits and checks. Stop after one change. Report the ticket, result, verification and gaps together.
+For implementation, give `implement` a brief that needs no tracker access. State the intended outcome and, if known, why it matters. Include the target, existing work, remaining behavior, exclusions, user limits and checks. Stop after one change. Report the ticket, result, verification and gaps together.

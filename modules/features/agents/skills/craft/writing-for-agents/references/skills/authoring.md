@@ -4,7 +4,7 @@
 
 Start with a real request. Reuse or improve an existing skill unless the request needs a distinct result.
 
-State the inputs and result without assuming a caller or workflow. Separate the task from optional follow-ups. Number steps when order matters.
+State the goal, inputs and result without assuming a caller or workflow. Separate the task from optional follow-ups. Number steps when order matters.
 
 For recurring reports, the reporting skill defines the default fields, order and omissions. Distinguish clean results from missing evidence. Combine helper results into one report and honor the requested format.
 
