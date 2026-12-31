@@ -15,14 +15,6 @@ SSH accepts only the personal and workstation login keys. No root or password lo
 
 Only workstations declare `sshKey`. Treat access to a workstation’s login key as access to the fleet: it allows GitHub pushes, and servers with automatic upgrades deploy `main` nightly.
 
-| Capability | SOPS admin key | Host key | Workstation login key |
-| --- | --- | --- | --- |
-| Decrypt secrets | All | Only this host’s | No |
-| Rekey the entire fleet | Yes | No | No |
-| SSH to other hosts or push to GitHub | No | No | Yes |
-
-A workstation has both a host key and a login key. A server without the `workstation` role has only a host key and pulls over HTTPS.
-
 ### Set or rotate a secret
 
 Nix [generates `.sops.yaml`](../modules/flake/sops.nix) from `sops.secrets.<name>` declarations. `just switch` and `just doctor` check that each `secrets/<name>.yaml` is encrypted for the admin and exactly those hosts.

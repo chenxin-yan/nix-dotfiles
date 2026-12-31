@@ -34,7 +34,6 @@ These are accounts for the `pi` CLI, not the Raspberry Pi. Set up the providers 
 - [ ] **OpenAI:** in `pi`, run `/login openai-codex` and complete the browser flow.
 - [ ] **Anthropic:** the [wrapper](../modules/features/agents/pi/default.nix) reads `claude-oauth-token` from SOPS. If a saved login overrides it, run `/logout anthropic` once.
 - [ ] **Gemini:** Pi reads the Gemini Developer API key from SOPS (`gemini-api-key`). If a saved Google API key overrides it, run `/logout google` once.
-- [ ] Check that Ctrl+P cycles between Codex and `google/gemini-4-neon`.
 
 ## Desktops
 
@@ -68,6 +67,6 @@ Complete [first boot](installation.md#framework-first-boot) before these checks.
 
 ## Verify and publish
 
-- [ ] In `~/dotfiles`, run `just doctor`. It checks registration, host identity, secret recipients and local secret files. On workstations it also verifies the login key and GitHub SSH access. It doesn't test Tailscale, app sessions or firmware.
+- [ ] Run `just doctor` in `~/dotfiles`. Verify Tailscale, app sessions and firmware separately.
 - [ ] Review `git status`, `git diff` and `git diff --cached` even if the wizard made no changes. Commit and push the verified host changes (including Framework’s `resume_offset`) with any changes to `.sops.yaml` and encrypted secrets. Never commit private keys. If you replaced a workstation key, revoke the old key on GitHub after verifying the new one.
 - [ ] Run `just switch` on the other machines so they trust the new keys. From a workstation, run `ssh <host> hostname -s` and check the returned name. If the host key changed unexpectedly, stop and check the [registered key](secrets.md#ssh-and-sops).
