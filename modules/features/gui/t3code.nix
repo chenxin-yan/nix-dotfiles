@@ -7,6 +7,9 @@
     let
       inherit (config.catppuccin) sources flavor accent;
       palette = (lib.importJSON "${sources.palette.src}/palette.json").${flavor};
+      hex = lib.mapAttrs (_: color: color.hex) palette.colors;
+      accentHex = hex.${accent};
+      tint = color: "${color}1a"; # 10% opacity for status backgrounds
       theme = "catppuccin-${flavor}-${accent}";
     in
     {
@@ -18,8 +21,69 @@
         themes.${theme} = {
           name = "Catppuccin ${palette.name} ${palette.colors.${accent}.name}";
           appearance = if palette.dark then "dark" else "light";
-          canvas = palette.colors.base.hex;
-          accent = palette.colors.${accent}.hex;
+          canvas = hex.base;
+          accent = accentHex;
+          # Without role overrides T3 synthesizes its own palette from canvas and accent.
+          colors = {
+            inherit (hex) text;
+            textMuted = hex.subtext0;
+            mutedForeground = hex.subtext0;
+            secondaryLabel = hex.subtext1;
+            iconMuted = hex.subtext0;
+            placeholder = hex.subtext0;
+            surface = hex.mantle;
+            surfaceRaised = hex.mantle;
+            surfaceOverlay = hex.base;
+            border = hex.surface0;
+            input = hex.surface1;
+            muted = hex.surface0;
+            secondary = hex.surface0;
+            secondaryForeground = hex.text;
+            accentForeground = hex.crust;
+            accentSurface = hex.surface0;
+            accentSurfaceForeground = hex.text;
+
+            toolbarForeground = hex.text;
+            toolbarBorder = hex.surface0;
+            toolbarControl = hex.mantle;
+            toolbarControlForeground = hex.text;
+            toolbarControlHover = hex.surface0;
+            sidebar = hex.mantle;
+            sidebarForeground = hex.text;
+            sidebarMutedForeground = hex.subtext1;
+            sidebarControlSurface = hex.base;
+            sidebarRowHover = hex.base;
+            sidebarRowActive = hex.surface1;
+            sidebarRowSelected = hex.surface0;
+            sidebarBorder = hex.crust;
+
+            messageSurface = hex.surface0;
+            messageForeground = hex.text;
+            messageAction = accentHex;
+            messageActionForeground = hex.crust;
+            messageActionHover = hex.blue;
+            codeBackground = hex.mantle;
+            codeForeground = hex.text;
+
+            error = hex.red;
+            errorForeground = hex.red;
+            errorSurface = tint hex.red;
+            warning = hex.yellow;
+            warningForeground = hex.yellow;
+            warningSurface = tint hex.yellow;
+            update = accentHex;
+            updateForeground = accentHex;
+            updateSurface = tint accentHex;
+            searchMatchBackground = hex.yellow;
+            searchMatchForeground = hex.crust;
+            searchMatchActiveBackground = hex.peach;
+            searchMatchActiveForeground = hex.crust;
+
+            terminalForeground = hex.text;
+            terminalSelection = hex.surface1;
+            terminalScrollbar = hex.surface1;
+            terminalScrollbarHover = hex.surface2;
+          };
         };
       };
     };
