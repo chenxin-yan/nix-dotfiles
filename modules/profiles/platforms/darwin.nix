@@ -9,6 +9,20 @@
     ];
 
     darwin = {
+      # TODO: Remove when nixpkgs fixes the extra IOSurfaceRef pointer
+      # in gfxstream, which blocks Podman and Colima on Darwin.
+      # https://github.com/NixOS/nixpkgs/pull/607718
+      nixpkgs.overlays = [
+        (_: prev: {
+          gfxstream = prev.gfxstream.overrideAttrs (old: {
+            postPatch = old.postPatch + ''
+              substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
+                --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
+            '';
+          });
+        })
+      ];
+
       # Fix macOS locale issue (BCP 47 format incompatible with Unix tools)
       environment.variables = {
         LANG = "en_US.UTF-8";

@@ -20,20 +20,6 @@
       {
         system.stateVersion = 6;
 
-        # TODO: Remove when nixpkgs fixes the extra IOSurfaceRef pointer
-        # in gfxstream, which blocks Colima on Darwin.
-        # https://github.com/NixOS/nixpkgs/pull/607718
-        nixpkgs.overlays = [
-          (_: prev: {
-            gfxstream = prev.gfxstream.overrideAttrs (old: {
-              postPatch = old.postPatch + ''
-                substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
-                  --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
-              '';
-            });
-          })
-        ];
-
         users.users.${host.login} = {
           home = "/Users/${host.login}";
           uid = 501;
