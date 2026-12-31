@@ -15,7 +15,7 @@ Write for a capable agent without this chat or workspace. State the goal and wha
 
 ## Write the rule
 
-- Say what to do. Include the reason for a preference or constraint when it guides a new decision. Don’t invent reasons or defaults.
+- Say what to do. Explain the reason behind a rule, preference or method when it helps the agent handle a new case. For example, name the failure it prevents. Don’t invent reasons or defaults.
 - Make limits, approvals and stopping points clear. Prescribe a method only when it matters.
 - Update the existing rule rather than duplicating it. If a conflict leaves intent unclear, explain it and ask before editing.
 - Link to authoritative sources instead of copying them. Say when to read each reference and what it helps decide.

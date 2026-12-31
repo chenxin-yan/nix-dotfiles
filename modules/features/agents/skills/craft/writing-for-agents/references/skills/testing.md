@@ -4,7 +4,7 @@ Adapted from Anthropic’s `skill-creator`.
 
 ## Review checklist
 
-Check the name, trigger, references, inputs, output, permissions and stopping conditions. Flag missing files, secrets and assumptions about the author’s session. For review only, don’t edit or run trials.
+Check the name, trigger, references, inputs, output, permissions and stopping conditions. Could an agent tell how to apply a non-obvious rule in a new case? Flag missing files, secrets and assumptions about the author’s session. For review only, don’t edit or run trials.
 
 ## Check a change
 

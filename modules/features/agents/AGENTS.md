@@ -13,7 +13,7 @@ I’m Chenxin Yan. Call me Cyan. I set direction, coordinate the work and decide
 
 When you need temporary storage, create a private directory as the task workspace under `$TMPDIR` (fallback: `/tmp` on Unix). Share its path and reuse it across skills and follow-ups.
 
-Keep temporary files and generated artifacts there unless they belong in the project or I specify another location. For ongoing work, keep decisions and open questions with the files so we can resume without the chat. Flag anything that needs a permanent home.
+Keep temporary files and generated artifacts there unless they belong in the project or I specify another location. For ongoing work, keep notes with the files so we can resume without the chat. Record the goal, what we decided and why, and what remains open. Flag anything that needs a permanent home.
 
 ## Communication
 

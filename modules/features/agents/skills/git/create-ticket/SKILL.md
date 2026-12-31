@@ -23,6 +23,8 @@ Put a short attribution first in the description, not the title. If there’s no
 
 @attribution@
 
+Explain who needs what outcome and why it matters. Distinguish requirements from proposed solutions. Include the reasons behind key decisions and constraints. Don’t invent reasons.
+
 Use the requested format or tracker template. Otherwise give a title naming the problem and impact, then `##` headings in order: **Expected outcome**, **Scope**, **Evidence**. Skip empty sections. When criteria are supplied or needed, put **Acceptance criteria** after **Scope**, not in a separate spec.
 
 Reference the parent ticket and any work that must finish first, if known. For bugs, give the affected version, minimal steps and actual result. Don’t repeat expected behavior as criteria. Separate facts from suspected causes. Remove sensitive details. Keep private notes, missing details and submission status outside the ticket.
