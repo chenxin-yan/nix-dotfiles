@@ -17,9 +17,9 @@ Compare each proposed or existing skill with ordinary prompting under the standi
 
 Group skills by their primary result in `skills/<group>/<name>/`. Home Manager installs them together, flat by name.
 
-- `meta` — Explain the agent system, investigate its behavior or identify ways to improve it.
-- `core` — Independent, cross-domain primitives. They never call other skills. Callers can combine them as needed.
-- `multi-agent` — Coordinate agents or consult another model.
+- `meta`: Explain the agent system, investigate its behavior or identify ways to improve it.
+- `core`: Independent, cross-domain primitives. They never call other skills. Callers can combine them as needed.
+- `multi-agent`: Coordinate agents or consult another model.
 - For specialist work, use `craft` for writing (including agent instructions), `engineering` for software development, `git` for version control and delivery, and `ops` for running services.
 
 Avoid cycles. Don’t add fallbacks for missing sibling skills. Handle missing tools, evidence or permissions separately.

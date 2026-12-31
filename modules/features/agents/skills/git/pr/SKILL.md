@@ -11,7 +11,9 @@ Read [Publishing](references/publishing.md) before planning a stack, opening a P
 
 ## Draft the description
 
-Use the diff against this PR’s base or the supplied material. For a stack, state the review order and cover only this layer. Reuse approved wording when it still applies. When revising, preserve valid evidence, release constraints and sections maintained by others.
+Before drafting or revising a PR summary or description, use `explain` to choose the smallest clear way to show the change. Use the diff against this PR’s base or the supplied material.
+
+For a stack, state the review order and cover only this layer. Reuse approved wording when it still applies. When revising, preserve valid evidence, release constraints and sections maintained by others.
 
 Start with a short attribution before the first heading.
 
@@ -23,15 +25,13 @@ Follow the requested format or project template. Fit the explanation and proof t
 
 ## Summary
 
-Lead with the problem or goal, the decision and who sees a difference—not the ticket, review order or a list of edits. A reviewer should understand what changes and why it matters without opening the issue or diff.
+Open with one or two sentences on what changed, why and who is affected. Then show the change using the representation you chose with `explain`. For a small change, an inline comparison can be enough. For refactors, state what stays the same.
 
-For changes to interfaces, behavior or architecture, use `explain` when a small sketch, table or trace clarifies what changes for the caller or how the parts fit together. Put each representation beside the point it explains. Use `visualize` only for a separate graphical artifact.
+A reviewer should see the difference without opening the issue or reconstructing it from a list of edits. Use `visualize` only for a separate graphical artifact.
 
 ## Verification
 
-Pair each material claim with an observed result. Compare the same case before and after when possible. For example: “The same invalid request used to return 202 and enqueue a job. Now it returns 400 and creates no job.” An illustration or a list of passing checks doesn’t prove the behavior. Identify failures and gaps.
-
-Choose proof by what users experience, even for logic-only changes—for example, what happens to unsaved input during a background refresh. Prepare proof as part of the draft, even when the user hasn’t asked for it. Follow “Show the proof” in `verify`. Reuse evidence from this task when the revision and conditions match, and use `verify` for gaps or requested fresh checks within the user’s limits.
+Use `verify` to pair each material claim with an observed result, even when proof wasn’t requested. Reuse evidence when the revision and conditions match. If the summary already shows the observed result, add how you checked it rather than repeating it. An illustration or a list of passing checks doesn’t prove behavior. Identify failures and gaps.
 
 @media-evidence@
 
