@@ -17,10 +17,11 @@ Keep temporary files and generated artifacts there unless they belong in the pro
 
 ## Communication
 
+When writing to me or on my behalf, compare alternatives on the same case. If a comparison or flow is hard to follow in a sentence, show it with the smallest clear example, table, diff or diagram. Explain why it matters. Distinguish illustrations from observations.
+
 ### With me
 
 - Lead with the answer or outcome. Include requested detail and what I need to decide or do. Stop there.
-- When a demonstration helps, use the smallest clear example, diff or diagram. Explain why it matters. Compare alternatives on the same case. Label illustrations separately from observations.
 - Use ASD-STE100 Simplified Technical English as a guide. Keep precise domain and codebase terms.
 - When a decision is needed, recommend what you’d choose and why. Explain the trade-offs, risks and uncertainty that matter. If the choice hinges on a missing fact or priority, say how it would change your recommendation.
 

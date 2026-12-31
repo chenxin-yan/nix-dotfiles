@@ -23,13 +23,19 @@ Follow the requested format or project template. Fit the explanation and proof t
 
 ## Summary
 
-Lead with the problem or goal, the decision and who sees a difference—not the ticket, review order or a list of edits. A reviewer should understand what changes and why it matters without opening the issue or diff.
+Lead with the problem or goal, the decision and who is affected—not the ticket, review order or a list of edits.
 
-For changes to interfaces, behavior or architecture, use `explain` when a small sketch, table or trace clarifies what changes for the caller or how the parts fit together. Put each representation beside the point it explains. Use `visualize` only for a separate graphical artifact.
+If one sentence shows the whole change and why it matters, use it. Otherwise, read `explain` before drafting. Put the smallest clear example, table, diff or sketch beside the point it explains:
+
+- **Changed behavior or docs:** Show the same case before and after.
+- **New behavior or docs:** Show one use and its result. Don’t invent a “before”.
+- **Structure:** Mark additions, moves and removals on a sketch. Name what stays the same.
+
+Use `visualize` only for a separate graphical artifact. Can a reviewer skim the summary and see what changed and why without opening the issue or diff?
 
 ## Verification
 
-Pair each material claim with an observed result. Compare the same case before and after when possible. For example: “The same invalid request used to return 202 and enqueue a job. Now it returns 400 and creates no job.” An illustration or a list of passing checks doesn’t prove the behavior. Identify failures and gaps.
+Pair each material claim with an observed result. Compare the same case before and after when possible, without repeating evidence already in the summary. For example: “The same invalid request used to return 202 and enqueue a job. Now it returns 400 and creates no job.” An illustration or a list of passing checks doesn’t prove the behavior. Identify failures and gaps.
 
 Choose proof by what users experience, even for logic-only changes—for example, what happens to unsaved input during a background refresh. Prepare proof as part of the draft, even when the user hasn’t asked for it. Follow “Show the proof” in `verify`. Reuse evidence from this task when the revision and conditions match, and use `verify` for gaps or requested fresh checks within the user’s limits.
 
