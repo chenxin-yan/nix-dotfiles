@@ -5,7 +5,7 @@ description: Use when the user wants to design or rethink a software interface, 
 
 # Design
 
-Start with what people need to do. Show how they would use the design before settling on how to build it.
+Design stops at the proposal; it doesn’t authorize implementation. Start with what people need to do. Show how they would use the design before settling on how to build it.
 
 ## Understand the problem
 

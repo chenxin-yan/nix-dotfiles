@@ -27,7 +27,7 @@ in
           lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir dir)
         );
       skillDirs = lib.concatMap directories (directories ./skills);
-      # Keep relative links between skills intact in the store.
+      # Bundle runtime skill files into one store tree, omitting provenance and tests.
       runtimeSkills = builtins.path {
         path = ./skills;
         filter =

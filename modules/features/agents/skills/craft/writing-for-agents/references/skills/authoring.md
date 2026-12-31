@@ -9,8 +9,8 @@ State the goal, inputs and result without assuming a caller or workflow. Separat
 For recurring reports, the reporting skill defines the default fields, order and omissions. Distinguish clean results from missing evidence. Combine helper results into one report and honor the requested format.
 
 - **Create:** Adapt the [template](../../assets/skill-template.md). Drop unused headings.
-- **Edit:** Read the skill first. For comparisons, save a baseline before editing if version control lacks the exact original.
-- **Review:** Use the [review checklist](testing.md#review-checklist) without editing or running trials.
+- **Edit:** For comparisons, save a baseline before editing if version control lacks the exact original.
+- **Review:** Use the [review checklist](testing.md#review-checklist).
 
 For coordinated or repeated tasks, use [Workflows](workflows.md) to define handoffs and stopping conditions. Use [Verification](testing.md) to check selection and behavior separately.
 
