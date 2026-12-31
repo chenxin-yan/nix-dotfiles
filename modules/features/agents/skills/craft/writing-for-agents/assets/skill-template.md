@@ -1,16 +1,16 @@
 ---
 name: <skill-name>
-description: "Use when <specific user need or symptom>."
+description: Use when <specific user need or symptom>.
 ---
 
 # <Skill Title>
 
 <Goal, inputs and expected result. State limits, approvals and where to stop.>
 
-## Workflow
+## <Core rules or steps>
 
-1. <Action and observable result. Include the reason if it guides other cases.>
+<Rules that change agent behavior, with reasons when they guide new cases. Number steps only when order matters.>
 
-## Verification and output
+## Output
 
-<How to verify the result and report any remaining uncertainty.>
+<Default format, verification expectations and any remaining uncertainty. Omit if default behavior suffices.>

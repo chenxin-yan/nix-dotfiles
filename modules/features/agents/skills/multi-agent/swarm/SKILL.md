@@ -16,11 +16,11 @@ Define success. Check what’s done and assign only what remains.
 
 Before launch, confirm all selected models are available and each provider can access only authorized material, including files and inherited context. Ask before dropping or replacing a model.
 
-Use `prompt-agent` to brief workers on the task, limits and evidence to return. Independent judgments and alternatives need fresh contexts and neutral briefs. Run independent work in parallel, with one writer per checkout.
+Use `prompt-agent` to brief workers on the task, limits and evidence to return. Independent judgments and alternatives need fresh contexts and neutral briefs. Run independent work in parallel.
 
 ## Verify and report
 
-Use the harness to wait for results. On failure, preserve partial work and get approval before switching execution methods.
+Wait for worker results before concluding. On failure, preserve partial work and get approval before switching execution methods.
 
 Collect independent reviews before sharing conclusions. Keep supported findings and resolve disagreements with evidence. Never replace a required independent review with your own.
 

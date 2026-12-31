@@ -5,7 +5,7 @@ description: Use when changing or auditing Cyan’s dotfiles agent library, skil
 
 # Maintain the agent library
 
-Work in `modules/features/agents/`, not the installed links. Use the local `skills/craft/writing-for-agents/SKILL.md` as the authoring standard. Trace installation in `default.nix` and Pi settings in `pi/default.nix`. Keep dotfiles-only skills in `.agents/skills/`.
+Work in `modules/features/agents/`, not the installed links. Use the local `skills/craft/writing-for-agents/SKILL.md` as the authoring standard. Trace installation in `default.nix`, model preferences in `_models.nix` and Pi settings in `pi/default.nix`. Keep dotfiles-only skills in `.agents/skills/`.
 
 ## Choose one owner
 

@@ -19,14 +19,14 @@ If asked only to assess supplied evidence, say what it shows without claiming a 
 
 Show what the user or caller did and what actually happened. Choose the smallest proof that someone unfamiliar with the implementation can judge.
 
-1. **Direct proof.** For appearance, a screenshot suffices. For interactions or motion, record the actual action and result in a short video. If recording is unavailable, use ordered screenshots. For nonvisual behavior, show actual inputs and outputs, saved state or measurements. Compare before and after side by side when helpful.
-2. **Supporting evidence.** Use a trace, log or test excerpt only to explain the result or its limits. Don’t make a video of code, logs, test output or commentary in place of the behavior itself. If a requested video adds nothing, explain why and show the direct evidence instead.
-3. **Reproduction details.** Keep exact commands, outputs, exit statuses and logs available. Share them only when they explain the result or the user asks.
+- **Direct proof:** For appearance, a screenshot suffices. For interactions or motion, record the actual action and result in a short video (or ordered screenshots if recording is unavailable). For nonvisual behavior, show actual inputs and outputs, saved state or measurements. Compare before and after side by side when helpful.
+- **Supporting evidence:** Use a trace, log or test excerpt only to explain the result or its limits. Don’t make a video of code, logs, test output or commentary in place of the behavior itself. If a requested video adds nothing, explain why and show the direct evidence instead.
+- **Reproduction details:** Keep exact commands, outputs, exit statuses and logs available. Share them only when they explain the result or the user asks.
 
-Inspect and redact evidence before sharing. Embed visuals beside the result when supported. Otherwise link to an accessible file.
+Inspect and redact evidence before sharing. Embed visuals beside the result when supported; otherwise link to an accessible file.
 
 ## Report
 
-Lead with the answer and put the proof beside it. For a simple result, stop there. When helping with another task, fold the result into its report.
+Lead with the answer and its proof. For a simple result, stop there. When helping with another task, fold the result into its report.
 
 For mixed results, distinguish **failed**, **passed** and **unverified** without repeating the evidence. A broken target is a failure; missing access is a gap. Say what would settle each gap. Skip setup details and passing checks that don’t affect the conclusion.

@@ -6,15 +6,9 @@ Start with the area the user named. Otherwise, recent changes and recurring bugs
 
 ## Trace the design
 
-Follow a real use case or a likely change through the system. Where do you have to jump between files to understand one rule?
+Follow a real use case or a likely change through the system using the design, interface and verification principles in `engineering.md`. Where do you have to jump between files to understand one rule, or what would a caller have to update after a private change?
 
-- **Hidden dependencies:** Which parts must change together but have no visible link? Look for duplicated decisions, shared state, repeated setup and assumptions about call order.
-- **Unnecessary dependencies:** Could parts that change for different reasons work independently? Trace what a caller would have to update after a private implementation change.
-- **Abstraction:** What must callers know about the implementation? If you removed a layer, would the complexity disappear or spread to callers?
-- **Consistency:** Can someone familiar with one operation predict how a related one works?
-- **Testability:** Can a test through the caller’s interface catch mistakes in how the parts work together?
-
-Trace related special cases back to the requirements they serve. Could one design change remove several exceptions? Check which ones still protect real constraints.
+Trace related special cases back to the requirements they serve. Could one design change remove several exceptions while keeping real constraints protected?
 
 ## Show what would improve
 
