@@ -35,7 +35,7 @@ For each concern:
 - **Action:** Fix, answer, decline, defer or seek a decision. Distinguish declined suggestions from invalid claims. Mark duplicates, prior fixes, verified local fixes and agreed deferrals clearly.
 - **Why:** Briefly cite the behavior, evidence or trade-off. State what’s unverified.
 
-Use `writing-for-humans` for short, paste-ready replies in the user’s voice. Under `## Draft replies`, link each suggestion to its comment. Skip comments that need no response. Ask about unresolved decisions instead of guessing.
+Draft short, paste-ready replies in the user’s voice. Under `## Draft replies`, link each suggestion to its comment. Skip comments that need no response. Ask about unresolved decisions instead of guessing.
 
 For read-only work, triage, drafts or local fixes only, stop here.
 
@@ -50,7 +50,7 @@ Recheck remote revisions and threads. Commit approved fixes and use `update-bran
 A thread is settled only when every concern has a visible fix, a verified answer or an agreed decision. Rejecting a proposed fix doesn’t settle a valid issue.
 
 1. Check the latest replies and confirm any required fix is visible on the affected PRs. Skip resolved or out-of-scope threads.
-2. A direct fix in this pass needs no reply if it covers the whole thread. Otherwise explain the outcome inline, including declines, prior fixes and duplicates. Cite evidence or an agreed follow-up. Confirm delivery.
+2. A direct fix in this pass needs no posted reply if it covers the whole thread (still provide any requested human-thread draft above). Otherwise explain the outcome inline, including declines, prior fixes and duplicates. Cite evidence or an agreed follow-up. Confirm delivery.
 3. Recheck status, scope and replies. Resolve only if still authorized and settled. Confirm resolution.
 
 Check what succeeded before retrying. Renew approval for changes to scope, history rewrites, destinations or non-delegated wording. Report confirmed actions and open items.

@@ -1,6 +1,6 @@
 ---
 name: guardrails
-description: "Use when a recurring mistake should be impossible by design or caught early by an automated check."
+description: Use when a recurring mistake should be impossible by design or caught early by an automated check.
 ---
 
 # Guardrails

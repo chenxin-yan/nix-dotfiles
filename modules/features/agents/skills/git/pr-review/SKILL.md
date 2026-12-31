@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Use when the user wants reviewer feedback on a pull request or stack, in chat or as pending review comments. Skip when a PR only sets the scope of another task.
+description: Use when the user wants reviewer feedback on a pull request or stack, in chat, as pending comments or by submitting a staged review. Skip when a PR only sets the scope of another task.
 ---
 
 # Review a pull request
@@ -41,7 +41,7 @@ Make each finding understandable without opening the diff or draft. Explain the 
 
 By default, use `## PR #<number>` for each requested PR. Link the heading when possible. Combine reviewer results under these bold labels in order:
 
-- **Recommendation:** Say what you recommend and why. Note coverage gaps, including missing reviewers.
+- **Recommendation:** Say what you recommend and why, or mark the PR blocked without a verdict if required reviewers are missing. Note other coverage gaps.
 - **Findings:** Show all verified findings, highest impact first, or say none were found in what you checked.
 - **Pending comments:** Distinguish staged feedback from local drafts. Show or link the exact summary and inline comments so the user can edit them. Don’t repeat findings. Omit if neither exists.
 - **Status:** Reviewed revisions and what was staged, skipped or blocked.

@@ -5,7 +5,7 @@ description: Use when the user wants to find the cause of a failure, unexpected 
 
 # Diagnose
 
-Show what causes the symptom. A recent change or a plausible explanation is a clue, not proof.
+Show what causes the symptom. Diagnosis stops at confirming the cause; don’t apply a fix unless asked, and restore any temporary probe. A recent change or a plausible explanation is a clue, not proof.
 
 1. **Pin down the failure.** State the expected and actual behavior. Reproduce the failure or find a trace. Compare it with a working case. Redact secrets and private data before sharing evidence. For a slowdown, first locate where the time goes.
 2. **Test possible causes.** Start with what you know and what you’ve ruled out. What would you see if each explanation were true? Run the smallest safe check that tells them apart. Change one thing at a time.

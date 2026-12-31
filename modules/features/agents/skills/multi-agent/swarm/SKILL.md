@@ -5,7 +5,7 @@ description: Use when the user wants multiple agents to split work or explore al
 
 # Swarm
 
-Coordinate directly. For background work, give one coordinator the assignments, models and limits, and tell the caller how to track it. The coordinator launches workers, not another coordinator.
+An explicit request authorizes launching workers; planning a swarm doesn’t. Coordinate directly. For background work, give one coordinator the assignments, models and limits, and tell the caller how to track it. The coordinator launches workers, not another coordinator.
 
 ## Choose an approach
 

@@ -5,7 +5,7 @@ description: Use when asked for another model’s perspective or a second opinio
 
 # Second opinion
 
-If you’re giving the second opinion, answer without delegating. If you’re seeking one, consult a different model only when authorized.
+If you’re giving the second opinion, answer without delegating. An explicit request authorizes consulting another model; otherwise propose it and wait for approval.
 
 1. **Confirm the model.** Verify that the selected model is available and different from yours. Otherwise, ask which other model to consult. A new session or alias doesn’t count. Report failures and ask before switching.
 2. **Ask independently.** Use `prompt-agent` for a neutral brief. Check provider access before sharing. Give each model the same question in a fresh session, with only necessary, authorized evidence and constraints. Ask for reasons, not changes. Withhold your conclusions and other answers.

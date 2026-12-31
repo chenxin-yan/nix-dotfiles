@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Use when building or fixing behavior test-first, starting with a failing test and working through a red-green-refactor cycle.
+description: Use when building or fixing behavior test-first.
 ---
 
 # Test-driven development
