@@ -107,12 +107,12 @@
               # The wheel scrolls traditionally while the trackpad keeps
               # Natural scrolling.
               invert_scroll = true;
-              # If capture is unavailable, keep native macOS scrolling at one
-              # report per notch. High resolution scrolls too fast.
-              ${if pkgs.stdenv.hostPlatform.isDarwin then "scroll_resolution" else null} = "low";
+              # If capture is unavailable, keep native scrolling at one
+              # report per notch. High resolution scrolls too fast on macOS.
+              scroll_resolution = "low";
               # Keep OpenLogi's default mouse capture enabled. Without it the
-              # wheel stays native and Ableton reverses knobs and zoom.
-              smooth_wheel = pkgs.stdenv.hostPlatform.isDarwin;
+              # wheel stays native and Ableton reverses knobs and zoom on macOS.
+              smooth_wheel = true;
               # Without momentum the smoothed wheel posts plain line ticks,
               # which skip macOS scroll acceleration and feel slow. Momentum
               # scrolls in pixels, with a tunable distance per notch (10-60).
@@ -130,11 +130,9 @@
                 Right = "PreviousDesktop";
                 Click = "ShowDesktop";
               };
-              # Any non-default (14) sensitivity makes OpenLogi capture the thumb
-              # wheel and post it itself, the setup verified on macOS alongside
-              # the smoothed main wheel. Linux stays native: niri scrolls it
-              # naturally.
-              thumbwheel_sensitivity = if pkgs.stdenv.hostPlatform.isDarwin then 15 else 14;
+              # At the default (14) the thumb wheel stays native. Use 15 so
+              # OpenLogi handles it on both platforms.
+              thumbwheel_sensitivity = 15;
               smartshift = {
                 auto_disengage = 12;
                 mode = "ratchet";
