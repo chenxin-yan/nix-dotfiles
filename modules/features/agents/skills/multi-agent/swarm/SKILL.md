@@ -16,7 +16,7 @@ Define success. Check what’s done and assign only what remains.
 
 Before launch, confirm all selected models are available and each provider can access only authorized material, including files and inherited context. Ask before dropping or replacing a model.
 
-Use `prompt-agent` to brief workers on the task, limits and evidence to return. Independent judgments and alternatives need fresh contexts and neutral briefs. Run independent work in parallel.
+Use `prompt-agent` to brief workers on the task, limits and evidence to return. Independent judgments and alternatives need fresh contexts and neutral briefs. Run independent work in parallel, with one writer per checkout.
 
 ## Verify and report
 
