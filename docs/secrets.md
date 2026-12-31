@@ -31,6 +31,12 @@ Nix [generates `.sops.yaml`](../modules/flake/sops.nix) from `sops.secrets.<name
 2. Create or replace the value with `just secret-set <name>` (hidden prompt or stdin, no 1Password). Only use `just secrets-edit <name>` for an **existing** file (`$EDITOR`, requires 1Password).
 3. Commit, push and `just switch` the hosts listed by `just secrets-status`.
 
+### Share home Wi-Fi
+
+Add [`home-wifi`](../modules/features/system/home-wifi.nix) to the NixOS host’s feature list, then [rekey](#change-secret-readers). To rotate credentials, run `just secrets-edit home-wifi` and keep both `HOME_WIFI_SSID` and `HOME_WIFI_PASSWORD`.
+
+Test the managed profile locally before removing the old one. GUI edits can create duplicate profiles.
+
 ### Change secret readers
 
 1. Edit the feature selection or set `hostKey` in [the host config](../modules/hosts/) to the public SSH host key (type and key, no comment).

@@ -17,6 +17,8 @@ creation_rules:
     age: [*admin, *framework, *macbook, *minipc, *work-macbook]
   - path_regex: ^secrets/hermes-env\.yaml$
     age: [*admin, *pi]
+  - path_regex: ^secrets/home-wifi\.yaml$
+    age: [*admin, *framework]
   - path_regex: ^secrets/obsidian-auth-token\.yaml$
     age: [*admin, *minipc, *pi]
   - path_regex: ^secrets/obsidian-vault-password\.yaml$

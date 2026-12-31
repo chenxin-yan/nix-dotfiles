@@ -23,6 +23,7 @@
       workstation
       disko
       desktop
+      home-wifi
     ];
 
     nixos =
@@ -123,7 +124,6 @@
         # Ryzen AI 300 support keeps improving upstream; Framework recommends the latest kernel.
         boot.kernelPackages = pkgs.linuxPackages_latest;
 
-        networking.networkmanager.enable = true;
         time.timeZone = "America/Los_Angeles";
 
         users.users.${host.login} = {
