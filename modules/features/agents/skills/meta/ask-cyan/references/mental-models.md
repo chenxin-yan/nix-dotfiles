@@ -2,7 +2,7 @@
 
 Finish this sentence: **“When we’re done, I want …”** A **primitive** gives you one useful result, such as a diagnosis. A **workflow** coordinates several steps toward an outcome, such as a review-ready change. Start wherever you are. If you already know the cause, ask for the fix.
 
-This is a map of Cyan’s personal skill library, not a list of what’s installed (dotfiles-only skills live in `.agents/skills/`). Check the available definitions before recommending a skill. **By name** means you need to request that skill explicitly. For ways to combine skills, see [Workflow examples](workflows.md).
+This is a map of Cyan’s personal skill library, not a list of what’s installed. Check the available definitions before recommending a skill. **By name** means you need to request that skill explicitly. For ways to combine skills, see [Workflow examples](workflows.md).
 
 ## I want to understand something
 
