@@ -6,18 +6,16 @@ disable-model-invocation: true
 
 # One prompt away
 
-An explicit `one-prompt` request authorizes in-scope commits, non-force pushes, verified CI and bot fixes, and writing and opening PRs at the agreed destination. Don’t ask again.
-
-Respect narrower limits. Clarify ambiguous targets. Get separate approval for scope changes, published history rewrites, media uploads, posting replies or resolving threads.
+An explicit `one-prompt` request counts as a direct request to each skill below for its named step only. Respect the agreed scope, destination and any narrower limits. Clarify ambiguous targets. Each skill passes its approvals and limits to its helpers. Calling a helper grants no additional authority.
 
 ## Deliver the change
 
 Resume at the first unfinished step. Reuse current evidence and recheck what changed.
 
-1. **Implement.** Use `implement` for unfinished work and `verify` for evidence gaps and likely regressions. Capture visible behavior and interactions while the environment is available.
-2. **Review.** Use `code-review` for independent review before publishing. Fix confirmed in-scope findings with `implement` and recheck affected behavior and new risks. Leave optional refactors for separate approval.
-3. **Publish.** Give `pr` the reviewed changes, evidence, destination and approvals. Have it prepare, publish and confirm one PR or a linear stack.
-4. **Follow through.** Use `babysit-pr` until each PR is ready for human review or blocked. Request missing bot reply and resolution approvals together.
+1. **Implement.** Use `implement` to finish and verify the agreed change. Keep evidence of visible behavior while the environment is available.
+2. **Review.** Give `code-review` the change and evidence for independent review. Send confirmed in-scope findings back to `implement` for fixes and recheck them.
+3. **Publish.** Give `pr` the reviewed changes, evidence and destination to open and confirm one PR or a linear stack.
+4. **Follow through.** Use `babysit-pr` on the confirmed PRs until each is ready for human review or blocked.
 
 ## Report
 

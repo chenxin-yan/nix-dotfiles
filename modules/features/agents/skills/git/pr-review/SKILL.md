@@ -16,7 +16,7 @@ Stop at the requested result. Read-only permits requested drafts in chat, not ch
 
 Inspect the full stack bottom-up: each PR’s purpose, base, head, diff and discussion. Check each layer against its base, then check the combined result. Report only on the requested PRs.
 
-Use `code-review` for each requested PR with its own independent reviewers. Pass the stack context, requirements and revisions. Run one parallel batch where supported. Reviewers never post. If required reviewers are missing, mark that PR blocked.
+Request a separate `code-review` for each PR in scope, in parallel where supported. Give each PR’s reviewers the stack context, requirements and revisions.
 
 Check all pages of threads. Raise each issue once on the PR that needs the fix. Flag inherited risks without commenting elsewhere. Suggest splitting unrelated additions; don’t block on unrelated discoveries.
 
@@ -43,7 +43,7 @@ Make each finding understandable without opening the diff or draft. Explain the 
 
 By default, use `## PR #<number>` for each requested PR. Link the heading when possible. Combine reviewer results under these bold labels in order:
 
-- **Recommendation:** Say what you recommend and why, or mark the PR blocked without a verdict if required reviewers are missing. Note other coverage gaps.
+- **Recommendation:** Report the `code-review` verdict and reasons, or its blocker. Note other coverage gaps.
 - **Findings:** Show all verified findings, highest impact first, or say none were found in what you checked.
 - **Pending comments:** Distinguish staged feedback from local drafts. Show or link the exact summary and inline comments so the user can edit them. Don’t repeat findings. Omit if neither exists.
 - **Status:** Reviewed revisions and what was staged, skipped or blocked.

@@ -27,7 +27,7 @@ A short comparison can be the whole summary. Let the example or visual carry the
 
 ## Verification
 
-Use `verify` to check every material claim, even when proof wasn’t requested. Reuse results for the same revision and conditions. Put direct observations beside the claims they support. Distinguish inferences and flag failures and gaps.
+Use `verify` to assess existing evidence for each material claim against the PR revision and conditions. Request fresh checks for gaps or when the user asks. Put observations beside the claims they support. Distinguish inferences and flag failures and gaps.
 
 Reread the draft without the issue or diff. Cut repetition, routine pass counts and checks that don’t affect the decision. Use this section only for additional evidence or limits, not a work log.
 
