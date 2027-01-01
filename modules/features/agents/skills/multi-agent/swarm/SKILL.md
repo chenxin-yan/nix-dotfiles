@@ -14,7 +14,7 @@ Define success. Check what’s done and assign only what remains.
 - **Split work:** Assign distinct tasks and define how they fit together. Check prerequisites before handing off. For overlapping edits, use one writer or separate checkouts with one integrator.
 - **Compare solutions:** Read [Explore alternatives](references/explore-alternatives.md) for independent attempts at the same task.
 
-Before launch, confirm all selected models are available and each provider can access only authorized material, including files and inherited context. Ask before dropping or replacing a model.
+Follow the standing delegation preferences for model selection. Before launch, check that each provider can access only authorized material, including files and inherited context.
 
 Use `prompt-agent` to brief workers on the task, limits and evidence to return. Independent judgments and alternatives need fresh contexts and neutral briefs. Run independent work in parallel, with one writer per checkout.
 

@@ -15,7 +15,6 @@ Give one summary of what changed, what passed, what failed and what you couldnâ€
 
 ## Before making an exception
 
-- **Upstream defect:** Show which contract fails in the version in use. Check for a supported fix before proposing a patch or workaround, including a wrapper that compensates for the defect.
-- **Failing check:** Fix real violations. If the rule conflicts with a requirement, demonstrate the conflict and propose the narrowest exception.
+Follow the engineering guidance on approvals and temporary exceptions. Show the failing contract in the installed version or the conflict between a check and a requirement. Propose the narrowest exception. A wrapper that compensates for an upstream defect counts as a workaround.
 
-Get approval for the specific exception and its scope before applying it. For temporary fixes, add a `TODO:` with the reason, removal condition and upstream link if available. For generated or comment-free files, put the note in nearby maintained source or docs and name the affected path and setting. Point the user to the note.
+Link the upstream issue in the `TODO:` when available. For generated or comment-free files, put the note in nearby maintained source or docs and name the affected path and setting. Point the user to the note.
