@@ -5,7 +5,9 @@ description: Use when writing or revising a PR title, summary or description, op
 
 # Write or publish a pull request
 
-Read [Publishing](references/publishing.md) before planning a stack, opening a PR (including a remote draft) or publishing edits. Otherwise stop locally. For title only, skip description and proof.
+Read [Publishing](references/publishing.md) before planning a stack, opening a PR (including a remote draft) or publishing edits. Otherwise stop locally.
+
+**Title only:** Use the available context. Skip the description and proof steps. Return the title unless asked to publish it.
 
 ## Draft the description
 
