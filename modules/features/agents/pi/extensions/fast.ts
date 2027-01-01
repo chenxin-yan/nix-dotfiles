@@ -24,7 +24,7 @@ function fastProvider({ model, modelRegistry }: ExtensionContext) {
 }
 
 export default function (pi: ExtensionAPI) {
-  let enabled = true;
+  let enabled = false;
   // TODO: Remove this accounting when Pi persists post-hook tiers and prices them
   // (https://github.com/earendil-works/pi/issues/12308).
   let request: {
@@ -38,7 +38,7 @@ export default function (pi: ExtensionAPI) {
   }
 
   pi.on("session_start", (_event, ctx) => {
-    enabled = true;
+    enabled = false;
     request = undefined;
     updateStatus(ctx);
   });
