@@ -21,6 +21,6 @@ Resume at the first unfinished step. Reuse current evidence and recheck what cha
 
 ## Report
 
-When blocked, show only what the user needs to decide, then ask. Don’t repeat the draft or proof in a status report.
+When blocked, show what the user needs to decide and ask. Don’t repeat the draft or proof.
 
-At handoff, state readiness and link each PR. Summarize the change, independently reviewed revision, later edits and verification on the final head. Include CI, feedback, proposed replies, monitoring status and any gaps or next action. Don’t claim readiness with missing evidence.
+Otherwise, lead with PR readiness and links. Summarize the changes, verification, CI and review results, and anything that still needs attention.
