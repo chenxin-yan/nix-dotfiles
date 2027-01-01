@@ -7,9 +7,9 @@ description: Use when the user wants to add a feature, fix a bug or finish a loc
 
 Make the smallest complete change. Preserve unrelated edits. Commit or publish only with approval.
 
-1. **Define success.** Check what works today. Clarify what should change and what must keep working. If the cause of a failure is unclear, use `diagnose` to establish it.
-2. **Implement.** For test-first work, use `tdd`. Trace the behavior from its callers. Change the code responsible for it, then update affected callers, tests and docs.
-3. **Verify the result.** Review the full diff. Reuse evidence from this task when the final code and conditions match. Use `verify` for requested fresh checks and for behavior or likely regressions the evidence doesn’t cover.
+1. **Define success.** Check what works today. Clarify what should change and what must keep working. If the cause of a failure is unclear, load the `diagnose` skill to establish it.
+2. **Implement.** For test-first work, load the `tdd` skill. Trace the behavior from its callers. Change the code responsible for it, then update affected callers, tests and docs.
+3. **Verify the result.** Review the full diff. Reuse evidence from this task when the final code and conditions match. For requested checks or gaps in evidence about behavior or likely regressions, load the `verify` skill.
 
 Give one summary of what changed, what passed, what failed and what you couldn’t check.
 

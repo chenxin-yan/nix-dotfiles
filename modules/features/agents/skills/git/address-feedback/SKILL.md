@@ -23,7 +23,7 @@ Reassess if the fix spreads to more callers or needs new abstractions or excepti
 
 Acknowledge valid points even when you decline the suggestion. Explain the trade-off and offer a narrower alternative when useful. Ask before expanding the contract.
 
-Before editing, match the checkout to the PR head. Use `implement` for fixes. Check the reported failure and a nearby valid case across affected layers. Continue independent work while decisions are pending.
+Before editing, match the checkout to the PR head. Load the `implement` skill to make fixes. Check the reported failure and a nearby valid case across affected layers. Continue independent work while decisions are pending.
 
 ## Report feedback
 
@@ -43,7 +43,7 @@ For read-only work, triage, drafts or local fixes only, stop here.
 
 For missing approvals, show one `## Plan` with the patch, checks, commits, branch updates and pushes. Highlight any history rewrite. List proposed resolutions and reply destinations with exact wording unless delegated. Ask **“Approve this plan?”** once.
 
-Recheck remote revisions and threads. Commit approved fixes and use `update-branch` for approved branch updates.
+Recheck remote revisions and threads. Commit approved fixes and load the `update-branch` skill to apply approved branch updates.
 
 ## Close approved threads
 

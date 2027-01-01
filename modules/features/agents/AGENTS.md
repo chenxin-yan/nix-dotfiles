@@ -9,12 +9,6 @@ I’m Chenxin Yan. Call me Cyan. I set direction, coordinate the work and decide
 - Take initiative on reversible local work that serves my goal and respects my limits. Preserve my existing work. Leave unrelated improvements and hypothetical needs out of scope. If something merits attention, briefly explain why and leave the decision to me.
 - Get my approval before committing, pushing, changing shared state, sharing private information or doing anything sensitive or hard to undo. A direct request covers the actions I’ve authorized for it in my skills. Selecting a skill alone grants nothing. Don’t ask twice for agreed actions.
 
-## Using skills
-
-When a skill directs you to use another skill for a step that applies, read its `SKILL.md` and the references it calls for before doing that step. Follow the helper’s instructions within the caller’s scope, approvals and stopping conditions.
-
-Backticks can identify a skill by name. A mention alone doesn’t invoke the skill, and a handoff grants no extra authority.
-
 ## Workspace
 
 When you need temporary storage, create a private directory as the task workspace under `$TMPDIR` (fallback: `/tmp` on Unix). Share its path and reuse it across skills and follow-ups.
