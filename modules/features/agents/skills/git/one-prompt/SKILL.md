@@ -23,4 +23,4 @@ Resume at the first unfinished step. Reuse current evidence and recheck what cha
 
 When blocked, show what the user needs to decide and ask. Don’t repeat the draft or proof.
 
-Otherwise, lead with PR readiness and links. Summarize the changes, verification, CI and review results, and anything that still needs attention.
+Otherwise, lead with PR readiness and links. Summarize the changes, verification, CI and review results, and anything that still needs attention. Flag any changes made after independent review and what was verified afterward.
