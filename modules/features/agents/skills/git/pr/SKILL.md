@@ -5,38 +5,32 @@ description: Use when writing or revising a PR title, summary or description, op
 
 # Write or publish a pull request
 
-Read [Publishing](references/publishing.md) before planning a stack, opening a PR (including a remote draft) or publishing edits. For wording, a plan or a preview, stop locally.
-
-**Title only:** Use the available context. Skip the description and proof steps. Return the title unless asked to publish it.
+Read [Publishing](references/publishing.md) before planning a stack, opening a PR (including a remote draft) or publishing edits. Otherwise stop locally. For title only, skip description and proof.
 
 ## Draft the description
 
-Before drafting or revising a PR summary or description, use `explain` to choose the smallest clear way to show the change. Use the diff against this PR’s base or the supplied material.
-
-For a stack, state the review order and cover only this layer. Reuse approved wording when it still applies. When revising, preserve valid evidence, release constraints and sections maintained by others.
+Use the diff against the PR’s base or the supplied material. In a stack, give the review order but cover only this layer. Reuse approved wording where it still applies. Preserve valid evidence, release constraints and sections maintained by others.
 
 Start with a short attribution before the first heading.
 
 @attribution@
 
-Use [Issue links](references/issue-links.md) for known issues. Return intended closures, proof and any missing approvals with the draft. Keep private notes, sensitive data, machine paths and submission status out of the PR.
-
-Follow the requested format or project template. Fit the explanation and proof to it. Otherwise use only the headings below that add information.
+Follow the project template or requested format. Otherwise use the headings below only where useful. Follow [Issue links](references/issue-links.md). Return intended closures, proof and missing approvals with the draft. Keep private notes, sensitive data, machine paths and submission status out of the PR.
 
 ## Summary
 
-Lead with what changes for whom and why it matters. Show the same case before and after, or one use and its result for something new. For refactors, show what changed internally and what stays the same for callers.
+Before drafting or revising, ask what the reviewer needs to decide. Use `explain` to show what changes for whom and why. Compare the same case before and after. For something new, show one use and its result. For refactors, show what changed internally and what stayed the same for callers.
 
-Use the form you chose with `explain` to make each decision clear without opening the issue or diff. Show each difference once. A short inline comparison can be enough. Leave the inventory of edits to the diff. Use `visualize` only for a separate graphical artifact.
+A short comparison can be the whole summary. Let the example or visual carry the detail instead of narrating its contents. Use `visualize` only for a separate graphical artifact.
 
 ## Verification
 
-Use `verify` to pair each material claim with an observed result, even when proof wasn’t requested. Reuse evidence when the revision and conditions match.
+Use `verify` to check every material claim, even when proof wasn’t requested. Reuse results for the same revision and conditions. Put direct observations beside the claims they support. Distinguish inferences and flag failures and gaps.
 
-Put the smallest convincing proof beside the claim. Report failures, gaps and conditions that affect the result. Leave routine pass counts and test logs out of the PR. Omit this section when it would only repeat what the summary already shows.
+Reread the draft without the issue or diff. Cut repetition, routine pass counts and checks that don’t affect the decision. Use this section only for additional evidence or limits, not a work log.
 
 @media-evidence@
 
 ## Merge considerations
 
-Omit this section unless it affects a reviewer’s decision. Name affected consumers, release order or limits on rollback. Explain why any workaround or suppressed check remains and when it can go.
+Include only what affects the merge decision: affected consumers, release order, rollback limits or why a workaround or suppressed check remains and when it can go.
