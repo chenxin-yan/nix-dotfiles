@@ -22,6 +22,6 @@ Give feedback where the mistake happens. Name the offending input or location an
 
 ## Prove it works
 
-For a proposal, describe how to test both cases. After implementation, load the `verify` skill to show the original mistake fails for the intended reason and the valid case passes. Report any gaps.
+For a proposal, describe how to test both cases. After implementation, use the `verify` skill to show the original mistake fails for the intended reason and the valid case passes. Report any gaps.
 
 Keep existing protections until the replacement is proven. If existing violations prevent rollout, propose rejecting new ones without hiding the old ones.

@@ -19,7 +19,7 @@ Check all three areas unless the user names a subset. What would break or become
   - Combine tests only if they cover the same failures, boundaries, environments and contracts. Remove unused helpers and fixtures.
 - **Comments:** Remove restatements and correct stale explanations. Preserve non-obvious constraints, trade-offs and reasons for workarounds.
 
-If you lack proof that the current version works without a patch or workaround, load the `verify` skill before proposing removal. Remove its `TODO:` only with the approved change.
+Before proposing removal of a patch or workaround, check that the current version works without it. If evidence is missing, use the `verify` skill to get it. Remove its `TODO:` only with the approved change.
 
 ## Propose one plan
 
@@ -35,6 +35,6 @@ When seeking approval, end with **one question** naming exactly what you’ll do
 
 Recheck assumptions on resume. Pause any item whose scope or justification has changed.
 
-Load the `verify` skill to establish a baseline. Work in small batches. Update references and flag removals outside the plan instead of making them. Preserve coverage through the refactor and prune tests last.
+Use the `verify` skill to establish a baseline. Work in small batches. Update references and flag removals outside the plan instead of making them. Preserve coverage through the refactor and prune tests last.
 
 Rerun affected checks against the baseline. Summarize what changed, what you kept and what remains unverified.

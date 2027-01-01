@@ -5,7 +5,7 @@ description: Use when changing or auditing Cyan’s dotfiles agent library, skil
 
 # Maintain the agent library
 
-Work in `modules/features/agents/`, not the installed links. Load the `writing-for-agents` skill from `skills/craft/writing-for-agents/SKILL.md` for the authoring standard. Trace installation in `default.nix`, model preferences in `_models.nix` and Pi settings in `pi/default.nix`. Keep dotfiles-only skills in `.agents/skills/`.
+Work in `modules/features/agents/`, not the installed links. Use the `writing-for-agents` skill from `skills/craft/writing-for-agents/SKILL.md` for the authoring standard. Trace installation in `default.nix`, model preferences in `_models.nix` and Pi settings in `pi/default.nix`. Keep dotfiles-only skills in `.agents/skills/`.
 
 ## Choose one owner
 
@@ -22,7 +22,7 @@ Group skills by their primary result in `skills/<group>/<name>/`. Home Manager i
 - `multi-agent`: Coordinate agents or consult another model.
 - For specialist work, use `craft` for writing (including agent instructions), `engineering` for software development, `git` for version control and delivery, and `ops` for running services.
 
-For a handoff, name the skill explicitly and say what you need: “Load the `explain` skill to show what changes for whom and why.” For a conditional handoff, say when it applies. Don’t turn a mention into a handoff or copy the other skill’s procedure.
+For a handoff, name the skill and the result you need: “Use the `explain` skill to show what changes for whom and why.” State when conditional steps apply and who does delegated work. Don’t turn a mention into a handoff or repeat the other skill’s procedure.
 
 Avoid cycles. Don’t add fallbacks for missing sibling skills. Handle missing tools, evidence or permissions separately.
 
