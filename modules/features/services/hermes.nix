@@ -7,6 +7,11 @@
     inputs.home-manager.follows = "home-manager";
   };
 
+  # TODO: Drop this 0.41.1 pin once nixpkgs' agent-browser builds on the Pi.
+  # 0.45.0 exits before its installer can check the CA on Linux ARM64, failing
+  # the TLS test. Upstream fix: https://github.com/vercel-labs/agent-browser/pull/2773
+  flake-file.inputs.hermes-browser-nixpkgs.url = "github:nixos/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
+
   features.hermes = {
     includes = [ config.features.secrets ];
 
@@ -60,7 +65,7 @@
             aliases.gpt6 = "openai-codex/gpt-6.3-astra";
           };
           extraPackages = with pkgs; [
-            agent-browser
+            inputs.hermes-browser-nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.agent-browser
             gogcli
             git
             chromium
