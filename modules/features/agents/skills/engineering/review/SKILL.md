@@ -15,7 +15,7 @@ Establish the expected behavior and the target. For a change, compare the releva
 - Check values just below, at and above a limit against the contract. Two implementations can agree and both be wrong.
 - Where relevant, check who can act on whose data, what retries or concurrent work can repeat, and how failures affect data and recovery.
 - For a workaround or suppressed check, what behavior or protection changes for callers? Compare with the installed contract and supported fixes. Distinguish an unapproved exception from missing approval evidence.
-- What realistic failure would the tests miss? Show a counterexample or use `verify` if you need fresh proof of the behavior.
+- What realistic failure would the tests miss? Show a counterexample, or if you need fresh proof, use the `verify` skill to test the behavior.
 
 ## Give the verdict
 

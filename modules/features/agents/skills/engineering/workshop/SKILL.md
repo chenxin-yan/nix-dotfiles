@@ -18,8 +18,14 @@ Defer additions the outcome can safely do without. Flag blockers. Before expandi
 
 Start with the choice that most affects the rest. Leave reversible details for implementation. Use only the help this decision needs:
 
-- `explain` for unfamiliar concepts, `design` for caller behavior and failures, `evaluate` to compare options against the simplest one. Use the same example.
-- `research` for external guarantees, `prototype` for an experiment or `verify` for a specific claim.
+- Use the `explain` skill to clarify unfamiliar concepts.
+- Use the `design` skill to work out caller behavior and failure cases.
+- Use the `evaluate` skill to compare alternatives with the simplest option.
+- Use the `research` skill to check external guarantees.
+- Use the `prototype` skill to test feasibility.
+- Use the `verify` skill to test a specific claim.
+
+Keep the example consistent when explaining, designing and comparing options.
 
 Check assumptions that could change the recommendation. If evidence is missing, say what would settle the question.
 
@@ -31,7 +37,7 @@ Record each agreement with its reasons and evidence. Keep proposals, open questi
 
 When a settled decision is worth tracking, ask once: “Want me to draft a ticket for this?” Group related choices into one offer and respect the answer.
 
-For requested drafts, give `create-ticket` the agreed change, rationale, scope, exclusions, examples, evidence and open questions. It decides how to group the work. Design agreement isn’t approval to file.
+For requested drafts, use the `create-ticket` skill to write them from the agreed change, rationale, scope, exclusions, examples, evidence and open questions. It decides how to group the work. Design agreement isn’t approval to file.
 
 ## Close or pause
 

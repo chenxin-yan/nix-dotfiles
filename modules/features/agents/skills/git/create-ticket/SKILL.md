@@ -15,7 +15,7 @@ When recording a design or turning it into work, use [Tickets from a design](ref
 
 ## 2. Define missing requirements
 
-Use `specify` only for missing requirements or acceptance criteria, not just to record a bug or idea. Keep open decisions separate from agreements.
+If requirements or acceptance criteria are missing, use the `specify` skill to define them. Skip it when simply recording a bug or idea. Keep open decisions separate from agreements.
 
 ## 3. Draft the requested tickets
 

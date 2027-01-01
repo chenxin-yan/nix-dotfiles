@@ -13,9 +13,9 @@ Check everything in scope: manifests, lockfiles, tools and upstream pins. Compar
 
 ## 2. Research upstream
 
-Use `research` to compare release notes, migration guides and source between revisions. Check for changes to defaults, interfaces and license terms, including any new obligations. Trace how these changes and any renamed or removed files affect callers.
+Use the `research` skill to compare release notes, migration guides and source between revisions. Check for changes to defaults, interfaces and license terms, including any new obligations. Trace how these changes and any renamed or removed files affect callers.
 
-Distinguish local customizations from temporary fixes. A closed issue doesn’t prove a fix shipped. Use `verify` to test the target version without each workaround before recommending removal. Give a removal condition for each one you keep.
+Distinguish local customizations from temporary fixes. A closed issue doesn’t prove a fix shipped. Before recommending removal of a workaround, use the `verify` skill to test the target version without it. Give a removal condition for each one you keep.
 
 ## 3. Report findings or propose a plan
 
@@ -36,6 +36,6 @@ Recheck what’s changed and keep a way to roll back. Follow the project’s upd
 
 Update pins and source records only for revisions you adopt. Remove approved obsolete fixes and their `TODO:` notes together.
 
-Inspect the diff for unintended changes. Use `verify` to check resolved versions, integrations and affected behavior. An edited pin doesn’t prove a version is installed.
+Inspect the diff for unintended changes. Use the `verify` skill to check resolved versions, integrations and affected behavior. An edited pin doesn’t prove a version is installed.
 
 Report results instead of repeating the proposal. By default, use these `##` headings in order and omit empty sections: **Changes** (what you applied), **Checks** (what passed or failed) and **Open items** (blocked or unverified work).

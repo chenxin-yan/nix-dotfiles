@@ -17,7 +17,7 @@ Use a linear stack: in `main ← schema ← api ← ui`, each branch builds on a
 ## Publish and confirm
 
 1. Confirm repository, branches, existing PRs and draft status. On a branch or base mismatch, stop and inspect ancestry and diff. Get explicit approval before retargeting or rewriting published history.
-2. For new PRs, commit only approved changes in review order. Preserve unrelated edits. Use `update-branch` for necessary sync within scope. Before pushing, check the commits and diff reviewers will see. Verify each layer against its base and the combined result.
+2. For new PRs, commit only approved changes in review order. Preserve unrelated edits. Use the `update-branch` skill to sync branches only as needed within the approved scope. Before pushing, check the commits and diff reviewers will see. Verify each layer against its base and the combined result.
 3. Check the proof for each PR. Reuse valid embeds.
    - If you can upload new visual proof and the user hasn’t decided, show the redacted media with the draft. Ask whether to upload or publish without it. **Wait for the answer before uploading or publishing the PR.**
    - If the user declines or you can’t capture or share the media, describe the result or gap in the PR. Tell the user why you omitted the media.

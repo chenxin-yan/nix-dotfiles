@@ -11,11 +11,11 @@ Give one read-only assessment. Don’t edit, publish or merge.
 
 If assigned as a reviewer, return findings, evidence and gaps without delegating further.
 
-A code review request authorizes and requires independent reviewers. Use `swarm` for parallel, read-only reviews of the same target and requirements. Divide questions by risk. Together, reviewers must apply all three skills within the requested scope:
+A code review request authorizes and requires independent reviewers. Use the `swarm` skill to run parallel, read-only reviews of the same target and requirements. Divide questions by risk. Together, reviewers must cover all three areas within the requested scope. Ask each reviewer to follow the instructions for their assigned areas:
 
-- `review` for correctness, safety and regressions.
-- `audit` for structural risks, recurring failures and unjustified workarounds.
-- `prune` for unnecessary complexity, tests or comments. Findings only; don’t ask to apply changes.
+- Use the `review` skill to check correctness, safety and regressions.
+- Use the `audit` skill to find structural risks, recurring failures and unjustified workarounds.
+- Use the `prune` skill to flag unnecessary complexity, tests or comments. Findings only; don’t ask to apply changes.
 
 If a required reviewer or review area is missing, report the blocker instead of giving a verdict.
 
@@ -23,7 +23,7 @@ A review doesn’t require a diff. For changes, check the base, head and local e
 
 ## Check the evidence
 
-The coordinator owns shared checks. Use `verify` to assess evidence from this task. Reuse results when the revision and conditions match. For requested fresh checks or gaps that could change the verdict, assign each check once. Share observations, not conclusions.
+The coordinator owns shared checks. Use the `verify` skill to assess evidence from this task. Reuse results when the revision and conditions match. For requested fresh checks or gaps that could change the verdict, assign each check once. Share observations, not conclusions.
 
 Try to disprove findings. For design findings, show a concrete consequence or simpler alternative. Resolve disagreements by evidence, not votes. Distinguish confirmed defects from risks and unverified claims. On re-review, recheck affected findings and mark what’s resolved.
 
