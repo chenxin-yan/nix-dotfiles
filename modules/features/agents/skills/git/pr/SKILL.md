@@ -21,17 +21,19 @@ Start with a short attribution before the first heading.
 
 Use [Issue links](references/issue-links.md) for known issues. Return intended closures, proof and any missing approvals with the draft. Keep private notes, sensitive data, machine paths and submission status out of the PR.
 
-Follow the requested format or project template. Fit the explanation and proof to it. Otherwise use the headings below, omitting unnecessary headings for trivial changes.
+Follow the requested format or project template. Fit the explanation and proof to it. Otherwise use only the headings below that add information.
 
 ## Summary
 
-Open with one or two sentences on what changed, why and who is affected. Then show the change using the representation you chose with `explain`. For a small change, an inline comparison can be enough. For refactors, state what stays the same.
+Lead with what changes for whom and why it matters. Show the same case before and after, or one use and its result for something new. For refactors, show what changed internally and what stays the same for callers.
 
-A reviewer should see the difference without opening the issue or reconstructing it from a list of edits. Use `visualize` only for a separate graphical artifact.
+Use the form you chose with `explain` to make each decision clear without opening the issue or diff. Show each difference once. A short inline comparison can be enough. Leave the inventory of edits to the diff. Use `visualize` only for a separate graphical artifact.
 
 ## Verification
 
-Use `verify` to pair each material claim with an observed result, even when proof wasn’t requested. Reuse evidence when the revision and conditions match. If the summary already shows the observed result, add how you checked it rather than repeating it. An illustration or a list of passing checks doesn’t prove behavior. Identify failures and gaps.
+Use `verify` to pair each material claim with an observed result, even when proof wasn’t requested. Reuse evidence when the revision and conditions match.
+
+Put the smallest convincing proof beside the claim. Report failures, gaps and conditions that affect the result. Leave routine pass counts and test logs out of the PR. Omit this section when it would only repeat what the summary already shows.
 
 @media-evidence@
 
