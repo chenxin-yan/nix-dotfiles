@@ -11,7 +11,7 @@ Read [Publishing](references/publishing.md) before planning a stack, opening a P
 
 ## Draft the description
 
-Before drafting or revising each PR description, load and apply `explain`. Identify what the reviewer needs to decide for this PR.
+Before drafting or revising a description, identify what the reviewer needs to decide for this PR. Use `explain` to show what changes for whom and why.
 
 Use the diff against the PR’s base or the supplied material. In a stack, give the review order but cover only this layer. Reuse approved wording where it still applies. Preserve valid evidence, release constraints and sections maintained by others.
 
@@ -19,22 +19,17 @@ Start with a short attribution before the first heading.
 
 @attribution@
 
-Follow the project template or requested format. Otherwise use the headings below only where useful. Follow [Issue links](references/issue-links.md). Return intended closures, proof and missing approvals with the draft. Keep private notes, sensitive data, machine paths and submission status out of the PR.
+Follow the project template or requested format. Otherwise use `## Summary`, `## Verification` and `## Merge considerations` only where useful. Follow [Issue links](references/issue-links.md). Return intended closures, proof and missing approvals with the draft. Keep private notes, sensitive data, machine paths and submission status out of the PR.
 
-## Summary
+### Summary
 
-Lead with the problem or outcome for the affected reader. Show the change in the simplest form that makes its effect clear:
+Lead with the problem or outcome. For a refactor, show what changed internally and what stayed the same for callers.
 
-- **Changed behavior:** Compare the same case before and after.
-- **New capability:** Show one realistic use and its result.
-- **Structural change:** Mark what changed on the relevant tree or flow.
-- **Refactor:** Show what changed internally and what stayed the same for callers.
+Put the example or comparison in the summary, not just in Verification. Use real inputs and results when available. Label illustrative examples. Let the example carry the detail instead of narrating its contents.
 
-Use real inputs, outputs and measurements when available. Label illustrative examples. Put the example or comparison in the summary, not just in Verification. Let it carry the detail. Use prose for the motivation, trade-offs and consequences it cannot show.
+A sentence is enough for a simple change. Use `visualize` only for a separate graphical artifact.
 
-A sentence is enough when it explains the change more clearly than a diagram or example. Use `visualize` only for a separate graphical artifact.
-
-## Verification
+### Verification
 
 Use `verify` to assess existing evidence for each material claim against the PR revision and conditions. Request fresh checks for gaps or when the user asks. Put observations beside the claims they support. Distinguish inferences and flag failures and gaps.
 
@@ -42,18 +37,10 @@ Use this section only for additional evidence or limits, not a work log. Cut rep
 
 @media-evidence@
 
-## Merge considerations
+### Merge considerations
 
 Include only what affects the merge decision: affected consumers, release order, rollback limits or why a workaround or suppressed check remains and when it can go.
 
-## Check the draft before returning or publishing it
+## Check the draft
 
-Read each description as a reviewer without the conversation, issue or diff. This is a check, not a PR heading.
-
-- Can I tell who has the problem and why it matters?
-- Can I see what changes, not just which files were edited?
-- Does the example or comparison, if used, demonstrate the main change?
-- Is the evidence beside the claim it supports?
-- Can I tell what I need to review or decide?
-
-If the draft mainly narrates implementation work, rewrite it around the observable change.
+Before returning or publishing each description, read the summary without the conversation, issue or diff. Can the reviewer tell who is affected, what changes, why it matters and what to decide? If it reads like a list of edits, rewrite it around the observable change.

@@ -22,6 +22,8 @@ Group skills by their primary result in `skills/<group>/<name>/`. Home Manager i
 - `multi-agent`: Coordinate agents or consult another model.
 - For specialist work, use `craft` for writing (including agent instructions), `engineering` for software development, `git` for version control and delivery, and `ops` for running services.
 
+Refer to sibling skills by their exact name in backticks. For a handoff, name the result you need: “Use `explain` to show what changes for whom and why.” If the step is conditional, say when it applies. Don’t copy the other skill’s procedure.
+
 Avoid cycles. Don’t add fallbacks for missing sibling skills. Handle missing tools, evidence or permissions separately.
 
 Keep runtime-specific bindings with the harness. Don’t hardcode model names in skills or examples.
