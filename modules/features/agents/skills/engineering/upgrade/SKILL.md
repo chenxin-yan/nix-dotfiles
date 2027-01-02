@@ -1,6 +1,6 @@
 ---
 name: upgrade
-description: Use when the user wants to find available updates, assess compatibility or upgrade dependencies, tools or locally maintained skills.
+description: Use when the user wants to find available updates, assess compatibility or upgrade dependencies, tools or agent skills.
 ---
 
 # Upgrade
@@ -9,7 +9,7 @@ Use an isolated copy for trials. Leave project files untouched until the user ap
 
 ## 1. Find available updates
 
-Check everything in scope: manifests, lockfiles, tools and upstream pins. Compare current versions with available releases or requested targets. Distinguish the newest compatible release from the one upstream recommends. Note version constraints, local edits, completed updates and gaps in coverage.
+Find and check all lockfiles, manifests, tools and upstream pins in scope. Compare current versions with available releases or requested targets. Distinguish the newest compatible release from the one upstream recommends. Note version constraints, local edits, completed updates and gaps in coverage.
 
 ## 2. Research upstream
 
